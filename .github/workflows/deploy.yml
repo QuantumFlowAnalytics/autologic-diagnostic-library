@@ -56,10 +56,12 @@ jobs:
           echo "=== Deploy directory ==="
           find /tmp/deploy -type f
 
-      - name: Add public product discovery page
+      - name: Add public product discovery and crawler files
         run: |
           cp obd2-code-reference.html /tmp/deploy/obd2-code-reference.html
-          echo "Added OBD-II reference landing page to deployment."
+          cp sitemap.xml /tmp/deploy/sitemap.xml
+          cp robots.txt /tmp/deploy/robots.txt
+          echo "Added landing page, sitemap and robots.txt to deployment."
 
       - name: Verify JSON parses and has 9533 records
         run: |
@@ -72,7 +74,7 @@ jobs:
 
       - name: Verify required files exist
         run: |
-          FILES="index.html app.js manifest.webmanifest icon.svg sw.js README_UK.txt data/generic.min.json obd2-code-reference.html"
+          FILES="index.html app.js manifest.webmanifest icon.svg sw.js README_UK.txt data/generic.min.json obd2-code-reference.html sitemap.xml robots.txt"
           for file in $FILES; do
             if [ -f "/tmp/deploy/$file" ]; then
               echo "OK: $file"

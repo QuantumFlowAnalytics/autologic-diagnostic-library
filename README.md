@@ -4,6 +4,8 @@
 **Product type:** Browser-based automotive diagnostic reference  
 **Live application:** https://quantumflowanalytics.github.io/autologic-diagnostic-library/
 
+**OBD-II code reference and product information:** https://quantumflowanalytics.github.io/autologic-diagnostic-library/obd2-code-reference.html
+
 AutoLogic is a searchable reference library for generic OBD-II diagnostic trouble codes. Enter a code to view its description and associated reference information, then follow the available links to research the issue further.
 
 ## Included application
@@ -39,6 +41,7 @@ For purchase or product support, use the contact or messaging facility on the ma
 
 ## Project links
 
+- [OBD-II code reference and product information](https://quantumflowanalytics.github.io/autologic-diagnostic-library/obd2-code-reference.html)
 - [Live application](https://quantumflowanalytics.github.io/autologic-diagnostic-library/)
 - [GitHub repository](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library)
 - [Deployment workflow](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/workflows/deploy.yml)

@@ -5,6 +5,7 @@
 **Live application:** https://quantumflowanalytics.github.io/autologic-diagnostic-library/
 
 **OBD-II code reference and product information:** https://quantumflowanalytics.github.io/autologic-diagnostic-library/obd2-code-reference.html
+**AutoLogic Academy website:** https://quantumflowanalytics.github.io/autologic-diagnostic-library/website/
 
 AutoLogic is a searchable reference library for generic OBD-II diagnostic trouble codes. Enter a code to view its description and associated reference information, then follow the available links to research the issue further.
 
@@ -41,6 +42,7 @@ For purchase or product support, use the contact or messaging facility on the ma
 
 ## Project links
 
+- [AutoLogic Academy website](https://quantumflowanalytics.github.io/autologic-diagnostic-library/website/)
 - [OBD-II code reference and product information](https://quantumflowanalytics.github.io/autologic-diagnostic-library/obd2-code-reference.html)
 - [Live application](https://quantumflowanalytics.github.io/autologic-diagnostic-library/)
 - [GitHub repository](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library)

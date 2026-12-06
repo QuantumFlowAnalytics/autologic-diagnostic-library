@@ -61,7 +61,9 @@ jobs:
           cp obd2-code-reference.html /tmp/deploy/obd2-code-reference.html
           cp sitemap.xml /tmp/deploy/sitemap.xml
           cp robots.txt /tmp/deploy/robots.txt
-          echo "Added landing page, sitemap and robots.txt to deployment."
+          mkdir -p /tmp/deploy/website
+          cp website/index.html /tmp/deploy/website/index.html
+          echo "Added landing page, sitemap, robots.txt and AutoLogic promotional website at /website/."
 
       - name: Verify JSON parses and has 9533 records
         run: |

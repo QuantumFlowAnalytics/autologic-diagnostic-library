@@ -104,6 +104,9 @@ jobs:
             fi
           done
 
+      - name: Add custom domain for GitHub Pages
+        run: echo 'autologicacademy.co.uk' > /tmp/deploy/CNAME
+
       - name: Set up Pages
         uses: actions/configure-pages@v5
 

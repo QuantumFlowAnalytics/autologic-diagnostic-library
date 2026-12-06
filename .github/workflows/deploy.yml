@@ -63,7 +63,8 @@ jobs:
           cp robots.txt /tmp/deploy/robots.txt
           mkdir -p /tmp/deploy/website
           cp website/index.html /tmp/deploy/website/index.html
-          echo "Added landing page, sitemap, robots.txt and AutoLogic promotional website at /website/."
+          cp website/sitemap.xml /tmp/deploy/website/sitemap.xml
+          echo "Added landing page, root sitemap, robots.txt, and /website/ page plus its sitemap."
 
       - name: Add Google Search Console verification to main app
         run: |
@@ -92,7 +93,7 @@ jobs:
 
       - name: Verify required files exist
         run: |
-          FILES="index.html app.js manifest.webmanifest icon.svg sw.js README_UK.txt data/generic.min.json obd2-code-reference.html sitemap.xml robots.txt"
+          FILES="index.html app.js manifest.webmanifest icon.svg sw.js README_UK.txt data/generic.min.json obd2-code-reference.html sitemap.xml robots.txt website/index.html website/sitemap.xml"
           for file in $FILES; do
             if [ -f "/tmp/deploy/$file" ]; then
               echo "OK: $file"

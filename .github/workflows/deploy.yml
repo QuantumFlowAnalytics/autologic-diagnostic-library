@@ -65,6 +65,22 @@ jobs:
           cp website/index.html /tmp/deploy/website/index.html
           echo "Added landing page, sitemap, robots.txt and AutoLogic promotional website at /website/."
 
+      - name: Add Google Search Console verification to main app
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/index.html')
+          html = p.read_text(encoding='utf-8')
+          tag = '<meta name="google-site-verification" content="ca_0EHKsejWcuq-4ZibqXTTwqjOFf3TxJi3jhcK0e4Q" />'
+          if 'google-site-verification' not in html:
+              if '</head>' not in html.lower():
+                  raise SystemExit('Cannot find </head> in deployed main index.html')
+              pos = html.lower().find('</head>')
+              html = html[:pos] + '    ' + tag + '\n' + html[pos:]
+              p.write_text(html, encoding='utf-8')
+          print('Google verification tag confirmed in main app index.html')
+          PY
+
       - name: Verify JSON parses and has 9533 records
         run: |
           JSON_FILE=$(find /tmp/deploy -name "generic.min.json" | head -1)

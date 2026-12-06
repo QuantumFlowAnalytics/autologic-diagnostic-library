@@ -64,6 +64,7 @@ jobs:
           mkdir -p /tmp/deploy/website
           cp website/index.html /tmp/deploy/website/index.html
           cp website/sitemap.xml /tmp/deploy/website/sitemap.xml
+          cp website/autologic-share-preview.webp /tmp/deploy/website/autologic-share-preview.webp
           echo "Added landing page, root sitemap, robots.txt, and /website/ page plus its sitemap."
 
       - name: Add Google Search Console verification to main app

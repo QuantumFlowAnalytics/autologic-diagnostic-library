@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quantumflowanalytics.github.io/autologic-diagnostic-library/website/sitemap.xml

@@ -122,6 +122,13 @@ jobs:
           cp website/autologic-share-preview.webp /tmp/deploy/website/autologic-share-preview.webp
           cp sitemap.xml /tmp/deploy/sitemap.xml
           cp robots.txt /tmp/deploy/robots.txt
+          # The app-stage is rebuilt above, so publish the guide pages AFTER that rebuild.
+          mkdir -p /tmp/deploy/guides
+          cp -a website/guides/. /tmp/deploy/guides/
+          test -f /tmp/deploy/guides/how-to-use-obd2-scanner/index.html
+          test -f /tmp/deploy/guides/why-is-my-engine-management-light-on/index.html
+          test -f /tmp/deploy/guides/obd2-fault-code-guide/index.html
+          echo "Verified all three guides in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json

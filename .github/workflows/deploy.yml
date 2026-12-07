@@ -241,9 +241,9 @@ jobs:
           if count != 1:
               raise SystemExit('FINAL DEPLOY CHECK FAILED: service-worker cache constant not found')
           if 'self.skipWaiting()' not in js:
-              js += '\nself.addEventListener("install", () => self.skipWaiting());\\n'
+              js += '\nself.addEventListener("install", () => self.skipWaiting());\n'
           if 'self.clients.claim()' not in js:
-              js += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\\n'
+              js += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\n'
           p.write_text(js, encoding='utf-8')
           print('Final /app service-worker cache:', os.environ['CACHE_VERSION'])
           PY

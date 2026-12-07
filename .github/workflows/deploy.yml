@@ -305,8 +305,6 @@ jobs:
           sw, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', sw, count=1)
           if count != 1:
               raise SystemExit('FINAL BUILD FAILED: could not rotate service-worker cache version')
-          sw = re.sub(r'\\nself\\.addEventListener\\("install".*?\\n', '', sw)
-          sw = re.sub(r'\\nself\\.addEventListener\\("activate".*?\\n', '', sw)
           sw += '\\nself.addEventListener("install", () => self.skipWaiting());\\n'
           sw += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\\n'
           sw_path.write_text(sw, encoding='utf-8')

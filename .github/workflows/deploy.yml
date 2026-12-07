@@ -126,7 +126,7 @@ jobs:
           p = Path('/tmp/deploy/index.html')
           html = p.read_text(encoding='utf-8')
           description = 'Search 9,533 generic OBD-II fault-code references. Look up P, B, C and U codes, understand what they indicate and plan sensible next diagnostic checks.'
-          html, count = re.subn(r'<meta\\s+name=["\\']description["\\']\\s+content=["\\'][^"\\']*["\\']\\s*/?>',
+          html, count = re.subn(r'<meta\s+name=["\']description["\']\s+content=["\'][^"\']*["\']\s*/?>',
                                 '<meta name="description" content="' + description + '">', html, count=1, flags=re.I)
           if count == 0:
               head_end = html.lower().find('</head>')
@@ -145,7 +145,7 @@ jobs:
               body_end = html.lower().rfind('</body>')
               if body_end < 0:
                   raise SystemExit('Cannot find </body> in app index.html')
-              html = html[:body_end] + guidance + '\\n' + html[body_end:]
+              html = html[:body_end] + guidance + '\n' + html[body_end:]
           p.write_text(html, encoding='utf-8')
           print('Updated app meta description and added crawlable, safety-qualified reference guidance.')
           PY

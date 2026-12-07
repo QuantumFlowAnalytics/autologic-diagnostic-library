@@ -123,7 +123,7 @@ jobs:
           cp robots.txt /tmp/deploy/robots.txt
           mkdir -p /tmp/deploy/guides
           cp -a website/guides/. /tmp/deploy/guides/
-          echo "Published three beginner SEO guides at /guides/."
+          echo "Published all beginner SEO guides at /guides/."
           mkdir -p /tmp/deploy/website
           cp website/index.html /tmp/deploy/website/index.html
           cp website/sitemap.xml /tmp/deploy/website/sitemap.xml
@@ -220,7 +220,33 @@ jobs:
           test -f /tmp/deploy/guides/how-to-use-obd2-scanner/index.html
           test -f /tmp/deploy/guides/why-is-my-engine-management-light-on/index.html
           test -f /tmp/deploy/guides/obd2-fault-code-guide/index.html
-          echo "Verified all three guides in final Pages artifact."
+          test -f /tmp/deploy/guides/engine-light-on-but-car-runs-fine/index.html
+          test -f /tmp/deploy/guides/how-to-clear-check-engine-light/index.html
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          sitemap = Path('/tmp/deploy/sitemap.xml')
+          root = ET.parse(sitemap).getroot()
+          ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = {node.text.strip() for node in root.findall('sm:url/sm:loc', ns)}
+          required = {
+              'https://autologicacademy.co.uk/',
+              'https://autologicacademy.co.uk/app/',
+              'https://autologicacademy.co.uk/guides/',
+              'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
+              'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
+              'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',
+              'https://autologicacademy.co.uk/guides/engine-light-on-but-car-runs-fine/',
+              'https://autologicacademy.co.uk/guides/how-to-clear-check-engine-light/'
+          }
+          missing = required - urls
+          if missing:
+              raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
+          if len(urls) != 8:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 8 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 8 canonical URLs are present.')
+          PY
+          echo "Verified all five guides and all eight sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json

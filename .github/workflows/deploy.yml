@@ -102,8 +102,14 @@ jobs:
           js, count = re.subn(pattern, lambda _: replacement, js, count=1)
           if count != 1:
               raise SystemExit(f'Expected to patch one known apply() function, found {count}; refusing deployment.')
+          # Resolve the dataset relative to the loaded app.js file, not the page URL.
+          fetch_old = 'fetch("data/generic.min.json")'
+          fetch_new = 'const appScript = document.querySelector(\'script[src$="app.js"]\'); if (!appScript) throw Error("Cannot locate app.js to resolve the diagnostic dataset."); const datasetUrl = new URL("data/generic.min.json", appScript.src); fetch(datasetUrl)'
+          if fetch_old not in js:
+              raise SystemExit('Expected dataset fetch expression not found; refusing deployment.')
+          js = js.replace(fetch_old, fetch_new, 1)
           p.write_text(js, encoding='utf-8')
-          print('Patched exact DTC matching and automatic P/B/C/U family selection.')
+          print('Patched exact DTC matching, automatic family selection and app-relative dataset URL.')
           PY
 
       - name: Add public product discovery and crawler files

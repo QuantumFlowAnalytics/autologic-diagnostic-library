@@ -56,6 +56,38 @@ jobs:
           echo "=== Deploy directory ==="
           find /tmp/deploy -type f
 
+      - name: Fix exact DTC search and automatic family selection
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('/tmp/deploy/app.js')
+          js = p.read_text(encoding='utf-8')
+          pattern = r'function apply\(\)\{const q=\$\("q"\)\.value\.trim\(\)\.toLowerCase\(\),cat=\$\("category"\)\.value;filtered=records\.filter\(r=>\(!cat\|\|r\.category===cat\)&&\(!q\|\|searchable\(r\)\.includes\(q\)\)\);shown=PAGE;render\(\);\}'
+          replacement = """function apply(){
+          const raw = $("q").value.trim();
+          const q = raw.toLowerCase();
+          const code = raw.toUpperCase().replace(/\\s+/g, "");
+          const familyByPrefix = {P:"powertrain", B:"body", C:"chassis", U:"network"};
+          const exactCode = /^[PBCU][0-9A-F]{4}$/.test(code);
+          if (exactCode) {
+            const family = familyByPrefix[code.charAt(0)];
+            $("category").value = family;
+            filtered = records.filter(r => String(r.code || "").toUpperCase() === code);
+          } else {
+            const cat = $("category").value;
+            filtered = records.filter(r => (!cat || r.category === cat) && (!q || searchable(r).includes(q)));
+          }
+          shown = PAGE;
+          render();
+          }"""
+          js, count = re.subn(pattern, lambda _: replacement, js, count=1)
+          if count != 1:
+              raise SystemExit(f'Expected to patch one known apply() function, found {count}; refusing deployment.')
+          p.write_text(js, encoding='utf-8')
+          print('Patched exact DTC matching and automatic P/B/C/U family selection.')
+          PY
+
       - name: Add public product discovery and crawler files
         run: |
           cp obd2-code-reference.html /tmp/deploy/obd2-code-reference.html

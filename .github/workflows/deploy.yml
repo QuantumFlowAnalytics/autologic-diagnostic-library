@@ -226,6 +226,28 @@ jobs:
           test -f /tmp/deploy/app/data/generic.min.json
           echo "Academy homepage published at /; diagnostic application preserved at /app/."
 
+      - name: Finalise service worker after final /app assembly
+        env:
+          CACHE_VERSION: autologic-shell-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          p = Path('/tmp/deploy/app/sw.js')
+          if not p.is_file():
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: /app/sw.js missing')
+          js = p.read_text(encoding='utf-8')
+          js, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', js, count=1)
+          if count != 1:
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: service-worker cache constant not found')
+          if 'self.skipWaiting()' not in js:
+              js += '\\nself.addEventListener("install", () => self.skipWaiting());\\n'
+          if 'self.clients.claim()' not in js:
+              js += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\\n'
+          p.write_text(js, encoding='utf-8')
+          print('Final /app service-worker cache:', os.environ['CACHE_VERSION'])
+          PY
+
       - name: Validate final deployed app paths, data and cache worker
         run: |
           python3 - <<'PY'
@@ -254,6 +276,8 @@ jobs:
           sw = (app / 'sw.js').read_text(encoding='utf-8')
           if 'self.skipWaiting()' not in sw or 'self.clients.claim()' not in sw:
               raise SystemExit('FINAL DEPLOY CHECK FAILED: immediate service-worker activation missing')
+          if 'autologic-shell-' + __import__('os').environ.get('GITHUB_RUN_ID', '') not in sw:
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: service-worker cache was not refreshed for this deployment')
           if r'\\nself.addEventListener' in sw:
               raise SystemExit('FINAL DEPLOY CHECK FAILED: escaped newline corruption in service worker')
           print('FINAL DEPLOY VALIDATION PASSED: dataset path exists, 9,533 records parse, four test codes are unique, P0300 is Powertrain, exact search patch and service-worker activation are present.')

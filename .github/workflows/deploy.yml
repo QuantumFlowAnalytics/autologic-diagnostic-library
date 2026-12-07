@@ -71,8 +71,8 @@ jobs:
           if count != 1:
               raise SystemExit('Expected one service-worker cache constant; refusing deployment.')
           # Force the new worker to replace an older active worker in open browser sessions.
-          js += '\\nself.addEventListener("install", () => self.skipWaiting());\\n'
-          js += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\\n'
+          js += '\nself.addEventListener("install", () => self.skipWaiting());\n'
+          js += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\n'
           p.write_text(js, encoding='utf-8')
           print('Service-worker cache version:', os.environ['CACHE_VERSION'])
           print('Immediate worker activation and client claiming enabled.')
@@ -108,7 +108,7 @@ jobs:
               raise SystemExit(f'Expected to patch one known apply() function, found {count}; refusing deployment.')
           # Resolve the dataset relative to the loaded app.js file, not the page URL.
           fetch_old = 'fetch("data/generic.min.json")'
-          fetch_new = 'const appScript = document.querySelector(\'script[src$="app.js"]\'); if (!appScript) throw Error("Cannot locate app.js to resolve the diagnostic dataset."); const datasetUrl = new URL("data/generic.min.json", appScript.src); fetch(datasetUrl)'
+          fetch_new = 'const datasetUrl = new URL("./data/generic.min.json", window.location.href); fetch(datasetUrl)'
           if fetch_old not in js:
               raise SystemExit('Expected dataset fetch expression not found; refusing deployment.')
           js = js.replace(fetch_old, fetch_new, 1)

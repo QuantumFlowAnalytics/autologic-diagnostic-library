@@ -70,8 +70,12 @@ jobs:
           js, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', js, count=1)
           if count != 1:
               raise SystemExit('Expected one service-worker cache constant; refusing deployment.')
+          # Force the new worker to replace an older active worker in open browser sessions.
+          js += '\\nself.addEventListener("install", () => self.skipWaiting());\\n'
+          js += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\\n'
           p.write_text(js, encoding='utf-8')
           print('Service-worker cache version:', os.environ['CACHE_VERSION'])
+          print('Immediate worker activation and client claiming enabled.')
           PY
 
       - name: Fix exact DTC search and automatic family selection

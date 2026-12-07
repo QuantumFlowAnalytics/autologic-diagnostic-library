@@ -1,25 +1,34 @@
-# AutoLogic Diagnostic Library 0.4.0
-## Quick-start guide
+# AutoLogic Complete Automotive Diagnostic Toolkit
+## Customer quick-start guide
 
 ### 1. Open the application
-Visit the live application:
-https://quantumflowanalytics.github.io/autologic-diagnostic-library/
 
-Use a modern browser with JavaScript enabled. An internet connection is recommended.
+Visit: https://autologicacademy.co.uk/app/
+
+Use a current browser with JavaScript enabled. An internet connection is required for the hosted application.
 
 ### 2. Search for a fault code
-Type a generic OBD-II code into the search field, such as:
-- P0100
-- P0300
-- U0100
 
-Select the result to inspect its description and any additional reference information or links shown by the application.
+Enter a generic OBD-II code, for example:
+- `P0100`
+- `P0300`
+- `P0700`
+- `U0100`
+
+Use the exact code format shown on the vehicle's diagnostic report. Exact-code search should return the matching code entry. Use broader text search when researching a symptom, component or phrase.
 
 ### 3. Research the result
-Use the related information and reference links as a starting point. Confirm the code definition and diagnostic procedure for the exact vehicle, model year, engine and control module. Generic code descriptions are not a substitute for manufacturer-specific service data.
 
-### 4. Downloaded package
-Keep the original ZIP intact as your backup. If you want to inspect the application files, extract a copy into a folder. The app is designed to run from a web origin. If opening index.html directly does not load the database, use a local HTTP server to serve the extracted folder.
+Read the description and any associated reference information. Treat the result as a diagnostic lead, not a verdict that a component has failed. Confirm the definition and test procedure for the exact vehicle, model year, engine and control module.
 
-### Important limitation
-AutoLogic is a reference application. It does not communicate with a vehicle or perform ECU diagnostics, coding, programming or repairs.
+### 4. Use the toolkit PDF
+
+The bundle also includes the AutoLogic Complete Automotive Diagnostic Toolkit PDF (v1.1). Use its guides, templates and job sheets alongside the application to organise the diagnostic process and record findings.
+
+### 5. Keep a backup
+
+Keep the original ZIP file in a safe location. Extract a working copy if you want to inspect the application files. If local opening of `index.html` does not load the database, serve the extracted folder through a local HTTP server.
+
+### Important limitations
+
+AutoLogic is an informational reference tool. It does not connect to a vehicle, read live ECU data, clear fault codes, code or program modules, or replace manufacturer service information and professional test equipment.

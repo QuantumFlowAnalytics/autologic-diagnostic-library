@@ -1,49 +1,50 @@
 # AutoLogic Diagnostic Library
 
-**Version:** 0.4.0  
-**Product type:** Browser-based automotive diagnostic reference  
-**Live application:** https://quantumflowanalytics.github.io/autologic-diagnostic-library/
+**Application version:** 0.4.0 (corrected build)  
+**Product:** Complete Automotive Diagnostic Toolkit  
+**Live website:** https://autologicacademy.co.uk/  
+**Live application:** https://autologicacademy.co.uk/app/  
+**Product page:** https://payhip.com/b/tiKwM
 
-**OBD-II code reference and product information:** https://quantumflowanalytics.github.io/autologic-diagnostic-library/obd2-code-reference.html
-**AutoLogic Academy website:** https://quantumflowanalytics.github.io/autologic-diagnostic-library/website/
+AutoLogic is a browser-based reference library for generic OBD-II diagnostic trouble codes. Search a code to review its description and associated reference information.
 
-AutoLogic is a searchable reference library for generic OBD-II diagnostic trouble codes. Enter a code to view its description and associated reference information, then follow the available links to research the issue further.
+## Current customer bundle
 
-## Included application
+The corrected customer bundle is named:
 
-The release source package is:
+`AutoLogic_Complete_Toolkit_Corrected_2026-12-07.zip`
 
-`AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip`
+It contains:
+- The AutoLogic Complete Automotive Diagnostic Toolkit PDF (v1.1).
+- The corrected AutoLogic browser application and its diagnostic data.
+- A UK-focused start-here guide.
 
-The package contains the Progressive Web App (PWA) application and its diagnostic data. The deployment workflow checks for the application entry point, required assets and a JSON dataset containing 9,533 records.
+The application dataset contains **9,533 records** with **9,533 unique code entries**. Exact-code lookup is designed to return the matching code rather than unrelated records that merely share a search term. General text search remains available.
 
 ## Use AutoLogic
 
-1. Open the [live AutoLogic application](https://quantumflowanalytics.github.io/autologic-diagnostic-library/).
-2. Enter a generic OBD-II trouble code, for example `P0100`, `P0300` or `U0100`.
-3. Review the returned description and related information.
-4. Follow the available reference links to investigate further.
+1. Open the [AutoLogic application](https://autologicacademy.co.uk/app/).
+2. Enter a generic OBD-II code, such as `P0100`, `P0300` or `U0100`.
+3. Review the returned description and related reference information.
+4. Use the toolkit and manufacturer service information to guide further testing.
 
-For the most reliable experience, use a current version of Chrome, Edge, Safari or Firefox with JavaScript enabled and an internet connection.
+For the most reliable experience, use a current version of Chrome, Edge, Safari or Firefox with JavaScript enabled.
 
-## Download and local use
+## Local use
 
-Download the ZIP package from this repository and extract it. The app is designed to run as a web application. If opening `index.html` directly from the file system does not load the data, serve the extracted folder through a local HTTP server instead; browser security restrictions can block data requests from a `file://` page.
+Extract the application files into a folder. The app is designed to run as a web application. If opening `index.html` directly does not load the data, serve the extracted folder through a local HTTP server; browser security restrictions can block data requests from a `file://` page.
 
-## Data and limitations
+## Data and diagnostic limitations
 
-The current dataset is described by the project build as 9,533 generic OBD-II records. A diagnostic trouble code is a starting point for diagnosis, not a definitive diagnosis of a failed component. Code definitions and diagnostic procedures can vary by manufacturer, model, year, engine and control module. Always confirm findings against the vehicle manufacturer's service information and appropriate test procedures before carrying out repairs.
+The dataset contains 9,533 generic OBD-II reference records. A diagnostic trouble code is a starting point for diagnosis, not proof that a particular component has failed. Definitions and procedures can vary by manufacturer, model, year, engine and control module. Confirm findings against the exact vehicle's manufacturer service information and appropriate test procedures before repairs.
 
 AutoLogic is an informational reference. It does not connect to a vehicle, read live ECU data, clear fault codes, program control modules or replace professional diagnostic equipment.
 
-## Support
+## Support and project links
 
-For purchase or product support, use the contact or messaging facility on the marketplace product page from which AutoLogic was purchased. No personal email address is published in this repository.
-
-## Project links
-
-- [AutoLogic Academy website](https://quantumflowanalytics.github.io/autologic-diagnostic-library/website/)
-- [OBD-II code reference and product information](https://quantumflowanalytics.github.io/autologic-diagnostic-library/obd2-code-reference.html)
-- [Live application](https://quantumflowanalytics.github.io/autologic-diagnostic-library/)
+- [AutoLogic Academy website](https://autologicacademy.co.uk/)
+- [Live diagnostic application](https://autologicacademy.co.uk/app/)
+- [OBD-II guides](https://autologicacademy.co.uk/guides/)
+- [Payhip product page](https://payhip.com/b/tiKwM)
 - [GitHub repository](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library)
 - [Deployment workflow](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/workflows/deploy.yml)

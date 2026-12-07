@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P0171 Lean at Idle: Diagnostic Case Study | AutoLogic Academy</title>
+<meta name="description" content="An illustrative P0171 diagnostic case showing why fuel-trim evidence, smoke testing and post-repair verification matter more than replacing parts by guesswork.">
+<link rel="canonical" href="https://autologicacademy.co.uk/guides/p0171-lean-at-idle-diagnostic-example/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AutoLogic Academy"><meta property="og:title" content="P0171 Lean at Idle: Diagnostic Case Study"><meta property="og:description" content="An illustrative diagnostic reconstruction showing evidence-led investigation of a P0171 lean condition."><meta property="og:url" content="https://autologicacademy.co.uk/guides/p0171-lean-at-idle-diagnostic-example/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"P0171 Lean at Idle: Diagnostic Case Study","description":"An illustrative diagnostic reconstruction showing evidence-led investigation of a P0171 lean condition.","mainEntityOfPage":"https://autologicacademy.co.uk/guides/p0171-lean-at-idle-diagnostic-example/","publisher":{"@type":"Organization","name":"AutoLogic Academy","url":"https://autologicacademy.co.uk/"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#070b10;--panel:#101d28;--text:#f4f8fb;--muted:#b7c6d0;--cyan:#13d5e8;--line:#29485d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 Arial,Helvetica,sans-serif}a{color:#63dff0;text-underline-offset:3px}.wrap{width:min(900px,92%);margin:auto}header{padding:24px 0;border-bottom:1px solid var(--line);background:#09121b}.brand{font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none}main{padding:48px 0 72px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.04em;margin:12px 0 20px}h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:42px 0 14px}h3{font-size:20px;margin:26px 0 8px}.lead{font-size:20px;color:#d4e1e8;line-height:1.55}.meta{font-size:13px;color:var(--muted);margin:20px 0 30px}.card,.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:22px 0}.note{border-left:4px solid var(--cyan)}.steps{counter-reset:step;list-style:none;padding:0}.steps>li{counter-increment:step;margin:0 0 18px;padding:0 0 0 48px;position:relative}.steps>li:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:800}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan)}.crumb{font-size:13px;color:var(--muted);margin-bottom:24px}.button{display:inline-block;background:#c91528;color:white;padding:12px 18px;border-radius:5px;font-weight:800;text-decoration:none}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}small,.muted{color:var(--muted)}
+</style></head>
+<body><header><div class="wrap"><a class="brand" href="/">AutoLogic Academy</a> <span style="color:#b7c6d0">·</span> <a href="/guides/" style="font-size:13px">All free guides</a></div></header>
+<main class="wrap"><nav class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Diagnostic example</nav>
+<p class="eyebrow">Automotive diagnostics · Evidence-led example</p>
+<h1>P0171 Lean at Idle: An Evidence-Led Diagnostic Example</h1>
+<p class="lead">A P0171 code reports that the engine control system has detected a lean condition. It does not, by itself, identify a failed oxygen sensor, mass-airflow sensor, fuel pump or injector. This worked example shows how a technician can follow the evidence before buying parts.</p>
+<p class="meta">Illustrative reconstructed case · No real vehicle measurements or manufacturer specifications are represented · Updated 7 December 2026</p>
+<div class="note"><strong>Important transparency note:</strong> AL-001 is an illustrative reconstruction for training. It is not a report from a customer vehicle. The scenario details are used to explain diagnostic reasoning; no invented live-data figures, vehicle identity or manufacturer limits are supplied.</div>
+<h2>1. The reported pattern</h2>
+<p>The reconstructed complaint is a P0171 lean fault, with the condition most noticeable at idle. The case records a split in an air-intake hose downstream of the mass-airflow sensor. A replacement sensor priced at £180 was considered but was not fitted.</p>
+<p>That distinction matters. Air entering downstream of the MAF has not been measured by the sensor. Depending on engine strategy and operating conditions, that unmetered air can contribute to a lean mixture. The code points to a system condition; it does not prove which component caused it.</p>
+<h2>2. Build a testable explanation</h2>
+<p>The useful next question is not “Which part is associated with P0171?” It is “What fault could explain the operating pattern, and what test can confirm or reject that explanation?”</p>
+<ul>
+<li>Record the stored code and any available freeze-frame information before clearing anything.</li>
+<li>Compare fuel-trim behaviour at idle and at a suitable raised engine speed, following the vehicle manufacturer's procedure.</li>
+<li>Inspect the intake tract and connected vacuum/PCV hoses for splits, loose joints and disturbed connections.</li>
+<li>Use an appropriate smoke test where suitable, observing equipment and vehicle safety precautions.</li>
+</ul>
+<h2>3. What the smoke test contributes</h2>
+<p>In this reconstruction, smoke identifies leakage at a split after the MAF. That finding gives a physical explanation consistent with the lean-at-idle complaint. It is stronger evidence than replacing a sensor because its name appears in a possible-cause list.</p>
+<div class="note"><strong>Diagnostic principle:</strong> A test result should change the next decision. If smoke escapes from a confirmed intake leak, repair that leak and then verify the original complaint. Do not treat the smoke test as proof that every other possible fault has been excluded.</div>
+<h2>4. Repair and verification are separate stages</h2>
+<p>The reconstructed repair is to address the split intake hose. The £180 sensor remains unfitted. That is a deliberate outcome: the evidence in this example did not justify replacing it.</p>
+<p>The record also notes a negative short-term fuel-trim value immediately after the repair. That immediate observation is not treated as proof of a successful repair or as a new specification. It may be consistent with the ECU temporarily removing fuel after previously having added fuel to compensate for the lean condition. Fuel trims must be assessed after the relevant operating conditions and control strategy have stabilised.</p>
+<h2>5. What counts as verification?</h2>
+<p>For this example, verification is based on the stabilised fuel-trim behaviour and whether P0171 returns when the vehicle is taken through a repeat of the cruise condition that originally set the code. The exact acceptance limits must come from reliable service information for the specific vehicle. No generic numerical limit is invented here.</p>
+<table><thead><tr><th>Record item</th><th>How to interpret it</th></tr></thead><tbody>
+<tr><td>Original P0171 and idle-related pattern</td><td>Defines the complaint and gives a condition to reproduce.</td></tr>
+<tr><td>Smoke escaping from a split downstream of the MAF</td><td>Physical evidence supporting an intake leak.</td></tr>
+<tr><td>£180 MAF sensor not fitted</td><td>A part was not replaced without supporting evidence.</td></tr>
+<tr><td>Negative short-term trim immediately after repair</td><td>Recorded as an observation only, not a pass/fail verdict.</td></tr>
+<tr><td>Stabilised trims and repeat cruise with no returning P0171</td><td>The stated verification route in this illustrative record.</td></tr>
+</tbody></table>
+<h2>6. What this example teaches</h2>
+<ul>
+<li>P0171 is a direction for diagnosis, not an instruction to replace a named component.</li>
+<li>A leak downstream of the MAF can provide a coherent explanation for unmetered air.</li>
+<li>Smoke testing can turn a suspected leak into observable evidence.</li>
+<li>Do not overinterpret a single fuel-trim snapshot immediately after repair.</li>
+<li>Repeat the conditions that produced the original fault and use vehicle-specific service limits.</li>
+</ul>
+<h2>Where to go next</h2>
+<p>Start with the <a href="/guides/obd2-fault-code-guide/">OBD2 fault-code guide</a> for code structure, or use the <a href="/app/">free generic OBD-II reference</a> to look up a code description. The reference library does not connect to a vehicle, read live data or provide manufacturer-specific repair procedures.</p>
+<div class="card"><p class="eyebrow">Structured diagnostic resources</p><h2 style="margin-top:8px">Complete Automotive Diagnostic Toolkit · £19.99</h2><p>Explore the downloadable educational toolkit for a more structured approach to recording diagnostic evidence and working through fault-finding.</p><p><a class="button" href="https://payhip.com/b/tiKwM" target="_blank" rel="noopener">View the toolkit on Payhip</a></p></div>
+<p class="muted"><small>Safety: Follow the manufacturer's service information and risk controls. Do not perform smoke testing around ignition sources or on systems/components unless the test method is approved for that application. Work on safety-critical or high-voltage systems requires the appropriate training and procedures.</small></p>
+</main><footer><div class="wrap"><a href="/">AutoLogic Academy home</a> · <a href="/guides/">All free guides</a> · <a href="/app/">OBD-II reference</a></div></footer></body></html>

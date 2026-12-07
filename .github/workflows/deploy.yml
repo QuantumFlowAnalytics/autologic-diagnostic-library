@@ -322,6 +322,9 @@ jobs:
       - name: Add custom domain for GitHub Pages
         run: echo 'autologicacademy.co.uk' > /tmp/deploy/CNAME
 
+      - name: Publish IndexNow verification key
+        run: cp 59992ad8b3a841b9ad00203cdb4a9438.txt /tmp/deploy/59992ad8b3a841b9ad00203cdb4a9438.txt
+
       - name: Set up Pages
         uses: actions/configure-pages@v5
 

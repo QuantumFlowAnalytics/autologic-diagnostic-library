@@ -222,6 +222,7 @@ jobs:
           test -f /tmp/deploy/guides/obd2-fault-code-guide/index.html
           test -f /tmp/deploy/guides/engine-light-on-but-car-runs-fine/index.html
           test -f /tmp/deploy/guides/how-to-clear-check-engine-light/index.html
+          test -f /tmp/deploy/guides/p0171-lean-at-idle-diagnostic-example/index.html
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           from pathlib import Path
@@ -237,16 +238,17 @@ jobs:
               'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
               'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',
               'https://autologicacademy.co.uk/guides/engine-light-on-but-car-runs-fine/',
-              'https://autologicacademy.co.uk/guides/how-to-clear-check-engine-light/'
+              'https://autologicacademy.co.uk/guides/how-to-clear-check-engine-light/',
+              'https://autologicacademy.co.uk/guides/p0171-lean-at-idle-diagnostic-example/'
           }
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 8:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 8 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 8 canonical URLs are present.')
+          if len(urls) != 9:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 9 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 9 canonical URLs are present.')
           PY
-          echo "Verified all five guides and all eight sitemap URLs in final Pages artifact."
+          echo "Verified all six guides and all nine sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json

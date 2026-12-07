@@ -345,6 +345,132 @@ jobs:
           print('FINAL /app BUILD VERIFIED: exact search, dataset URL, cache rotation and immediate worker activation.')
           PY
 
+      - name: Install consent-based Google Analytics 4
+        run: |
+          mkdir -p /tmp/deploy/privacy
+          cat > /tmp/deploy/analytics-consent.js <<'JS'
+          (function () {
+            "use strict";
+            const measurementId = "G-608R7QDFSR";
+            const storageKey = "autologic_analytics_consent_v1";
+            function startAnalytics() {
+              if (window.__autoLogicAnalyticsStarted) return;
+              window.__autoLogicAnalyticsStarted = true;
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){ window.dataLayer.push(arguments); }
+              window.gtag = gtag;
+              gtag("consent", "update", {
+                analytics_storage: "granted",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied"
+              });
+              const tag = document.createElement("script");
+              tag.async = true;
+              tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+              document.head.appendChild(tag);
+              gtag("js", new Date());
+              gtag("config", measurementId);
+            }
+            function saveChoice(choice) {
+              try { localStorage.setItem(storageKey, choice); } catch (_) {}
+              const banner = document.getElementById("autologic-analytics-consent");
+              if (banner) banner.remove();
+              if (choice === "accepted") startAnalytics();
+            }
+            let choice = null;
+            try { choice = localStorage.getItem(storageKey); } catch (_) {}
+            if (choice === "accepted") {
+              startAnalytics();
+              return;
+            }
+            if (choice === "rejected") return;
+            function showBanner() {
+              if (!document.body || document.getElementById("autologic-analytics-consent")) return;
+              const banner = document.createElement("section");
+              banner.id = "autologic-analytics-consent";
+              banner.setAttribute("role", "dialog");
+              banner.setAttribute("aria-label", "Optional analytics choice");
+              banner.innerHTML = '<div class="al-consent-copy"><strong>Help improve AutoLogic Academy?</strong><p>Optional Google Analytics helps us understand how visitors use this website. It only starts if you accept. You can reject and continue using the site. <a href="/privacy/">Privacy notice</a>.</p></div><div class="al-consent-actions"><button type="button" id="al-consent-reject">Reject</button><button type="button" id="al-consent-accept">Accept analytics</button></div>';
+              const style = document.createElement("style");
+              style.textContent = '#autologic-analytics-consent{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:760px;margin:auto;padding:16px 18px;background:#101d28;color:#f4f8fb;border:1px solid #47718b;border-radius:12px;box-shadow:0 8px 35px #0009;font:14px/1.5 Arial,sans-serif;display:flex;gap:18px;align-items:center;justify-content:space-between}#autologic-analytics-consent p{margin:5px 0 0;color:#d2e0e8}#autologic-analytics-consent a{color:#63dff0;text-decoration:underline}#autologic-analytics-consent .al-consent-actions{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}#autologic-analytics-consent button{border:1px solid #7e9bad;border-radius:6px;padding:9px 12px;background:#0b1721;color:#fff;font-weight:700}#autologic-analytics-consent #al-consent-accept{background:#0878d9;border-color:#0878d9}@media(max-width:600px){#autologic-analytics-consent{display:block}#autologic-analytics-consent .al-consent-actions{margin-top:12px}}';
+              document.head.appendChild(style);
+              document.body.appendChild(banner);
+              document.getElementById("al-consent-reject").addEventListener("click", function(){ saveChoice("rejected"); });
+              document.getElementById("al-consent-accept").addEventListener("click", function(){ saveChoice("accepted"); });
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner, {once:true});
+            else showBanner();
+          })();
+          JS
+          cat > /tmp/deploy/privacy/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en-GB">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>Privacy Notice | AutoLogic Academy</title>
+          <meta name="description" content="How AutoLogic Academy uses optional Google Analytics and handles website usage information.">
+          <link rel="canonical" href="https://autologicacademy.co.uk/privacy/">
+          <meta name="robots" content="index,follow">
+          <style>body{margin:0;background:#070b10;color:#f4f8fb;font:17px/1.7 Arial,sans-serif}.wrap{width:min(820px,92%);margin:40px auto}a{color:#63dff0}h1,h2{line-height:1.2}section{background:#101d28;border:1px solid #29485d;border-radius:10px;padding:20px;margin:22px 0}small{color:#b7c6d0}</style>
+          <script src="/analytics-consent.js" defer></script>
+          </head>
+          <body><main class="wrap">
+          <p><a href="/">AutoLogic Academy</a></p>
+          <h1>Privacy notice</h1>
+          <p><small>Website: autologicacademy.co.uk · Last updated: 7 December 2026</small></p>
+          <section><h2>Optional website analytics</h2>
+          <p>AutoLogic Academy uses Google Analytics 4 to understand aggregate website usage, such as pages viewed, general interaction with site content, browser and device information, and the source of visits. This helps improve the website and its learning resources.</p>
+          <p>Google Analytics is not started unless you choose “Accept analytics” in the consent notice. If you choose “Reject”, optional analytics remains disabled. Your choice is stored in this browser so the notice does not need to be shown on every page. You can clear the website's local storage in your browser to be asked again.</p>
+          </section>
+          <section><h2>Who processes analytics information?</h2>
+          <p>If you consent, information is sent to Google Analytics, a service provided by Google. Google's handling of information is described in its <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/6004245" rel="noopener">Analytics data safeguards</a>. Analytics data retention is controlled by the Google Analytics property settings.</p>
+          </section>
+          <section><h2>Purchases and external services</h2>
+          <p>Some product and course links may take you to external services, including Payhip. Those services operate under their own privacy notices and terms. This website's Google Analytics setup does not by itself confirm or record a completed purchase on an external checkout.</p>
+          </section>
+          <section><h2>Contact and your choices</h2>
+          <p>You can reject optional analytics and continue to use the website. For questions about this notice or a privacy request, use the contact details provided on the relevant AutoLogic Academy product or service page.</p>
+          </section>
+          <p><a href="/">Return to AutoLogic Academy</a></p>
+          </main></body></html>
+          HTML
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path('/tmp/deploy')
+          pages = list(root.rglob('*.html'))
+          for page in pages:
+              html = page.read_text(encoding='utf-8')
+              if '/analytics-consent.js' not in html:
+                  head_end = html.lower().find('</head>')
+                  if head_end < 0:
+                      raise SystemExit(f'Cannot inject analytics consent loader: {page} has no </head>')
+                  html = html[:head_end] + '<script src="/analytics-consent.js" defer></script>\\n' + html[head_end:]
+                  page.write_text(html, encoding='utf-8')
+          sitemap = root / 'sitemap.xml'
+          tree = ET.parse(sitemap)
+          smroot = tree.getroot()
+          ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+          locs = {e.text for e in smroot.findall('.//{%s}loc' % ns)}
+          privacy_url = 'https://autologicacademy.co.uk/privacy/'
+          if privacy_url not in locs:
+              url = ET.SubElement(smroot, '{%s}url' % ns)
+              ET.SubElement(url, '{%s}loc' % ns).text = privacy_url
+          ET.register_namespace('', ns)
+          tree.write(sitemap, encoding='utf-8', xml_declaration=True)
+          for page in root.rglob('*.html'):
+              if '/analytics-consent.js' not in page.read_text(encoding='utf-8'):
+                  raise SystemExit(f'Analytics consent loader missing from {page}')
+          if not (root / 'analytics-consent.js').is_file():
+              raise SystemExit('Analytics consent script missing')
+          if not (root / 'privacy/index.html').is_file():
+              raise SystemExit('Privacy notice missing')
+          print(f'Consent-based GA4 loader installed on {len(pages)} HTML pages; privacy notice published; sitemap updated.')
+          PY
+          echo "GA4 measurement ID configured with analytics disabled until explicit visitor consent."
+          
       - name: Add custom domain for GitHub Pages
         run: echo 'autologicacademy.co.uk' > /tmp/deploy/CNAME
 

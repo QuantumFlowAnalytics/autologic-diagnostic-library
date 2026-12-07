@@ -331,8 +331,6 @@ jobs:
           sw, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', sw, count=1)
           if count != 1:
               raise SystemExit('FINAL BUILD FAILED: could not rotate service-worker cache version')
-          sw += '\\nself.addEventListener("install", () => self.skipWaiting());\\n'
-          sw += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\\n'
           sw_path.write_text(sw, encoding='utf-8')
           check_js = js_path.read_text(encoding='utf-8')
           check_sw = sw_path.read_text(encoding='utf-8')
@@ -342,6 +340,12 @@ jobs:
               raise SystemExit('FINAL BUILD FAILED: fresh service-worker cache/activation not present')
           if r'\\\\nself.addEventListener' in check_sw:
               raise SystemExit('FINAL BUILD FAILED: malformed escaped service-worker newline')
+          import subprocess
+          for script in ('app.js', 'sw.js'):
+              result = subprocess.run(['node', '--check', str(app / script)], capture_output=True, text=True)
+              if result.returncode:
+                  raise SystemExit(f'FINAL BUILD FAILED: JavaScript syntax error in {script}: {result.stderr}')
+          print('JavaScript syntax checks passed for app.js and sw.js.')
           print('FINAL /app BUILD VERIFIED: exact search, dataset URL, cache rotation and immediate worker activation.')
           PY
 

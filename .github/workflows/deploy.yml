@@ -283,6 +283,44 @@ jobs:
           print('FINAL DEPLOY VALIDATION PASSED: dataset path exists, 9,533 records parse, four test codes are unique, P0300 is Powertrain, exact search patch and service-worker activation are present.')
           PY
 
+      - name: Enforce final application cache and search build
+        env:
+          CACHE_VERSION: autologic-shell-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          app = Path('/tmp/deploy/app')
+          js_path = app / 'app.js'
+          sw_path = app / 'sw.js'
+          if not js_path.is_file() or not sw_path.is_file():
+              raise SystemExit('FINAL BUILD FAILED: app.js or sw.js missing from final /app directory')
+          js = js_path.read_text(encoding='utf-8')
+          if 'const exactCode = /^[PBCU][0-9A-F]{4}$/.test(code);' not in js or 'filtered = records.filter(r => String(r.code || "").toUpperCase() === code);' not in js:
+              raise SystemExit('FINAL BUILD FAILED: exact-code-only search is missing from final app.js')
+          if 'fetch("data/generic.min.json")' in js:
+              js = js.replace('fetch("data/generic.min.json")', 'fetch(new URL("./data/generic.min.json", window.location.href))', 1)
+          js_path.write_text(js, encoding='utf-8')
+          sw = sw_path.read_text(encoding='utf-8')
+          sw, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', sw, count=1)
+          if count != 1:
+              raise SystemExit('FINAL BUILD FAILED: could not rotate service-worker cache version')
+          sw = re.sub(r'\\nself\\.addEventListener\\("install".*?\\n', '', sw)
+          sw = re.sub(r'\\nself\\.addEventListener\\("activate".*?\\n', '', sw)
+          sw += '\\nself.addEventListener("install", () => self.skipWaiting());\\n'
+          sw += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\\n'
+          sw_path.write_text(sw, encoding='utf-8')
+          check_js = js_path.read_text(encoding='utf-8')
+          check_sw = sw_path.read_text(encoding='utf-8')
+          if 'new URL("./data/generic.min.json", window.location.href)' not in check_js:
+              raise SystemExit('FINAL BUILD FAILED: app-relative dataset URL not present')
+          if 'self.skipWaiting()' not in check_sw or 'self.clients.claim()' not in check_sw or os.environ['CACHE_VERSION'] not in check_sw:
+              raise SystemExit('FINAL BUILD FAILED: fresh service-worker cache/activation not present')
+          if r'\\\\nself.addEventListener' in check_sw:
+              raise SystemExit('FINAL BUILD FAILED: malformed escaped service-worker newline')
+          print('FINAL /app BUILD VERIFIED: exact search, dataset URL, cache rotation and immediate worker activation.')
+          PY
+
       - name: Add custom domain for GitHub Pages
         run: echo 'autologicacademy.co.uk' > /tmp/deploy/CNAME
 

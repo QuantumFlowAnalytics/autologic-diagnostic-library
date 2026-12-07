@@ -61,6 +61,9 @@ jobs:
           cp obd2-code-reference.html /tmp/deploy/obd2-code-reference.html
           cp sitemap.xml /tmp/deploy/sitemap.xml
           cp robots.txt /tmp/deploy/robots.txt
+          mkdir -p /tmp/deploy/guides
+          cp -a website/guides/. /tmp/deploy/guides/
+          echo "Published three beginner SEO guides at /guides/."
           mkdir -p /tmp/deploy/website
           cp website/index.html /tmp/deploy/website/index.html
           cp website/sitemap.xml /tmp/deploy/website/sitemap.xml

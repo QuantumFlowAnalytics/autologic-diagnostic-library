@@ -56,6 +56,24 @@ jobs:
           echo "=== Deploy directory ==="
           find /tmp/deploy -type f
 
+      - name: Refresh service-worker cache on every deployment
+        env:
+          CACHE_VERSION: autologic-shell-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          p = Path('/tmp/deploy/sw.js')
+          if not p.exists():
+              raise SystemExit('Service worker not found; refusing deployment.')
+          js = p.read_text(encoding='utf-8')
+          js, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', js, count=1)
+          if count != 1:
+              raise SystemExit('Expected one service-worker cache constant; refusing deployment.')
+          p.write_text(js, encoding='utf-8')
+          print('Service-worker cache version:', os.environ['CACHE_VERSION'])
+          PY
+
       - name: Fix exact DTC search and automatic family selection
         run: |
           python3 - <<'PY'

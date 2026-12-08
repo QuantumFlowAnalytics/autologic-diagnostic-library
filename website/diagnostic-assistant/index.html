@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Use AutoLogic's free guided car symptom checker to organise vehicle symptoms, warning lights and fault-code evidence into sensible next diagnostic checks.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://autologicacademy.co.uk/diagnostic-assistant/">
+<meta property="og:title" content="Free Car Symptom Checker | AutoLogic Academy"><meta property="og:description" content="Describe a vehicle problem and follow structured questions to identify sensible next checks.">
+<title>Free Car Symptom Checker | AutoLogic Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#071019;--panel:#102331;--line:#31536a;--cyan:#25d5e8;--text:#f4f8fb;--muted:#b8c8d2;--amber:#ffd28a;--green:#9ae3b4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#153d55,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 Arial,sans-serif}.wrap{width:min(900px,92%);margin:auto}header{padding:18px 0;border-bottom:1px solid var(--line)}a{color:#7de5ef}.brand{font-weight:900;text-decoration:none;letter-spacing:.08em}.brand span{color:var(--cyan)}main{padding:38px 0 70px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(36px,7vw,60px);line-height:1.02;margin:10px 0}h2{line-height:1.2}.lead{font-size:18px;color:#d0e0e8;max-width:760px}.card{background:linear-gradient(145deg,#122b3b,#0c1923);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,30px);margin:22px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{padding:16px;text-align:left;border:1px solid #41647a;border-radius:9px;background:#0a1a26;color:#fff;font:inherit;cursor:pointer}.choice:hover,.choice:focus{border-color:var(--cyan);outline:2px solid transparent;background:#123249}.choice small{display:block;color:var(--muted);margin-top:5px}.field{display:grid;gap:6px;margin:12px 0}.field input,.field select{width:100%;padding:12px;border:1px solid #527187;border-radius:7px;background:#07131d;color:#fff;font:inherit}.btn{border:0;border-radius:8px;background:#087cae;color:white;padding:13px 18px;font-weight:800;cursor:pointer}.btn.secondary{background:#203847;border:1px solid #537184}.muted{color:var(--muted);font-size:13px}.hidden{display:none}.progress{height:6px;background:#1d3545;border-radius:8px;overflow:hidden;margin:18px 0}.progress span{display:block;height:100%;width:0;background:var(--cyan);transition:width .2s}.result{border-left:4px solid var(--green);padding:16px;background:#0a1d22}.warning{border-left:4px solid var(--amber);padding:14px;background:#241e14;color:#ffe1ae}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><header><div class="wrap"><a class="brand" href="/">AUTO<span>LOGIC</span> ACADEMY</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Free driver support · Guided symptom checker</p>
+<h1>Start with the <span style="color:var(--cyan)">symptoms.</span></h1>
+<p class="lead">Answer a few structured questions to organise what is happening and identify sensible next checks. This is an educational triage tool, not a confirmed diagnosis or a substitute for vehicle-specific service information.</p>
+<div class="card" id="start">
+<h2>Tell us about the vehicle</h2>
+<div class="grid">
+<label class="field">Make<input id="make" maxlength="40" placeholder="e.g. Ford"></label>
+<label class="field">Model<input id="model" maxlength="40" placeholder="e.g. Focus"></label>
+<label class="field">Year<input id="year" inputmode="numeric" maxlength="4" placeholder="e.g. 2017"></label>
+<label class="field">Fuel type<select id="fuel"><option value="">Choose if known</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Other / unsure</option></select></label>
+</div>
+<h2>What is the main problem?</h2>
+<div class="grid" id="symptoms">
+<button class="choice" data-kind="start">Starting or cranking problem<small>Slow crank, no crank, starts then stops</small></button>
+<button class="choice" data-kind="warning">Warning light or fault code<small>Engine light, ABS, battery or other warning</small></button>
+<button class="choice" data-kind="running">Engine running problem<small>Misfire, hesitation, stalling, poor performance</small></button>
+<button class="choice" data-kind="electrical">Electrical problem<small>Battery drain, lights, windows, charging</small></button>
+</div>
+<p class="muted">Vehicle details are used only within this browser session. This page does not submit them to a server.</p>
+</div>
+<section class="card hidden" id="questions" aria-live="polite">
+<div class="eyebrow" id="category"></div><div class="progress"><span id="bar"></span></div>
+<h2 id="question"></h2><div class="grid" id="answers"></div>
+<div class="actions"><button class="btn secondary" id="back">Back</button><button class="btn secondary" id="restart">Start again</button></div>
+</section>
+<section class="card hidden" id="outcome" aria-live="polite">
+<p class="eyebrow">Your structured next-step summary</p><h2 id="summaryTitle"></h2><div class="result" id="summary"></div>
+<h3>Recommended next actions</h3><ol id="nextSteps"></ol>
+<div class="warning"><strong>Safety first:</strong> If the vehicle has an oil-pressure warning, overheating, brake or steering failure, fuel leak, smoke, burning smell, or a flashing engine warning with severe misfire, stop safely and seek qualified assistance. Do not continue driving simply to complete this questionnaire.</div>
+<p class="muted">This result identifies a diagnostic direction, not a failed component. No vehicle data, live ECU readings, OEM specifications or repair-cost database are accessed by this tool.</p>
+<div class="actions"><button class="btn" id="print">Print / save summary</button><button class="btn secondary" id="again">Check another problem</button><a class="btn secondary" href="/app/">Search generic OBD-II codes</a><a class="btn secondary" href="/virtual-workshop/">Practise electrical testing</a></div>
+</section>
+</main><footer><div class="wrap">AutoLogic Academy · Evidence before parts. Testing before guesswork. · <a href="/">Home</a> · <a href="/guides/">Free diagnostic guides</a></div></footer>
+<script>
+(()=> {
+const flows={
+start:{name:"Starting and cranking",qs:[
+{q:"What happens when you turn the key or press Start?",a:["No response at all","A click, but the engine does not turn","The engine turns slowly","The engine turns at normal speed but will not start","It starts, then immediately stops"]},
+{q:"When is the problem most noticeable?",a:["First start after standing overnight","When the engine is hot","Every time","Intermittently / unpredictable"]},
+{q:"Have you noticed any battery or charging warning, dim lights or recent battery work?",a:["Yes","No","Not sure"]}
+],result:"Starting-system investigation",steps:["Record the exact symptom and whether the engine actually rotates. Do not assume a no-start is a battery fault.","If safe and competent, inspect battery terminals and visible cable/earth connections for looseness, corrosion or damage.","A suitable next test may include battery condition under load and voltage-drop testing on both starter supply and earth paths.","If the engine cranks normally but will not fire, diagnosis moves towards engine speed signal, immobiliser authorisation, fuel, air and compression evidence. Vehicle-specific procedures are essential."]},
+warning:{name:"Warning light or fault code",qs:[
+{q:"Which warning or code have you seen?",a:["Amber engine management light","Flashing engine management light","Red oil-pressure / temperature / brake warning","ABS, airbag, battery or another warning","A stored OBD-II code","Not sure"]},
+{q:"How is the vehicle behaving?",a:["Drives normally","Rough running, hesitation or loss of power","Severe shaking, smoke, overheating or unusual noise","Vehicle will not start"]},
+{q:"Have you recorded the exact code and freeze-frame data?",a:["Yes, I have the code and data","I have a code but no other data","No, not yet"]}
+],result:"Warning-light and code investigation",steps:["Record the exact warning, its colour and whether it is steady or flashing. Photograph the dashboard if safe.","If a red oil-pressure, temperature, brake or steering warning is present, stop safely and follow the vehicle handbook. A flashing engine light with severe misfire also warrants stopping.","If an OBD-II code is available, record the complete code, status and freeze-frame data before clearing anything.","Treat the code as a clue to a system or condition, not proof that the named component has failed. Use vehicle-specific test information to choose the next check."]},
+running:{name:"Engine running concern",qs:[
+{q:"Which description best matches the symptom?",a:["Rough idle or misfire","Hesitation or flat spot under acceleration","Stalling or cutting out","Loss of power","Poor fuel economy or smoke"]},
+{q:"When does it happen?",a:["Cold engine","Fully warm engine","Under load / acceleration","At idle or when stopping","All the time / varies"]},
+{q:"Is there a warning light or stored fault code?",a:["Yes","No","Not checked"]}
+],result:"Engine-running investigation",steps:["Record when the symptom occurs: cold, hot, idle, cruise or under load. Conditions are valuable diagnostic evidence.","Check for stored codes and freeze-frame information without clearing the evidence.","Separate possible air, fuel, ignition, mechanical and sensor-control causes. Do not replace a sensor solely because a code mentions it.","Choose a test that can confirm or reject one hypothesis, then compare results with vehicle-specific service data."]},
+electrical:{name:"Electrical-system concern",qs:[
+{q:"Which electrical symptom are you experiencing?",a:["Battery repeatedly goes flat","Battery / charging warning","Lights are dim or flicker","One electrical item does not work","Multiple systems fail or communication codes appear"]},
+{q:"Does the fault change with engine speed, vibration, weather or vehicle movement?",a:["Yes, it changes","No, it is consistent","Not sure"]},
+{q:"Have fuses, supply and earth connections been checked?",a:["Yes, with measurements","Only visually","No / not sure"]}
+],result:"Electrical fault-finding investigation",steps:["Identify which systems are affected and whether they share a power supply, earth or network connection.","Check the relevant fuse and circuit information for the exact vehicle. A fuse that looks intact is not proof of a good supply under load.","Use a meter safely: voltage checks on energised circuits; resistance and continuity checks only on isolated, de-energised circuits.","For charging, battery-drain or intermittent faults, record measurements and conditions. Avoid replacing control modules without proving their power, earth and communication circuits."]}
+};
+let kind=null,answers=[],idx=0;
+const $=id=>document.getElementById(id);
+function showQuestion(){const f=flows[kind],q=f.qs[idx];$("category").textContent=f.name+" · Question "+(idx+1)+" of "+f.qs.length;$("bar").style.width=((idx)/f.qs.length*100)+"%";$("question").textContent=q.q;$("answers").innerHTML="";q.a.forEach(a=>{const b=document.createElement("button");b.className="choice";b.textContent=a;b.addEventListener("click",()=>{answers[idx]=a;idx++;if(idx<f.qs.length)showQuestion();else showOutcome();});$("answers").appendChild(b);});$("back").disabled=idx===0;}
+function showOutcome(){const f=flows[kind];$("questions").classList.add("hidden");$("outcome").classList.remove("hidden");$("summaryTitle").textContent=f.result;const vehicle=[$("year").value,$("make").value,$("model").value,$("fuel").value].filter(Boolean).join(" ");$("summary").innerHTML="";const p=document.createElement("p");p.textContent="Vehicle: "+(vehicle||"Not specified");$("summary").appendChild(p);f.qs.forEach((q,i)=>{const row=document.createElement("p");const strong=document.createElement("strong");strong.textContent=q.q+" ";row.append(strong,document.createTextNode(answers[i]||"Not answered"));$("summary").appendChild(row);});$("nextSteps").innerHTML="";f.steps.forEach(s=>{const li=document.createElement("li");li.textContent=s;$("nextSteps").appendChild(li);});}
+function reset(){kind=null;answers=[];idx=0;$("questions").classList.add("hidden");$("outcome").classList.add("hidden");$("start").classList.remove("hidden");}
+document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{kind=b.dataset.kind;answers=[];idx=0;$("start").classList.add("hidden");$("questions").classList.remove("hidden");showQuestion();}));
+$("back").addEventListener("click",()=>{if(idx>0){idx--;showQuestion();}});
+$("restart").addEventListener("click",reset);$("again").addEventListener("click",reset);$("print").addEventListener("click",()=>window.print());
+})();
+</script></body></html>

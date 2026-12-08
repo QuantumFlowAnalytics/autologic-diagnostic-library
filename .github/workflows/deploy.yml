@@ -217,6 +217,9 @@ jobs:
           # The app-stage is rebuilt above, so publish the guide pages AFTER that rebuild.
           mkdir -p /tmp/deploy/guides
           cp -a website/guides/. /tmp/deploy/guides/
+          mkdir -p /tmp/deploy/winter-diagnostic-challenge
+          cp website/winter-diagnostic-challenge/index.html /tmp/deploy/winter-diagnostic-challenge/index.html
+          test -f /tmp/deploy/winter-diagnostic-challenge/index.html
           test -f /tmp/deploy/guides/how-to-use-obd2-scanner/index.html
           test -f /tmp/deploy/guides/why-is-my-engine-management-light-on/index.html
           test -f /tmp/deploy/guides/obd2-fault-code-guide/index.html
@@ -234,6 +237,7 @@ jobs:
               'https://autologicacademy.co.uk/',
               'https://autologicacademy.co.uk/app/',
               'https://autologicacademy.co.uk/guides/',
+              'https://autologicacademy.co.uk/winter-diagnostic-challenge/',
               'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
               'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
               'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',

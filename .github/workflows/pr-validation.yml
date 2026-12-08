@@ -101,12 +101,11 @@ jobs:
           from pathlib import Path
           workflow = Path(".github/workflows/deploy.yml").read_text(encoding="utf-8")
           required = (
-              "The data controller for this website is Michael McKenzie.",
-              "event-data retention period is 2 months",
-              "user-data retention period is 14 months",
-              "reset user data on new activity is enabled",
+              'event-data retention period is 2 months',
+              'user-data retention period is 14 months',
+              'reset user data on new activity is enabled',
               'name="robots" content="noindex,nofollow"',
-              "PRIVACY RELEASE BLOCKED: missing verified privacy disclosures",
+              'AUTOLOGIC_PRIVACY_RELEASE_BLOCKER: verify and approve the data controller identity',
           )
           missing = [item for item in required if item not in workflow]
           if missing:
@@ -116,8 +115,8 @@ jobs:
           if start < 0 or end < 0:
               raise SystemExit("Could not isolate the generated privacy notice template.")
           privacy_html = workflow[start:end]
-          if "AUTOLOGIC_PRIVACY_RELEASE_BLOCKER" in privacy_html or "has not yet been verified" in privacy_html:
-              raise SystemExit("Unresolved privacy placeholder remains in the generated notice.")
+          if 'The data controller for this website is Michael McKenzie.' in privacy_html:
+              raise SystemExit("Unconfirmed data-controller identity was published in the draft.")
           if "privacy_url = 'https://autologicacademy.co.uk/privacy/'" not in workflow or "smroot.remove(entry)" not in workflow:
               raise SystemExit("Privacy URL is not explicitly removed from the XML sitemap.")
           print("Verified controller identity, exact GA4 retention settings, fail-closed privacy checks and sitemap exclusion.")

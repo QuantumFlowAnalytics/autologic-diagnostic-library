@@ -467,14 +467,22 @@ jobs:
           <p>AutoLogic Academy uses Google Analytics 4 to understand aggregate website usage, such as pages viewed, general interaction with site content, browser and device information, and the source of visits. This helps improve the website and its learning resources.</p>
           <p>Google Analytics is not started unless you choose “Accept analytics” in the consent notice. If you choose “Reject”, optional analytics remains disabled. Your choice is stored in this browser so the notice does not need to be shown on every page. You can clear the website's local storage in your browser to be asked again.</p>
           </section>
+          <section><h2>Lawful basis and retention</h2>
+          <p>The lawful basis for optional Google Analytics is your consent. Analytics is not started unless you actively accept it. You can withdraw consent at any time using the “Change analytics preferences” control below.</p>
+          <p>The exact Google Analytics data-retention period must be checked against the live Analytics property settings and inserted here before this notice is published as complete. The consent choice is stored locally in your browser.</p>
+          </section>
           <section><h2>Who processes analytics information?</h2>
-          <p>If you consent, information is sent to Google Analytics, a service provided by Google. Google's handling of information is described in its <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/6004245" rel="noopener">Analytics data safeguards</a>. Analytics data retention is controlled by the Google Analytics property settings.</p>
+          <p>If you consent, information is sent to Google Analytics, a service provided by Google. Google's handling of information is described in its <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/6004245" rel="noopener">Analytics data safeguards</a>.</p>
           </section>
           <section><h2>Purchases and external services</h2>
           <p>Some product and course links may take you to external services, including Payhip. Those services operate under their own privacy notices and terms. This website's Google Analytics setup does not by itself confirm or record a completed purchase on an external checkout.</p>
           </section>
           <section><h2>Data controller</h2>
           <p>AutoLogic Academy is currently an unincorporated business project, not a limited company. The controller's full legal name must be inserted before this notice is published as complete.</p>
+          </section>
+          <section><h2>Your rights and complaints</h2>
+          <p>Depending on the circumstances and the lawful basis used, you may have the right to request access to your personal information, correction, erasure, restriction of processing, objection or data portability. You can make a request using the contact email below.</p>
+          <p>You also have the right to complain to the UK Information Commissioner's Office (ICO): <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">how to complain to the ICO</a>.</p>
           </section>
           <section><h2>Contact and your choices</h2>
           <p>For questions about this notice or to make a privacy request, email <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>. Please do not send passwords, payment-card details or other unnecessary sensitive information by email.</p>

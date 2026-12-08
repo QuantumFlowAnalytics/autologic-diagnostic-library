@@ -455,26 +455,47 @@ jobs:
           <title>Privacy Notice | AutoLogic Academy</title>
           <meta name="description" content="How AutoLogic Academy uses optional Google Analytics and handles website usage information.">
           <link rel="canonical" href="https://autologicacademy.co.uk/privacy/">
-          <meta name="robots" content="index,follow">
+          <meta name="robots" content="noindex,nofollow">
           <style>body{margin:0;background:#070b10;color:#f4f8fb;font:17px/1.7 Arial,sans-serif}.wrap{width:min(820px,92%);margin:40px auto}a{color:#63dff0}h1,h2{line-height:1.2}section{background:#101d28;border:1px solid #29485d;border-radius:10px;padding:20px;margin:22px 0}small{color:#b7c6d0}</style>
           <script src="/analytics-consent.js" defer></script>
           </head>
           <body><main class="wrap">
           <p><a href="/">AutoLogic Academy</a></p>
           <h1>Privacy notice</h1>
-          <p><small>Website: autologicacademy.co.uk · Last updated: 7 December 2026</small></p>
-          <section><h2>Optional website analytics</h2>
-          <p>AutoLogic Academy uses Google Analytics 4 to understand aggregate website usage, such as pages viewed, general interaction with site content, browser and device information, and the source of visits. This helps improve the website and its learning resources.</p>
-          <p>Google Analytics is not started unless you choose “Accept analytics” in the consent notice. If you choose “Reject”, optional analytics remains disabled. Your choice is stored in this browser so the notice does not need to be shown on every page. You can clear the website's local storage in your browser to be asked again.</p>
+          <p><small>Website: autologicacademy.co.uk · Last updated: 8 December 2026</small></p>
+          <section><h2>Information this website handles</h2>
+          <p>The public diagnostic tools do not ask you to create an account. The symptom checker's vehicle details and answers remain in your browser session and are not submitted to an AutoLogic Academy application server. The OBD-II reference application searches its published reference data; it does not connect to your vehicle or collect live ECU data.</p>
+          <p>If you email AutoLogic Academy, the message may contain your email address, name if supplied, and the information you choose to include. Please do not email passwords, payment-card details or unnecessary sensitive information.</p>
+          <p>The website is hosted using GitHub Pages. GitHub may process technical request information needed to deliver, maintain and protect the hosting service. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Pages information</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub's Privacy Statement</a>.</p>
           </section>
-          <section><h2>Who processes analytics information?</h2>
-          <p>If you consent, information is sent to Google Analytics, a service provided by Google. Google's handling of information is described in its <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/6004245" rel="noopener">Analytics data safeguards</a>. Analytics data retention is controlled by the Google Analytics property settings.</p>
+          <section><h2>Purposes and lawful bases</h2>
+          <p>Optional Google Analytics is used to understand aggregate website usage and improve the learning resources. Its lawful basis is your consent. Analytics is not started unless you choose “Accept analytics”. If you choose “Reject”, optional analytics remains disabled.</p>
+          <p>Email correspondence is used to answer and manage your enquiry. The intended lawful basis is legitimate interests in responding to messages and administering the service. Technical hosting information is processed as needed to deliver and protect the website.</p>
           </section>
-          <section><h2>Purchases and external services</h2>
-          <p>Some product and course links may take you to external services, including Payhip. Those services operate under their own privacy notices and terms. This website's Google Analytics setup does not by itself confirm or record a completed purchase on an external checkout.</p>
+          <section><h2>Retention and consent choices</h2>
+          <p>In the AutoLogic Academy Google Analytics 4 property, the configured event-data retention period is 2 months and the configured user-data retention period is 14 months. The setting to reset user data on new activity is enabled. These are the retention controls shown in the property's Data retention settings; they do not describe the retention periods that may apply separately to records held by Google for other purposes or to email and hosting records.</p>
+          <p>Email correspondence is kept only for as long as reasonably needed to respond to and resolve the enquiry, and longer only where a legal obligation or the establishment, exercise or defence of legal claims requires it. Technical hosting records are subject to the hosting provider's applicable retention arrangements.</p>
+          <p>Your analytics choice is stored locally in this browser until you change it or clear the website's local storage. You can withdraw analytics consent using the “Change analytics preferences” control below. Withdrawing consent stops optional analytics from starting on subsequent page loads; you can also clear the saved choice in your browser.</p>
+          </section>
+          <section><h2>Who receives information?</h2>
+          <p>If you consent, analytics information is sent to Google Analytics, a service provided by Google. Google's handling of information is described in its <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/6004245" rel="noopener">Analytics data safeguards</a>. Google Analytics advertising storage and advertising personalisation signals are denied in this website's tag configuration.</p>
+          <p>If you follow a product or course link to Payhip, checkout takes place on Payhip's service and is subject to Payhip's own privacy notice and terms. This website does not ask you to enter payment-card details on its pages.</p>
+          </section>
+          <section><h2>Automated decisions</h2>
+          <p>The educational symptom checker organises answers into suggested next checks. It does not make decisions about you that produce legal or similarly significant effects.</p>
+          </section>
+          <section><h2>Who is responsible for this website?</h2>
+          <p>The data controller for this website is Michael McKenzie. AutoLogic Academy is the name used for the website and its services.</p>
+          <p>For privacy questions or to exercise your data protection rights, contact Michael McKenzie at <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>.</p>
+          </section>
+          <section><h2>Your rights and complaints</h2>
+          <p>Depending on the circumstances and the lawful basis used, you may have the right to request access to your personal information, correction, erasure, restriction of processing, objection or data portability. You can make a request using the contact email below.</p>
+          <p>You also have the right to complain to the UK Information Commissioner's Office (ICO): <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">how to complain to the ICO</a>.</p>
           </section>
           <section><h2>Contact and your choices</h2>
-          <p>You can reject optional analytics and continue to use the website. For questions about this notice or a privacy request, use the contact details provided on the relevant AutoLogic Academy product or service page.</p>
+          <p>For questions about this notice or to make a privacy request, email <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>. Please do not send passwords, payment-card details or other unnecessary sensitive information by email.</p>
+          <p>You can reject optional analytics and continue to use the website. To change your choice later, use the button below to reopen the consent choices.</p>
+          <p><button type="button" onclick="try{localStorage.removeItem('autologic_analytics_consent_v1')}finally{location.reload()}">Change analytics preferences</button></p>
           </section>
           <p><a href="/">Return to AutoLogic Academy</a></p>
           </main></body></html>
@@ -498,9 +519,12 @@ jobs:
           ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
           locs = {e.text for e in smroot.findall('.//{%s}loc' % ns)}
           privacy_url = 'https://autologicacademy.co.uk/privacy/'
-          if privacy_url not in locs:
-              url = ET.SubElement(smroot, '{%s}url' % ns)
-              ET.SubElement(url, '{%s}loc' % ns).text = privacy_url
+          # The privacy notice is deliberately noindex until legal details are verified.
+          # Keep it reachable from the consent banner, but out of the XML sitemap.
+          for entry in list(smroot.findall('{%s}url' % ns)):
+              loc = entry.find('{%s}loc' % ns)
+              if loc is not None and loc.text == privacy_url:
+                  smroot.remove(entry)
           ET.register_namespace('', ns)
           tree.write(sitemap, encoding='utf-8', xml_declaration=True)
           for page in root.rglob('*.html'):
@@ -514,6 +538,32 @@ jobs:
           PY
           echo "GA4 measurement ID configured with analytics disabled until explicit visitor consent."
           
+      - name: Block publication until privacy details are verified
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/privacy/index.html')
+          if not p.is_file():
+              raise SystemExit('PRIVACY RELEASE BLOCKED: privacy notice is missing.')
+          html = p.read_text(encoding='utf-8')
+          required = (
+              'The data controller for this website is Michael McKenzie.',
+              'Michael McKenzie at <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>',
+              'event-data retention period is 2 months',
+              'user-data retention period is 14 months',
+              'reset user data on new activity is enabled',
+              'name="robots" content="noindex,nofollow"',
+          )
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit('PRIVACY RELEASE BLOCKED: missing confirmed controller or GA4 disclosures: ' + ', '.join(missing))
+          forbidden = ('AUTOLOGIC_PRIVACY_RELEASE_BLOCKER', 'identity and contact details of the data controller have not yet been verified')
+          present = [item for item in forbidden if item in html]
+          if present:
+              raise SystemExit('PRIVACY RELEASE BLOCKED: unresolved controller placeholder remains: ' + ', '.join(present))
+          print('Privacy content checks passed: confirmed controller identity and GA4 retention values; privacy page remains noindex.')
+          PY
+
       - name: Add custom domain for GitHub Pages
         run: echo 'autologicacademy.co.uk' > /tmp/deploy/CNAME
 

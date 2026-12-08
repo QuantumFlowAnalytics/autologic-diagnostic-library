@@ -48,3 +48,7 @@ AutoLogic is an informational reference. It does not connect to a vehicle, read 
 - [Payhip product page](https://payhip.com/b/tiKwM)
 - [GitHub repository](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library)
 - [Deployment workflow](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/workflows/deploy.yml)
+
+## Winter Diagnostic Challenge
+
+A free, mobile-friendly interactive training experience is published at https://autologicacademy.co.uk/winter-diagnostic-challenge/. It contains two simulated learning cases: cold-morning slow cranking with battery and voltage-drop testing, and a diesel cold-start investigation that distinguishes engine-speed, preheat and fuel-pressure evidence. All example readings are explicitly illustrative, not vehicle specifications.

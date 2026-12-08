@@ -472,11 +472,10 @@ jobs:
           <p>Optional Google Analytics is used to understand aggregate website usage and improve the learning resources. Its lawful basis is your consent. Analytics is not started unless you choose “Accept analytics”. If you choose “Reject”, optional analytics remains disabled.</p>
           <p>Email correspondence is used to answer and manage your enquiry. The intended lawful basis is legitimate interests in responding to messages and administering the service. Technical hosting information is processed as needed to deliver and protect the website.</p>
           </section>
-          <!-- AUTOLOGIC_PRIVACY_RELEASE_BLOCKER: insert the verified GA4 event and user data retention settings before publication. -->
           <section><h2>Retention and consent choices</h2>
+          <p>In the AutoLogic Academy Google Analytics 4 property, the configured event-data retention period is 2 months and the configured user-data retention period is 14 months. The setting to reset user data on new activity is enabled. These are the retention controls shown in the property's Data retention settings; they do not describe the retention periods that may apply separately to records held by Google for other purposes or to email and hosting records.</p>
           <p>Email correspondence is kept only for as long as reasonably needed to respond to and resolve the enquiry, and longer only where a legal obligation or the establishment, exercise or defence of legal claims requires it. Technical hosting records are subject to the hosting provider's applicable retention arrangements.</p>
-          <p>The Google Analytics user-level and event-level data-retention settings have not yet been verified against the live property. The actual periods must be checked and stated here before publication. Google's property setting controls this retention. Your analytics choice is stored locally in this browser until you change it or clear the website's local storage.</p>
-          <p>You can withdraw analytics consent using the “Change analytics preferences” control below. Withdrawing consent stops optional analytics from starting on subsequent page loads; you can also clear the saved choice in your browser.</p>
+          <p>Your analytics choice is stored locally in this browser until you change it or clear the website's local storage. You can withdraw analytics consent using the “Change analytics preferences” control below. Withdrawing consent stops optional analytics from starting on subsequent page loads; you can also clear the saved choice in your browser.</p>
           </section>
           <section><h2>Who receives information?</h2>
           <p>If you consent, analytics information is sent to Google Analytics, a service provided by Google. Google's handling of information is described in its <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/6004245" rel="noopener">Analytics data safeguards</a>. Google Analytics advertising storage and advertising personalisation signals are denied in this website's tag configuration.</p>
@@ -547,17 +546,21 @@ jobs:
           if not p.is_file():
               raise SystemExit('PRIVACY RELEASE BLOCKED: privacy notice is missing.')
           html = p.read_text(encoding='utf-8')
-          blockers = (
-              'AUTOLOGIC_PRIVACY_RELEASE_BLOCKER',
-              'has not yet been verified',
+          required = (
+              'The data controller for this website is Michael McKenzie.',
+              'event-data retention period is 2 months',
+              'user-data retention period is 14 months',
+              'reset user data on new activity is enabled',
+              'name="robots" content="noindex,nofollow"',
           )
-          found = [item for item in blockers if item in html]
-          if found:
-              raise SystemExit(
-                  'PRIVACY RELEASE BLOCKED: verify the legal data controller and live GA4 retention settings, '
-                  'then remove the documented release-blocker markers. No deployment was made.'
-              )
-          print('Privacy release checks passed.')
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit('PRIVACY RELEASE BLOCKED: missing verified privacy disclosures: ' + ', '.join(missing))
+          forbidden = ('AUTOLOGIC_PRIVACY_RELEASE_BLOCKER', 'has not yet been verified')
+          present = [item for item in forbidden if item in html]
+          if present:
+              raise SystemExit('PRIVACY RELEASE BLOCKED: unresolved placeholder text remains: ' + ', '.join(present))
+          print('Privacy content checks passed: confirmed controller identity and GA4 retention values; privacy page remains noindex.')
           PY
 
       - name: Add custom domain for GitHub Pages

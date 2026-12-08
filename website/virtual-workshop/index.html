@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071019">
+<meta name="description" content="Practise automotive electrical fault-finding in a free virtual workshop. Use a simulated multimeter to investigate starter-circuit voltage drop and poor earth faults.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://autologicacademy.co.uk/virtual-workshop/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Virtual Electrical Workshop | AutoLogic Academy">
+<meta property="og:description" content="A free interactive starter-circuit voltage-drop exercise. Test before replacing parts.">
+<meta property="og:url" content="https://autologicacademy.co.uk/virtual-workshop/">
+<title>Virtual Electrical Workshop | AutoLogic Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#071019;--panel:#10202c;--panel2:#142b3a;--line:#29495d;--text:#f4f8fb;--muted:#b8c8d2;--cyan:#25d5e8;--blue:#1687d4;--green:#8fe0ad;--amber:#ffd28a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#123b55 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif}a{color:#73e4ef}.wrap{width:min(1040px,92%);margin:auto}header{border-bottom:1px solid var(--line);padding:18px 0;background:#071019eF}.brand{font-weight:900;letter-spacing:.08em;color:#fff;text-decoration:none;text-transform:uppercase}.brand span{color:var(--cyan)}main{padding:34px 0 70px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(36px,7vw,62px);line-height:1.03;letter-spacing:-.045em;margin:10px 0 16px}h2{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:5px 0 12px}.lead{font-size:19px;color:#d0e0e8;max-width:820px}.panel{background:linear-gradient(145deg,#122635,#0d1a25);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,28px);margin:20px 0}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.toolbox{background:#07131c;border:1px solid #31546a;border-radius:12px;padding:18px}.meter{background:#dce7e8;color:#14252b;border-radius:9px;padding:15px;margin-bottom:14px;font-family:ui-monospace,monospace}.meter small{display:block;color:#52666c;font:700 11px Arial;letter-spacing:.1em}.reading{font-size:clamp(30px,6vw,44px);font-weight:900;letter-spacing:-.04em}.meter-label{font-size:12px;color:#52666c}.buttons{display:grid;gap:10px}.buttons button,button,.btn{font:inherit;font-weight:800;border:1px solid #3acddd;border-radius:8px;background:#087cae;color:white;padding:12px 15px;cursor:pointer;text-align:left}.buttons button:hover,button:hover,.btn:hover{filter:brightness(1.15)}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}.buttons button:disabled{opacity:.5;cursor:default}.status{padding:14px;background:#091721;border:1px solid var(--line);border-radius:9px;margin-top:14px;color:var(--muted)}.good{color:var(--green)}.warn{color:var(--amber)}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.step{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted)}.step.done{border-color:#3c966b;color:var(--green)}.step.active{border-color:var(--cyan);color:var(--cyan)}.diagram{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:18px 0}.component{border:1px solid #3a5d70;background:#0b1923;border-radius:9px;padding:14px;text-align:center}.wire{height:3px;background:linear-gradient(90deg,#e64d4d,#e4c75b);min-width:25px}.note{font-size:13px;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.secondary{background:#172d3c;border-color:#496579}.hidden{display:none}.result{border-left:4px solid var(--green);padding:14px;background:#0b1b20;margin-top:14px}.score{font-weight:900;color:var(--cyan)}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}@media(max-width:760px){.grid{grid-template-columns:1fr}.diagram{grid-template-columns:1fr}.wire{height:12px;width:3px;min-width:0;margin:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">AUTO<span>LOGIC</span> ACADEMY</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Free practical learning · Virtual workshop 01</p>
+<h1>Test the circuit.<br><span style="color:var(--cyan)">Prove the fault.</span></h1>
+<p class="lead">A vehicle arrives with a slow-cranking complaint. Use the simulated multimeter to gather evidence, locate the voltage loss and verify the repair. The exercise rewards a sound test sequence, not parts guessing.</p>
+<section class="panel">
+<div class="steps" aria-label="Exercise progress"><span class="step active" id="s1">01 · Complaint</span><span class="step" id="s2">02 · Battery</span><span class="step" id="s3">03 · Positive side</span><span class="step" id="s4">04 · Earth side</span><span class="step" id="s5">05 · Verify</span></div>
+<h2>Customer job card · VA-001</h2>
+<p><strong>Customer report:</strong> “The engine turns over slowly, especially first thing in the morning. It eventually starts. The battery is relatively new.”</p>
+<p class="note">Training vehicle: generic 12 V negative-earth system. All readings are simulated illustrative values, not OEM specifications or measurements from a real vehicle.</p>
+<div class="diagram" aria-label="Simplified starter circuit diagram"><div class="component">Battery<br><strong>12 V</strong></div><div class="wire"></div><div class="component">Starter motor<br><strong>Cranking load</strong></div></div>
+<div class="grid">
+<div>
+<h2>Choose your next test</h2>
+<p class="note">Select a measurement. Read the result before deciding what it means.</p>
+<div class="buttons" id="testButtons">
+<button data-test="rest">A. Measure battery voltage at rest</button>
+<button data-test="crank">B. Measure battery voltage while cranking</button>
+<button data-test="positive">C. Voltage-drop test: battery positive to starter B+</button>
+<button data-test="earth">D. Voltage-drop test: starter casing to battery negative</button>
+<button data-test="guess">E. Replace the starter immediately</button>
+</div>
+<div class="status" id="feedback" aria-live="polite">Start with a measurement that establishes the battery's condition. A code or symptom alone cannot identify the failed component.</div>
+<div class="actions"><button class="secondary" id="reset">Reset exercise</button><button id="diagnose" class="hidden">Submit diagnosis</button></div>
+</div>
+<aside class="toolbox">
+<div class="eyebrow">Virtual multimeter</div>
+<div class="meter"><small id="mode">DC VOLTS · SIMULATED</small><div class="reading" id="reading">— — —</div><div class="meter-label" id="meterLabel">Select a test to display a reading</div></div>
+<p class="note"><strong>Lead placement matters.</strong> A voltage-drop test is performed across the section being assessed while the circuit is operating under load.</p>
+<p class="note">Never use resistance or continuity mode on an energised circuit. Isolate the circuit and follow the vehicle-specific safety procedure before resistance testing.</p>
+</aside>
+</div>
+<div id="diagnosisPanel" class="result hidden">
+<h2>Diagnosis and verification</h2>
+<p>The simulated readings indicate excessive voltage loss on the earth return path. The battery-rest and cranking readings alone did not prove the battery or starter was faulty.</p>
+<p><strong>Evidence-led conclusion:</strong> inspect and test the battery negative cable, terminal connections, engine/gearbox earth strap and their contact points. Repair only the confirmed defect, then repeat the same loaded voltage-drop test and confirm normal cranking performance.</p>
+<p class="note">This exercise does not provide universal pass/fail limits. Real limits and test conditions must come from reliable service information for the exact vehicle.</p>
+</div>
+</section>
+<section class="panel"><h2>What this exercise teaches</h2><ul><li>Battery voltage at rest and under load are different measurements.</li><li>Voltage-drop testing assesses resistance in a live, loaded circuit.</li><li>Testing the positive and earth paths separately helps locate where voltage is being lost.</li><li>A repair is not verified until the original test is repeated and the complaint is resolved.</li></ul><p class="note">This is a learning simulator, not a diagnostic tool connected to a vehicle. No live ECU data, code reading, coding or active tests are performed.</p></section>
+<p><a href="/winter-diagnostic-challenge/">Try the Winter Diagnostic Challenge</a> · <a href="/guides/">Browse free diagnostic guides</a> · <a href="/app/">Open the generic OBD-II reference library</a></p>
+</main>
+<footer><div class="wrap">AutoLogic Academy · Evidence before parts. Testing before guesswork. · <a href="/">Home</a></div></footer>
+<script>
+(()=>{const readings={rest:{value:"12.62 V",mode:"DC VOLTS · AT REST",label:"Across battery posts, engine off",message:"A stable resting voltage is recorded. This is useful baseline evidence, but it does not prove the battery can deliver sufficient current under load.",score:1},crank:{value:"10.1 V",mode:"DC VOLTS · CRANKING",label:"Across battery posts during crank",message:"The voltage falls during cranking. Record the value and test conditions. Do not condemn the battery from one illustrative number; continue by measuring voltage loss through each side of the starter circuit.",score:1},positive:{value:"0.08 V",mode:"VOLTAGE DROP · POSITIVE SIDE",label:"Battery positive post to starter B+ during crank",message:"The simulated positive-side drop is small in this exercise. The positive cable path is not where the major voltage loss appears to be. Test the return path next.",score:2},earth:{value:"0.92 V",mode:"VOLTAGE DROP · EARTH SIDE",label:"Starter casing to battery negative post during crank",message:"A much larger drop is measured on the earth side in this simulated case. This points towards excessive resistance in the return path. Inspect connections and the engine earth strap, then confirm the actual defect before repair.",score:3},guess:{value:"NO READING",mode:"NO TEST PERFORMED",label:"Parts replacement is not a measurement",message:"Replacing the starter now would be guesswork. The test sequence has not established that the starter is faulty. Choose measurements that isolate the circuit section first.",score:0}};let done=new Set(),score=0;const $=id=>document.getElementById(id);function updateSteps(){["rest","crank","positive","earth"].forEach((k,i)=>{const el=$("s"+(i+2));if(el){el.classList.toggle("done",done.has(k));el.classList.toggle("active",!done.has(k)&&(["rest","crank","positive","earth"].find(x=>!done.has(x))===k));}});$("s5").classList.toggle("active",done.has("earth"));}document.querySelectorAll("[data-test]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.test,r=readings[k];$("mode").textContent=r.mode;$("reading").textContent=r.value;$("meterLabel").textContent=r.label;$("feedback").textContent=r.message;$("feedback").className="status "+(k==="earth"?"warn":"");if(k!=="guess"&&!done.has(k)){done.add(k);score+=r.score;}updateSteps();if(done.has("earth"))$("diagnose").classList.remove("hidden");}));$("diagnose").addEventListener("click",()=>{$("diagnosisPanel").classList.remove("hidden");$("diagnose").textContent="Diagnosis revealed";$("diagnose").disabled=true;$("feedback").textContent="You completed the key measurements. The evidence points to the earth return path, not an automatic battery or starter replacement.";});$("reset").addEventListener("click",()=>{done.clear();score=0;$("mode").textContent="DC VOLTS · SIMULATED";$("reading").textContent="— — —";$("meterLabel").textContent="Select a test to display a reading";$("feedback").textContent="Start with a measurement that establishes the battery's condition. A code or symptom alone cannot identify the failed component.";$("feedback").className="status";$("diagnosisPanel").classList.add("hidden");$("diagnose").classList.add("hidden");$("diagnose").disabled=false;$("diagnose").textContent="Submit diagnosis";updateSteps();});updateSteps();})();
+</script>
+</body>
+</html>

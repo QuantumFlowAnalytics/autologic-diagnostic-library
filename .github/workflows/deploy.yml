@@ -485,8 +485,9 @@ jobs:
           <p>The educational symptom checker organises answers into suggested next checks. It does not make decisions about you that produce legal or similarly significant effects.</p>
           </section>
           <section><h2>Who is responsible for this website?</h2>
-          <p>The data controller for this website is Michael McKenzie. AutoLogic Academy is the name used for the website and its services.</p>
-          <p>For privacy questions or to exercise your data protection rights, contact Michael McKenzie at <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>.</p>
+          <p>The identity and contact details of the data controller have not yet been verified for publication. This privacy notice is a draft and must not be published until the controller's legal identity and appropriate contact details have been confirmed.</p>
+          <p>For privacy questions, the website contact address is <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>. This email address does not, by itself, identify the data controller.</p>
+          <p>AUTOLOGIC_PRIVACY_RELEASE_BLOCKER: verify and approve the data controller identity and public contact details before release.</p>
           </section>
           <section><h2>Your rights and complaints</h2>
           <p>Depending on the circumstances and the lawful basis used, you may have the right to request access to your personal information, correction, erasure, restriction of processing, objection or data portability. You can make a request using the contact email below.</p>
@@ -547,20 +548,18 @@ jobs:
               raise SystemExit('PRIVACY RELEASE BLOCKED: privacy notice is missing.')
           html = p.read_text(encoding='utf-8')
           required = (
-              'The data controller for this website is Michael McKenzie.',
               'event-data retention period is 2 months',
               'user-data retention period is 14 months',
               'reset user data on new activity is enabled',
               'name="robots" content="noindex,nofollow"',
+              'AUTOLOGIC_PRIVACY_RELEASE_BLOCKER: verify and approve the data controller identity',
           )
           missing = [item for item in required if item not in html]
           if missing:
-              raise SystemExit('PRIVACY RELEASE BLOCKED: missing verified privacy disclosures: ' + ', '.join(missing))
-          forbidden = ('AUTOLOGIC_PRIVACY_RELEASE_BLOCKER', 'has not yet been verified')
-          present = [item for item in forbidden if item in html]
-          if present:
-              raise SystemExit('PRIVACY RELEASE BLOCKED: unresolved placeholder text remains: ' + ', '.join(present))
-          print('Privacy content checks passed: confirmed controller identity and GA4 retention values; privacy page remains noindex.')
+              raise SystemExit('PRIVACY RELEASE BLOCKED: missing verified retention or explicit controller release blocker: ' + ', '.join(missing))
+          if 'The data controller for this website is Michael McKenzie.' in html:
+              raise SystemExit('PRIVACY RELEASE BLOCKED: controller identity has not been confirmed for publication.')
+          raise SystemExit('PRIVACY RELEASE BLOCKED: controller legal identity and public contact details still require user confirmation.')
           PY
 
       - name: Add custom domain for GitHub Pages

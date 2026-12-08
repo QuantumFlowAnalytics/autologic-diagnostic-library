@@ -267,9 +267,9 @@ jobs:
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 13:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 13 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 13 canonical URLs are present.')
+          if len(urls) != 14:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 14 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 14 canonical URLs are present.')
           PY
           echo "Verified all seven guides and all thirteen sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html

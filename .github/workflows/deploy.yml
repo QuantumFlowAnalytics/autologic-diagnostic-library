@@ -219,6 +219,9 @@ jobs:
           cp -a website/guides/. /tmp/deploy/guides/
           mkdir -p /tmp/deploy/winter-diagnostic-challenge
           cp website/winter-diagnostic-challenge/index.html /tmp/deploy/winter-diagnostic-challenge/index.html
+          mkdir -p /tmp/deploy/virtual-workshop
+          cp website/virtual-workshop/index.html /tmp/deploy/virtual-workshop/index.html
+          test -f /tmp/deploy/virtual-workshop/index.html
           test -f /tmp/deploy/winter-diagnostic-challenge/index.html
           test -f /tmp/deploy/guides/how-to-use-obd2-scanner/index.html
           test -f /tmp/deploy/guides/why-is-my-engine-management-light-on/index.html
@@ -238,6 +241,7 @@ jobs:
               'https://autologicacademy.co.uk/app/',
               'https://autologicacademy.co.uk/guides/',
               'https://autologicacademy.co.uk/winter-diagnostic-challenge/',
+              'https://autologicacademy.co.uk/virtual-workshop/',
               'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
               'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
               'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',
@@ -248,11 +252,11 @@ jobs:
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 10:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 10 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 10 canonical URLs are present.')
+          if len(urls) != 11:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 11 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 11 canonical URLs are present.')
           PY
-          echo "Verified all six guides and all ten sitemap URLs in final Pages artifact."
+          echo "Verified all six guides and all eleven sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json

@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "AutoLogic Academy",
+  "short_name": "AutoLogic",
+  "description": "Automotive diagnostics, electrical fault-finding and OBD-II reference.",
+  "start_url": "/?source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080b10",
+  "theme_color": "#080b10",
+  "icons": [
+    {
+      "src": "/autologic-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

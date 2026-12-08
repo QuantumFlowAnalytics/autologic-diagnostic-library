@@ -111,8 +111,13 @@ jobs:
           missing = [item for item in required if item not in workflow]
           if missing:
               raise SystemExit("Privacy release validation failed: " + ", ".join(missing))
-          if "AUTOLOGIC_PRIVACY_RELEASE_BLOCKER" in workflow:
-              raise SystemExit("Unresolved privacy placeholder marker remains.")
+          start = workflow.find("cat > /tmp/deploy/privacy/index.html <<'HTML'")
+          end = workflow.find("\n          HTML", start)
+          if start < 0 or end < 0:
+              raise SystemExit("Could not isolate the generated privacy notice template.")
+          privacy_html = workflow[start:end]
+          if "AUTOLOGIC_PRIVACY_RELEASE_BLOCKER" in privacy_html or "has not yet been verified" in privacy_html:
+              raise SystemExit("Unresolved privacy placeholder remains in the generated notice.")
           if "privacy_url = 'https://autologicacademy.co.uk/privacy/'" not in workflow or "smroot.remove(entry)" not in workflow:
               raise SystemExit("Privacy URL is not explicitly removed from the XML sitemap.")
           print("Verified controller identity, exact GA4 retention settings, fail-closed privacy checks and sitemap exclusion.")

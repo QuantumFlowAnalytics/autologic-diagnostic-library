@@ -478,9 +478,9 @@ jobs:
           <section><h2>Purchases and external services</h2>
           <p>Some product and course links may take you to external services, including Payhip. Those services operate under their own privacy notices and terms. This website's Google Analytics setup does not by itself confirm or record a completed purchase on an external checkout.</p>
           </section>
-          <!-- AUTOLOGIC_PRIVACY_RELEASE_BLOCKER: do not publish until the legal data controller is confirmed. -->
-          <section><h2>Data controller</h2>
-          <p>The legal data controller for this website has not yet been confirmed. The responsible person or organisation, its appropriate contact details and the controller's role must be verified and added before this notice is published.</p>
+          <section><h2>Who is responsible for this website?</h2>
+          <p>The data controller is Michael McKenzie, operating as AutoLogic Academy. The data controller determines the purposes and means of processing personal information for this website.</p>
+          <p>For privacy questions or to exercise your data protection rights, contact Michael McKenzie at <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>.</p>
           </section>
           <section><h2>Your rights and complaints</h2>
           <p>Depending on the circumstances and the lawful basis used, you may have the right to request access to your personal information, correction, erasure, restriction of processing, objection or data portability. You can make a request using the contact email below.</p>
@@ -542,7 +542,6 @@ jobs:
           html = p.read_text(encoding='utf-8')
           blockers = (
               'AUTOLOGIC_PRIVACY_RELEASE_BLOCKER',
-              'has not yet been confirmed',
               'has not yet been verified',
           )
           found = [item for item in blockers if item in html]

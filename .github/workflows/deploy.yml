@@ -208,6 +208,8 @@ jobs:
           cp -a /tmp/app-stage/. /tmp/deploy/app/
           cp website/index.html /tmp/deploy/index.html
           cp website/autologic-share-preview.webp /tmp/deploy/autologic-share-preview.webp
+          cp website/apple-touch-icon-v2.png /tmp/deploy/apple-touch-icon-v2.png
+          cp website/manifest.webmanifest /tmp/deploy/manifest.webmanifest
           cp website/autologic-hero-small.jpg /tmp/deploy/autologic-hero-small.jpg
           mkdir -p /tmp/deploy/website
           cp website/index.html /tmp/deploy/website/index.html
@@ -268,6 +270,33 @@ jobs:
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json
           echo "Academy homepage published at /; diagnostic application preserved at /app/."
+
+      - name: Verify branded Apple touch icon and web manifest in final Pages root
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          root = Path('/tmp/deploy')
+          html = (root / 'index.html').read_text(encoding='utf-8')
+          expected_link = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">'
+          expected_manifest = '<link rel="manifest" href="/manifest.webmanifest">'
+          if expected_link not in html:
+              raise SystemExit('BRANDED ICON BLOCKED: root homepage does not reference the exact Apple touch icon URL.')
+          if expected_manifest not in html:
+              raise SystemExit('BRANDED ICON BLOCKED: root homepage does not reference /manifest.webmanifest.')
+          icon_path = root / 'apple-touch-icon-v2.png'
+          data = icon_path.read_bytes()
+          if data[:8] != b'\\x89PNG\\r\\n\\x1a\\n':
+              raise SystemExit('BRANDED ICON BLOCKED: apple-touch-icon-v2.png is not a valid PNG.')
+          width, height = struct.unpack('>II', data[16:24])
+          if (width, height) != (180, 180):
+              raise SystemExit(f'BRANDED ICON BLOCKED: expected 180x180 PNG, found {width}x{height}.')
+          manifest = json.loads((root / 'manifest.webmanifest').read_text(encoding='utf-8'))
+          matches = [item for item in manifest.get('icons', []) if item.get('src') == '/apple-touch-icon-v2.png' and item.get('sizes') == '180x180' and item.get('type') == 'image/png']
+          if not matches:
+              raise SystemExit('BRANDED ICON BLOCKED: web manifest does not reference the same 180x180 PNG.')
+          print(f'BRANDED ICON VALIDATION PASSED: homepage and manifest use /apple-touch-icon-v2.png; PNG signature valid; dimensions {width}x{height}.')
+          PY
 
       - name: Finalise service worker after final /app assembly
         env:

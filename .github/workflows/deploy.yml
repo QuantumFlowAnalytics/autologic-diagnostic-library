@@ -513,9 +513,12 @@ jobs:
           ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
           locs = {e.text for e in smroot.findall('.//{%s}loc' % ns)}
           privacy_url = 'https://autologicacademy.co.uk/privacy/'
-          if privacy_url not in locs:
-              url = ET.SubElement(smroot, '{%s}url' % ns)
-              ET.SubElement(url, '{%s}loc' % ns).text = privacy_url
+          # The privacy notice is deliberately noindex until legal details are verified.
+          # Keep it reachable from the consent banner, but out of the XML sitemap.
+          for entry in list(smroot.findall('{%s}url' % ns)):
+              loc = entry.find('{%s}loc' % ns)
+              if loc is not None and loc.text == privacy_url:
+                  smroot.remove(entry)
           ET.register_namespace('', ns)
           tree.write(sitemap, encoding='utf-8', xml_declaration=True)
           for page in root.rglob('*.html'):

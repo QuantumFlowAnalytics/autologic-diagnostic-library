@@ -208,6 +208,7 @@ jobs:
           cp -a /tmp/app-stage/. /tmp/deploy/app/
           cp website/index.html /tmp/deploy/index.html
           cp website/autologic-share-preview.webp /tmp/deploy/autologic-share-preview.webp
+          cp website/autologic-hero-small.jpg /tmp/deploy/autologic-hero-small.jpg
           mkdir -p /tmp/deploy/website
           cp website/index.html /tmp/deploy/website/index.html
           cp website/sitemap.xml /tmp/deploy/website/sitemap.xml

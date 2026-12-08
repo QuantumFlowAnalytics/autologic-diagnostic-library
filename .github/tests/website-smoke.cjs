@@ -7,6 +7,8 @@ const { chromium } = require('playwright');
     { name: 'mobile-home', url: 'http://127.0.0.1:4173/', viewport: { width: 390, height: 844 }, isMobile: true },
     { name: 'desktop-symptom-checker', url: 'http://127.0.0.1:4173/diagnostic-assistant/', viewport: { width: 1365, height: 900 } },
     { name: 'mobile-symptom-checker', url: 'http://127.0.0.1:4173/diagnostic-assistant/', viewport: { width: 390, height: 844 }, isMobile: true },
+    { name: 'desktop-car-help', url: 'http://127.0.0.1:4173/car-help/', viewport: { width: 1365, height: 900 } },
+    { name: 'mobile-car-help', url: 'http://127.0.0.1:4173/car-help/', viewport: { width: 390, height: 844 }, isMobile: true },
   ];
   const failures = [];
   for (const target of targets) {

@@ -123,6 +123,9 @@ jobs:
           cp robots.txt /tmp/deploy/robots.txt
           mkdir -p /tmp/deploy/guides
           cp -a website/guides/. /tmp/deploy/guides/
+          mkdir -p /tmp/deploy/car-help
+          cp -a website/car-help/. /tmp/deploy/car-help/
+          echo "Published customer problem hub at /car-help/."
           echo "Published all beginner SEO guides at /guides/."
           mkdir -p /tmp/deploy/website
           cp website/index.html /tmp/deploy/website/index.html
@@ -220,6 +223,9 @@ jobs:
           # The app-stage is rebuilt above, so publish the guide pages AFTER that rebuild.
           mkdir -p /tmp/deploy/guides
           cp -a website/guides/. /tmp/deploy/guides/
+          mkdir -p /tmp/deploy/car-help
+          cp -a website/car-help/. /tmp/deploy/car-help/
+          test -f /tmp/deploy/car-help/index.html
           mkdir -p /tmp/deploy/winter-diagnostic-challenge
           cp website/winter-diagnostic-challenge/index.html /tmp/deploy/winter-diagnostic-challenge/index.html
           mkdir -p /tmp/deploy/virtual-workshop

@@ -98,7 +98,7 @@ jobs:
       - name: Install browser-test dependencies
         run: |
           npm install --no-save playwright axe-core
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
 
       - name: Run desktop/mobile browser and accessibility smoke tests
         shell: bash

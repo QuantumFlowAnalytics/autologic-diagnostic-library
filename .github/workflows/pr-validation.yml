@@ -95,6 +95,23 @@ jobs:
           print(f"Validated {len(pages)} changed HTML page(s), page titles, unique IDs and inline JavaScript syntax.")
           PY
 
+      - name: Install browser-test dependencies
+        run: |
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+
+      - name: Run desktop/mobile browser and accessibility smoke tests
+        shell: bash
+        run: |
+          python3 -m http.server 4173 --directory website >/tmp/autologic-web.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node .github/tests/website-smoke.cjs
+
       - name: Validate privacy release disclosures and sitemap handling
         run: |
           python3 - <<'PY'

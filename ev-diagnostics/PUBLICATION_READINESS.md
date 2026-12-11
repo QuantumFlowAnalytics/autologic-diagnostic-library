@@ -13,6 +13,7 @@
 - Interactive case lab.
 - Interactive battery, thermal and charging data visualiser.
 - Low-voltage supply and DC–DC converter diagnostic module.
+- Thermal-management diagnostic module and conceptual system diagram.
 - Main EV preview HTML with navigation links.
 
 ## Critical publication blockers
@@ -88,3 +89,14 @@ The prior checks verified file content, links and static markers only. They did 
 - Re-fetched the new module, overview, data visualiser and this gate from the development branch. No TODO/TBD/FIXME markers were found in those checked files.
 - These checks are repository-content checks only. They do not constitute execution in Safari, Chrome or Firefox.
 - The PDF remains deliberately deferred until the content and rendered interface pass the publication gates above.
+
+
+## Additional development record — 11 December 2026 (continued)
+
+- Added Module 13: BEV thermal-management systems and diagnostic reasoning.
+- Added an original conceptual SVG showing battery, power-electronics, motor, coolant, heat-exchanger, refrigerant and cabin thermal relationships.
+- Added a prominent diagram limitation: it is not an OEM plumbing or service schematic.
+- Linked Module 13 from the EV overview.
+- Re-fetched Module 13, the SVG and overview from GitHub. The module link and SVG title/description are present; no TODO/TBD/FIXME markers were found in those checked files.
+- Research basis includes HSE vehicle and refrigerant safety guidance, NREL/SAE thermal-management research and US DOE integrated-loop examples. Research examples are explicitly not presented as universal vehicle layouts.
+- No browser execution, physical vehicle test, OEM-specific procedure validation or independent safety sign-off is claimed.

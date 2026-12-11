@@ -152,3 +152,21 @@ The prior checks verified file content, links and static markers only. They did 
 - **QA automation correction:** First workflow execution exposed an escaping error in the JavaScript QA script's regular expression. The script has been corrected and committed; a fresh run is required to confirm the correction. The initial failed run is retained as evidence of the defect being caught and addressed.
 
 - **QA automation correction 2:** A second run exposed escaped backticks in the generated script. The script has been rewritten without template-literal interpolation and committed. A new workflow run is required; do not treat previous failed runs as a pass.
+
+
+## Automated static QA result — PASS
+
+- **Workflow:** EV Preview Static QA, run 1.
+- **Run:** https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/48882733912
+- **Tested commit:** `a467c0ad516e2af37d46e506667060e92aba19ef`
+- **Result:** GitHub Actions job completed successfully.
+- **Required assets:** 21 checked and present.
+- **HTML pages:** 4 checked — overview, case lab, symptom pathway explorer and data visualiser.
+- **Inline JavaScript:** one inline script per page passed Node.js syntax compilation.
+- **HTML local links:** 23 overview links checked; no broken local links reported.
+- **Duplicate HTML IDs:** none reported.
+- **Responsive viewport metadata:** present on all four pages.
+- **Synthetic-data warnings:** present in case studies and data visualiser.
+- **Failures:** none.
+
+**What this PASS does not establish:** rendered browser behaviour, real iPhone/Android/desktop layout, accessibility with assistive technology, chart correctness in a browser, interactive decision logic, OEM technical validity, safety sign-off, image licensing or final PDF integrity. Those remain separate release gates.

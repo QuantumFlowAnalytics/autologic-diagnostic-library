@@ -131,7 +131,7 @@ jobs:
            if(value&&typeof value==="object")return en(value.label)||en(value.title)||en(value.description)||en(value)||"";
            return "";
           }
-          function humanise(value){return safe(value).replace(/[_-]+/g," ").replace(/\\b\\w/g,c=>c.toUpperCase());}
+          function humanise(value){return safe(value).replace(/[_-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
           function likelihoodLabel(value){const labels={high:"High",medium:"Medium",low:"Low"};return labels[String(value||"").toLowerCase()]||humanise(value||"Not rated");}
           function listSection(title,items){
            if(!arr(items).length)return "";

@@ -66,6 +66,21 @@ try {
     await page.locator("#again").click();
     if(!(await page.locator("body").innerText()).includes("SCENARIO 1 OF 4")) throw new Error("Reset failed");
   });
+  await check("Accessible tab keyboard navigation and focus", async () => {
+    await page.goto("http://127.0.0.1:4173/ev-diagnostics/index.html");
+    const tabs=page.locator('[role="tab"]');
+    if(await tabs.count()!==5) throw new Error("Expected five section tabs");
+    const selected=page.locator('[role="tab"][aria-selected="true"]');
+    if(await selected.getAttribute("tabindex")!=="0") throw new Error("Selected tab must be in tab order");
+    if(await page.locator('[role="tab"][aria-selected="false"][tabindex="0"]').count()!==0) throw new Error("Inactive tabs must not be in sequential tab order");
+    await selected.focus(); await page.keyboard.press("ArrowRight");
+    if(await page.locator("#t-architecture").getAttribute("aria-selected")!=="true") throw new Error("ArrowRight did not select next tab");
+    if(await page.evaluate(()=>document.activeElement.id)!=="t-architecture") throw new Error("ArrowRight did not move focus");
+    await page.keyboard.press("End");
+    if(await page.evaluate(()=>document.activeElement.id)!=="t-sources") throw new Error("End did not move focus to last tab");
+    await page.keyboard.press("Home");
+    if(await page.evaluate(()=>document.activeElement.id)!=="t-overview") throw new Error("Home did not move focus to first tab");
+  });
   await check("Responsive layout at 320, 375, 390, 768 and 1280 px", async () => {
     for(const width of [320,375,390,768,1280]){
       await page.setViewportSize({width,height:844}); await page.goto("http://127.0.0.1:4173/ev-diagnostics/index.html");
@@ -73,6 +88,6 @@ try {
     }
   });
   if(errors.length) failures.push("Browser console errors: "+errors.join(" | "));
-  console.log(JSON.stringify({browser:"Chromium headless",checks:7,consoleErrors:errors,failures},null,2));
+  console.log(JSON.stringify({browser:"Chromium headless",checks:8,consoleErrors:errors,failures},null,2));
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 if(failures.length) process.exit(1);

@@ -2,8 +2,9 @@
 # Mermaid diagrams are rendered as vector artwork during proof generation.
 """Build a clearly marked technical-review PDF from the EV Diagnostics Markdown source."""
 from pathlib import Path
-import re, html, os, subprocess, tempfile, hashlib, shutil
+import re, html, os, subprocess, tempfile, hashlib, shutil, time
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
@@ -62,15 +63,34 @@ def resolve_image_asset(relpath):
             raise RuntimeError("Unsupported remote image format: "+suffix)
         asset=BUILD_ASSET_CACHE/(hashlib.sha256(relpath.encode("utf-8")).hexdigest()+suffix)
         if not asset.exists():
-            request=Request(relpath,headers={"User-Agent":"AutoLogicAcademy-BEV-PDF/1.0"})
-            with urlopen(request,timeout=30) as response:
-                content_type=response.headers.get("Content-Type","").lower()
-                data=response.read(12*1024*1024+1)
-            if not content_type.startswith("image/"):
-                raise RuntimeError("Image URL did not return an image: "+relpath)
-            if len(data)>12*1024*1024:
-                raise RuntimeError("Remote image exceeds 12 MB safety limit: "+relpath)
-            asset.write_bytes(data)
+            request=Request(relpath,headers={"User-Agent":"AutoLogicAcademy-BEV-PDF/1.0 (educational publication build)"})
+            last_error=None
+            for attempt in range(3):
+                try:
+                    with urlopen(request,timeout=30) as response:
+                        content_type=response.headers.get("Content-Type","").lower()
+                        data=response.read(12*1024*1024+1)
+                    if not content_type.startswith("image/"):
+                        raise RuntimeError("Image URL did not return an image: "+relpath)
+                    if len(data)>12*1024*1024:
+                        raise RuntimeError("Remote image exceeds 12 MB safety limit: "+relpath)
+                    asset.write_bytes(data)
+                    last_error=None
+                    break
+                except HTTPError as exc:
+                    last_error=exc
+                    if exc.code not in (429, 500, 502, 503, 504):
+                        break
+                    time.sleep(2 ** attempt)
+                except (URLError, TimeoutError) as exc:
+                    last_error=exc
+                    time.sleep(2 ** attempt)
+            if last_error is not None:
+                # A third-party image host must not prevent the complete educational
+                # document from building. Keep the caption and image-credit record;
+                # report the omission clearly in the proof rather than failing.
+                print(f"WARNING: image not embedded (remote host unavailable): {relpath} — {last_error}")
+                return asset, True
         return asset, True
     asset=(ROOT/relpath).resolve()
     return asset, ROOT.resolve() in asset.parents
@@ -159,7 +179,11 @@ def parse_md(text, source_file):
                         img=Image(str(asset),width=174*mm,height=125*mm,kind="proportional")
                         out.extend([img,Spacer(1,7)])
                 else:
-                    out.append(Paragraph("<i>Illustration asset unavailable: "+inline(relpath)+"</i>",styles["Smallx"]))
+                    if relpath.startswith("https://"):
+                        note="Photograph not embedded in this proof because the external image host did not respond reliably. Its source, creator and licence remain recorded in IMAGE_CREDITS.md."
+                    else:
+                        note="Illustration asset unavailable: "+relpath
+                    out.append(Paragraph("<i>"+inline(note)+"</i>",styles["Smallx"]))
             i+=1; continue
         buf=[st]; i+=1
         while i<len(lines) and lines[i].strip() and not re.match(r"^(#{1,3})\s|^\s*[-*+]\s+|^\s*\d+[.)]\s+|^\s*\||^\s*```|^\s*>|^---$",lines[i]):

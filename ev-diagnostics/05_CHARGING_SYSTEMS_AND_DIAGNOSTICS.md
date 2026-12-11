@@ -4,6 +4,14 @@
 **Scope:** AC and DC conductive charging at system level. Vehicle inlet design, power paths, communications, control strategy and diagnostic access vary by manufacturer and market.  
 **Boundary:** This is not an EVSE installation guide, HV isolation procedure, connector pinout, live test instruction or OEM repair procedure.
 
+## Illustrated AC and DC charging paths
+
+![Side-by-side functional comparison of AC charging through the onboard charger and DC charging through the vehicle DC charging path](assets/bev-ac-dc-charging-paths.svg)
+
+**How to interpret the diagram:** the AC route shows the vehicle onboard charger performing AC-to-DC conversion. The DC route shows the external DC EVSE performing the principal conversion, with the vehicle's OEM-specific DC charging path managing connection to the battery-side system. The purple dashed line represents EV–EVSE signalling and communication, not the high-power conductor route.
+
+**Diagnostic lesson:** a successful DC session does not prove the onboard AC charger is healthy, because the OBC's AC conversion stage is not the principal DC charging conversion path. Conversely, an AC charging failure does not by itself condemn the OBC; the EVSE, supply, cable, inlet, signalling, LV wake-up, BMS permission and thermal conditions must also be considered.
+
 ## 1. The charging system is a vehicle–EVSE system
 
 Charging is not controlled by the vehicle alone. Successful charging depends on the vehicle, charging equipment (EVSE), supply, cable/connector, communication, safety interlocks, thermal conditions and battery acceptance limits working together.

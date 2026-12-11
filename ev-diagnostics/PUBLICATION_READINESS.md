@@ -170,3 +170,11 @@ The prior checks verified file content, links and static markers only. They did 
 - **Failures:** none.
 
 **What this PASS does not establish:** rendered browser behaviour, real iPhone/Android/desktop layout, accessibility with assistive technology, chart correctness in a browser, interactive decision logic, OEM technical validity, safety sign-off, image licensing or final PDF integrity. Those remain separate release gates.
+
+
+## Browser QA — first Chromium run and correction
+
+- Added Playwright-based Chromium checks for overview navigation, symptom selection, data visualiser tab/scenario updates, case-lab scoring/reset and horizontal overflow at 320, 375, 390 and 768 CSS-pixel widths.
+- The first browser run successfully exercised the overview, charging pathway, battery/charging visualiser scenarios, all four case-lab questions and the mobile overflow check, with no browser console errors.
+- It flagged one test assertion that expected the word “diverges” while the correct thermal scenario description says “departs”. The assertion was corrected to match the actual user-facing wording.
+- A fresh browser run is in progress against commit `9e73e157579b1f29a77edc022999284fc46d0a4e`. The first run remains recorded as failed; the corrected run must pass before this gate can be updated to a browser-QA pass.

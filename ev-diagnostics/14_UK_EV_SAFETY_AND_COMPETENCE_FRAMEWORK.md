@@ -13,7 +13,8 @@ The UK National Occupational Standards (NOS) separate several activities:
 - **IMIEV04:** isolate and re-energise HV systems. This is a distinct competence with vehicle assessment, risk assessment, PPE, work-area control, manufacturer procedure, test equipment and records. [S2]
 - **IMIEV05:** diagnose and rectify faults in EV powertrain and ancillary systems, excluding the HV battery, which is covered separately. [S3]
 - **IMIEV10:** diagnose, test and rectify faults in EV HV batteries, including determining battery condition. [S4]
-- **IMIEV02b:** manage unstable HV systems. This is a separate emergency/unstable-vehicle competence, not ordinary diagnostic work. [S5]
+- **IMIEV02a:** provide a first response to a broken-down or accident-damaged EV where HV and/or LV systems may be damaged. This is a distinct first-response competence. [S5]
+- **IMIEV02b:** manage unstable HV systems. This is a separate competence for vehicles with HV damage that are showing signs of instability or potential instability; it is not ordinary diagnostic work. [S6]
 
 The standards are task-specific. One must not infer that holding one competence automatically authorises all other EV/HV tasks.
 
@@ -25,7 +26,8 @@ The standards are task-specific. One must not infer that holding one competence 
 | HV isolation / re-energisation | IMIEV04 | Why isolation is a distinct competence; importance of OEM instructions, risk assessment, equipment and records | A generic isolation sequence or proof that a vehicle is safe |
 | Powertrain and HV ancillary diagnosis/rectification | IMIEV05 | System architecture, evidence interpretation, fault hypotheses and diagnostic principles | Automatic authority to work on every HV component |
 | HV battery diagnosis, testing and rectification | IMIEV10 | Battery system concepts, diagnostic evidence and limits of generic data | Authority to open, test, repair or handle an HV pack |
-| Unstable HV system management | IMIEV02b | Recognition that an unstable vehicle requires a distinct emergency response and escalation | A generic battery-fire, damaged-pack or rescue procedure |
+| First response to broken-down / accident-damaged EV | IMIEV02a | Recognition of a distinct first-response risk-assessment and escalation role | A generic recovery, movement, isolation or repair procedure |
+| Unstable HV system management | IMIEV02b | Recognition that an unstable HV-damaged vehicle requires a distinct emergency response and escalation | A generic battery-fire, damaged-pack or rescue procedure |
 
 This matrix is an educational orientation aid, not a legal determination of an individual's competence. Employers must assess the actual task, training, experience, authorisation, equipment and working environment.
 
@@ -81,13 +83,14 @@ A synthetic training case must never imply that a real vehicle should be operate
 - **S2 — IMI NOS IMIEV04, Isolate and re-energise high-voltage systems in an electric vehicle.** Approved 2024. Distinct isolation/re-energisation competence. https://www.ukstandards.org.uk/en/nos-finder/IMIEV04/isolate-and-re-energise-high-voltage-systems-in-an-electric-vehicle
 - **S3 — IMI NOS IMIEV05, Diagnose and rectify faults in an electric vehicle powertrain and ancillary systems.** Approved 2024; excludes HV battery diagnosis. https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems
 - **S4 — IMI NOS IMIEV10, Diagnose, test and rectify faults in electric vehicle high-voltage batteries.** Approved 2024; separate battery competence. https://www.ukstandards.org.uk/en/nos-finder/IMIEV10/diagnose%2C-test-and-rectify-faults-in-electric-vehicle-high-voltage-batteries
-- **S5 — IMI NOS IMIEV02b, Manage unstable high-voltage systems in an electric vehicle.** Separate unstable-system competence. https://www.ukstandards.org.uk/en/nos-finder/IMIEV02b/manage-unstable-high-voltage-systems-in-an-electric-vehicle
-- **S6 — HSE, Electric and hybrid vehicles.** UK workplace guidance on EV hazards, vehicle-specific information and work controls. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
+- **S5 — IMI NOS IMIEV02a, Provide a first response to a broken-down or accident-damaged electric vehicle.** Distinct first-response standard covering vehicles that may have HV and/or LV system damage. https://www.ukstandards.org.uk/en/nos-finder/IMIEV02a/provide-a-first-response-to-a-broken-down-or-accident-damaged-electric-vehicle
+- **S6 — IMI NOS IMIEV02b, Manage unstable high-voltage systems in an electric vehicle.** Separate competence for an unstable or potentially unstable HV-damaged vehicle. https://www.ukstandards.org.uk/en/nos-finder/IMIEV02b/manage-unstable-high-voltage-systems-in-an-electric-vehicle
+- **S7 — HSE, Electric and hybrid vehicles.** UK workplace guidance on EV hazards, vehicle-specific information and work controls. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 
 ## 7. QA and release status
 
 **Checks performed during drafting**
-- Five distinct UK NOS activity areas are separated.
+- Six distinct UK NOS activity areas are separated, including IMIEV02a first response and IMIEV02b unstable-HV management.
 - IMIEV01's explicit non-HV limitation is retained.
 - IMIEV05 and IMIEV10 are not conflated.
 - Isolation/re-energisation and unstable-vehicle management are not treated as routine diagnostics.

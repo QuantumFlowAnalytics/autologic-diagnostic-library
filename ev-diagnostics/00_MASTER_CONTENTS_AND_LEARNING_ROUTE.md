@@ -36,6 +36,7 @@ The material is designed to support technical understanding and diagnostic reaso
 - [Interactive diagnostic case lab](case-lab.html) — synthetic scenarios and learner decisions.
 - [Symptom pathway explorer](pathway-explorer.html) — six symptom-led evidence pathways.
 - [EV diagnostic data visualiser](data-visualiser.html) — synthetic battery voltage, thermal and charging datasets.
+- **Evidence-led subsystem exercises:** Module 05 AC/DC session comparison; Module 06 torque-limit trace; Module 07 thermal sensor-divergence trend; Module 12 LV/DC–DC wake-state timeline. Each is explicitly synthetic and includes interpretation limits and learner tasks.
 - [BEV diagnostic evidence worksheet](WORKSHEET_DIAGNOSTIC_EVIDENCE.md) — printable job-evidence and reasoning record.
 - [Generic BEV component identification plate](assets/bev-component-identification.svg) — representative component families, not OEM photographs.
 - [Conceptual thermal-management map](assets/thermal-management-concept.svg) — system relationships, not a vehicle plumbing diagram.

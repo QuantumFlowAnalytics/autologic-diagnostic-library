@@ -46,12 +46,13 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    AC["AC supply / EVSE"] --> PORT["Vehicle charge inlet"]
-    PORT --> OBC["On-board charger"]
+    AC["AC supply / AC EVSE"] --> ACIN["AC inlet contacts"]
+    ACIN --> OBC["On-board charger"]
     OBC -->|"DC output"| BAT["Traction battery"]
-    DC["External DC rapid charger"] -->|"DC charging path"| PORT
-    PORT -. "Vehicle control, communication and safety coordination" .-> CTRL["Charging control / BMS / vehicle controllers"]
-    CTRL -. "Permitted charge limits and status" .-> DC
+    DC["External DC rapid charger"] --> DCIN["DC inlet contacts"]
+    DCIN -->|"Vehicle-controlled DC path; OBC bypassed"| BAT
+    CTRL["Charging control / BMS / vehicle controllers"] -. "Communication, safety coordination and permitted limits" .-> AC
+    CTRL -. "Communication, safety coordination and permitted limits" .-> DC
 ```
 
 **Interpretation:** the OBC performs AC-to-DC conversion for AC charging. During DC rapid charging, the external charging equipment performs the principal conversion; the vehicle still controls and supervises the charging process. The exact switching path varies by vehicle.

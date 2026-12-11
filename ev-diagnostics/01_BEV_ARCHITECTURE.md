@@ -15,6 +15,14 @@ By the end of this module, a learner should be able to:
 5. Form testable diagnostic hypotheses from symptoms without treating a DTC as proof of component failure.
 6. Recognise where architecture and test procedures become vehicle-specific.
 
+## Illustrated architecture plate
+
+![BEV functional electrical architecture showing propulsion, AC and DC charging, HV-to-LV conversion and control communication](assets/bev-functional-electrical-architecture.svg)
+
+**How to read this plate:** solid orange shows the principal traction-energy path; blue shows charging paths; green shows low-voltage supply; dashed purple represents control/diagnostic communication. The diagram is a functional model only. It does not show a specific vehicle's contactor topology, internal protection layout, connector pinout or physical component locations.
+
+**Diagnostic interpretation:** the energy path and the control path are related but different. A controller may request or report a state without proving that the physical component has achieved the expected result. Diagnosis therefore correlates DTC context, requested state, feedback, operating conditions and OEM-directed physical evidence.
+
 ## 1. The system in one view
 
 A BEV has two interacting electrical domains:

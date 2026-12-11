@@ -39,6 +39,7 @@ The material is designed to support technical understanding and diagnostic reaso
 - [BEV diagnostic evidence worksheet](WORKSHEET_DIAGNOSTIC_EVIDENCE.md) — printable job-evidence and reasoning record.
 - [Generic BEV component identification plate](assets/bev-component-identification.svg) — representative component families, not OEM photographs.
 - [Conceptual thermal-management map](assets/thermal-management-concept.svg) — system relationships, not a vehicle plumbing diagram.
+- [Image credits and reuse register](IMAGE_CREDITS.md) — author, source and licence records for photographs and original illustrations.
 
 ## Learning route
 

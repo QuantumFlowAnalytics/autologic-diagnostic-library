@@ -1,4 +1,4 @@
-name: Build EV Diagnostics PDF review proof — isolated development artifact
+name: Build EV Diagnostics PDF review proof — illustrated isolated development artifact
 on:
   workflow_dispatch:
   push:

@@ -30,6 +30,9 @@ The content is structured around current UK National Occupational Standards (NOS
 - **IMIEV04 — Isolate and re-energise high-voltage systems in an electric vehicle.** This is a distinct competence area. Isolation and re-energisation procedures must be vehicle-specific and undertaken only by personnel with the appropriate training, competence, equipment and authority.
   Source: https://www.ukstandards.org.uk/en/nos-finder/IMIEV04/isolate-and-re-energise-high-voltage-systems-in-an-electric-vehicle
 
+- **IMIEV02a — Provide a first response to a broken-down or accident-damaged electric vehicle.** This covers a distinct first-response risk-assessment role where HV and/or LV systems may be damaged; it is not a substitute for the separate IMIEV02b unstable-HV competence.
+  Source: https://www.ukstandards.org.uk/en/nos-finder/IMIEV02a/provide-a-first-response-to-a-broken-down-or-accident-damaged-electric-vehicle
+
 - **IMIEV02b — Manage unstable high-voltage systems in an electric vehicle.** Emergency/unstable-vehicle awareness is a separate subject and must not be presented as ordinary diagnostic competence.
   Source: https://www.ukstandards.org.uk/en/nos-finder/IMIEV02b/manage-unstable-high-voltage-systems-in-an-electric-vehicle
 

@@ -8,13 +8,13 @@
 
 - Technical foundation and BEV architecture module.
 - Battery/BMS, charging, inverter/motor, thermal and vehicle-network modules.
-- Synthetic diagnostic case studies and learner assessment.
+- Six explicitly synthetic diagnostic case studies and learner assessment (including thermal-sensor plausibility and LV/DC–DC wake-state reasoning).
 - Symptom-led pathway module and interactive explorer.
 - Interactive case lab.
 - Interactive battery, thermal and charging data visualiser.
 - Low-voltage supply and DC–DC converter diagnostic module.
 - Thermal-management diagnostic module and conceptual system diagram.
-- UK EV safety and competence framework covering IMIEV01, IMIEV04, IMIEV05, IMIEV10 and IMIEV02b.
+- UK EV safety and competence framework distinguishing IMIEV01, IMIEV04, IMIEV05, IMIEV10, IMIEV02a (first response to broken-down/accident-damaged EVs) and IMIEV02b (unstable HV systems).
 - Diagnostic-tool capability and vehicle/ECU coverage assessment module.
 - Diagnostic evidence and technical reporting module.
 - Master contents and learning route.
@@ -28,7 +28,7 @@
 
 ### Static validation
 
-The static validation workflow has passed on the current development branch. It checks required module assets, local links, duplicate HTML IDs, inline JavaScript syntax and responsive viewport metadata.
+The static validation workflow has passed on the current development branch. It now enforces a minimum of six numbered synthetic case studies and checks that Module 13 is distinctly titled as thermal architecture/data interpretation rather than duplicating Module 07's thermal diagnostic workflow. It checks required module assets, local links, duplicate HTML IDs, inline JavaScript syntax and responsive viewport metadata.
 
 ### Chromium browser execution
 
@@ -110,3 +110,11 @@ GitHub `blob` links display source code; they are not a rendered customer previe
 6. Explicit release approval.
 
 **No publication, main-branch merge, live-site deployment or Payhip change until these release gates are satisfied.**
+
+
+## Content-structure improvements — 11 December 2026
+
+- Expanded the synthetic case library from four to six cases. The two new cases cover battery-temperature sensor plausibility versus a genuine local thermal condition, and LV/DC–DC wake/enable-state reasoning. Both explicitly avoid claiming a confirmed component failure.
+- Added static acceptance checks for the six-case minimum and for the distinction between Module 07 (symptom-led thermal diagnosis) and Module 13 (thermal architecture and data interpretation).
+- Reframed Module 13 in the master learning route so the thermal content has a distinct learning purpose rather than appearing as a duplicate module.
+- Updated the UK competence framework and source register to distinguish IMIEV02a first response to a broken-down or accident-damaged EV from IMIEV02b management of an unstable HV system. These are separate occupational standards and must not be conflated.

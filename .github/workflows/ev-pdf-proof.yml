@@ -20,8 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install PDF builder
-        run: python -m pip install --upgrade pip reportlab svglib
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF and Mermaid renderers
+        run: |
+          python -m pip install --upgrade pip reportlab svglib
+          npm install --global @mermaid-js/mermaid-cli
       - name: Build technical review proof
         run: python scripts/build_ev_diagnostics_pdf.py
       - name: Check PDF structure

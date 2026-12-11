@@ -118,3 +118,30 @@ For unstable or damaged vehicles, follow site emergency and escalation procedure
 - Independent safety and technical review.
 
 **Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**
+
+
+## 11. Synthetic wake-state timeline — interpreting DC–DC status
+
+**Training exercise only:** all timestamps, voltage values and status labels below are invented. They are not OEM operating limits or battery acceptance criteria.
+
+| Time from wake request | Vehicle state reported | LV battery voltage reported | DC–DC status | Network evidence |
+|---|---|---:|---|---|
+| T+00 s | Sleep | 12.4 V | Not enabled | No active wake event recorded |
+| T+08 s | Partial wake | 11.8 V | Not enabled | Gateway wake event |
+| T+15 s | READY request not accepted | 11.7 V | Enable prerequisite not satisfied | Several modules report undervoltage/history events |
+| T+40 s | Vehicle returns towards sleep | 12.0 V | Not enabled | Some modules cease responding |
+| T+90 s | Approved LV support applied; repeat wake | 12.6 V | Enable request reported | Vehicle reaches READY in this single repeat |
+
+### Interpretation
+
+- The DC–DC converter is not expected to be judged from a capture in which the vehicle has not reached the state that requests or permits it to operate.
+- The low-voltage condition and unmet enable prerequisite are consistent with the converter remaining inactive during the first attempt.
+- The single successful repeat after approved LV support strengthens the LV supply/wake-state hypothesis, but does not prove the battery is the only cause or that the fault is permanently resolved.
+- Voltage values alone do not establish battery condition, capacity, internal resistance, charging performance or the cause of discharge.
+- A controlled OEM sleep/wake process and appropriate battery test are needed before drawing a component conclusion.
+
+### Learner task
+
+Explain why replacing the DC–DC converter would be unjustified from this trace. Identify the evidence needed to distinguish an aged auxiliary battery, repeated wake-up load, supply-distribution fault and converter-control issue.
+
+**Teaching point:** diagnose the operating state and enable logic before condemning a converter because it is inactive.

@@ -12,6 +12,7 @@
 - Symptom-led pathway module and interactive explorer.
 - Interactive case lab.
 - Interactive battery, thermal and charging data visualiser.
+- Low-voltage supply and DC–DC converter diagnostic module.
 - Main EV preview HTML with navigation links.
 
 ## Critical publication blockers
@@ -56,6 +57,7 @@ The prior checks verified file content, links and static markers only. They did 
 ### P1 — Product integration
 
 - Review learning sequence, naming and navigation.
+- Build the final illustrated PDF only after technical, safety, source and editorial reviews are complete.
 - Provide a coherent downloadable/offline format if part of the product promise.
 - Validate all links in the final ZIP/build.
 - Prepare accurate product description and limitations.
@@ -76,3 +78,13 @@ The prior checks verified file content, links and static markers only. They did 
 6. Explicit release approval.
 
 **No publication, main-branch merge, live-site deployment or Payhip change until these gates pass.**
+
+
+## Additional development record — 11 December 2026
+
+- Added Module 12: Low-voltage supply and DC–DC converter diagnosis.
+- Linked Module 12 from the overview page.
+- Re-checked the data visualiser's final cell-group spread calculation: it now compares the final value from each of the three traces, rather than taking the final three values from a concatenated array.
+- Re-fetched the new module, overview, data visualiser and this gate from the development branch. No TODO/TBD/FIXME markers were found in those checked files.
+- These checks are repository-content checks only. They do not constitute execution in Safari, Chrome or Firefox.
+- The PDF remains deliberately deferred until the content and rendered interface pass the publication gates above.

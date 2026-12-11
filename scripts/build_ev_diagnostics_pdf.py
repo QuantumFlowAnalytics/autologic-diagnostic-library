@@ -2,7 +2,9 @@
 # Mermaid diagrams are rendered as vector artwork during proof generation.
 """Build a clearly marked technical-review PDF from the EV Diagnostics Markdown source."""
 from pathlib import Path
-import re, html, os, subprocess, tempfile
+import re, html, os, subprocess, tempfile, hashlib, shutil
+from urllib.request import Request, urlopen
+from urllib.parse import urlparse
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -21,6 +23,7 @@ from xml.sax.saxutils import escape
 ROOT=Path("ev-diagnostics")
 OUT=Path("dist/AutoLogic_Academy_BEV_Diagnostics_Technical_Review_Proof.pdf")
 OUT.parent.mkdir(parents=True,exist_ok=True)
+BUILD_ASSET_CACHE=Path(tempfile.mkdtemp(prefix="autologic-bev-assets-"))
 MODULES=[
 "00_MASTER_CONTENTS_AND_LEARNING_ROUTE.md",
 "01_BEV_ARCHITECTURE.md","02_COMPONENT_IDENTIFICATION.md",
@@ -48,6 +51,29 @@ styles.add(ParagraphStyle(name="Codex",parent=styles["Code"],fontName="Courier",
 styles.add(ParagraphStyle(name="Tablex",parent=styles["BodyText"],fontSize=7.2,leading=9))
 styles.add(ParagraphStyle(name="Bulletx",parent=styles["BodyText"],fontSize=9,leading=12,leftIndent=12,firstLineIndent=-8,spaceAfter=3))
 story=[]
+
+def resolve_image_asset(relpath):
+    if relpath.startswith("https://"):
+        parsed=urlparse(relpath)
+        if parsed.hostname not in {"thumb.wikimedia.org","upload.wikimedia.org"}:
+            raise RuntimeError("External image host is not approved: "+str(parsed.hostname))
+        suffix=Path(parsed.path).suffix.lower()
+        if suffix not in {".jpg",".jpeg",".png"}:
+            raise RuntimeError("Unsupported remote image format: "+suffix)
+        asset=BUILD_ASSET_CACHE/(hashlib.sha256(relpath.encode("utf-8")).hexdigest()+suffix)
+        if not asset.exists():
+            request=Request(relpath,headers={"User-Agent":"AutoLogicAcademy-BEV-PDF/1.0"})
+            with urlopen(request,timeout=30) as response:
+                content_type=response.headers.get("Content-Type","").lower()
+                data=response.read(12*1024*1024+1)
+            if not content_type.startswith("image/"):
+                raise RuntimeError("Image URL did not return an image: "+relpath)
+            if len(data)>12*1024*1024:
+                raise RuntimeError("Remote image exceeds 12 MB safety limit: "+relpath)
+            asset.write_bytes(data)
+        return asset, True
+    asset=(ROOT/relpath).resolve()
+    return asset, ROOT.resolve() in asset.parents
 
 def inline(s):
     s=html.escape(s,quote=False)
@@ -117,8 +143,8 @@ def parse_md(text, source_file):
             m=re.match(r"!\[([^\]]*)\]\(([^)]+)\)",st)
             if m:
                 caption, relpath=m.groups()
-                asset=(ROOT/relpath).resolve()
-                if asset.exists() and ROOT.resolve() in asset.parents:
+                asset, permitted=resolve_image_asset(relpath)
+                if asset.exists() and permitted:
                     out.append(Paragraph("<i>"+inline(caption)+"</i>",styles["Smallx"]))
                     if asset.suffix.lower()==".svg":
                         drawing=svg2rlg(str(asset))
@@ -201,4 +227,5 @@ for f in MODULES:
     story.extend(parse_md(md, p))
 doc=SimpleDocTemplate(str(OUT),pagesize=A4,rightMargin=18*mm,leftMargin=18*mm,topMargin=22*mm,bottomMargin=20*mm,title="AutoLogic Academy — BEV Diagnostics Technical Review Proof",author="AutoLogic Academy",subject="Development proof — not approved for customer sale")
 doc.build(story,onFirstPage=page,onLaterPages=page)
+shutil.rmtree(BUILD_ASSET_CACHE,ignore_errors=True)
 print(f"PDF={OUT} BYTES={OUT.stat().st_size} SOURCES={len(MODULES)}")

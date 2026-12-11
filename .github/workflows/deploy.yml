@@ -484,6 +484,15 @@ jobs:
               document.getElementById("al-consent-reject").addEventListener("click", function(){ saveChoice("rejected"); });
               document.getElementById("al-consent-accept").addEventListener("click", function(){ saveChoice("accepted"); });
             }
+            document.addEventListener("click", function (event) {
+              const link = event.target && event.target.closest ? event.target.closest("a") : null;
+              if (!link || link.href.indexOf("payhip.com/b/tiKwM") === -1 || typeof window.gtag !== "function") return;
+              window.gtag("event", "toolkit_checkout_click", {
+                link_url: link.href,
+                link_text: (link.textContent || "").trim().slice(0, 100),
+                content_group: "Complete Automotive Diagnostic Toolkit"
+              });
+            });
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner, {once:true});
             else showBanner();
           })();

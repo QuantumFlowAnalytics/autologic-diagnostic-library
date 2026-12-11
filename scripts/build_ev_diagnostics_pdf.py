@@ -94,16 +94,18 @@ def parse_md(text, source_file):
                 buf.append(lines[i]); i+=1
             i+=1
             if lang=="mermaid":
-                with tempfile.TemporaryDirectory() as td:
-                    src=Path(td)/"diagram.mmd"; dst=Path(td)/"diagram.png"
-                    src.write_text("\n".join(buf),encoding="utf-8")
-                    cfg=Path(td)/"puppeteer.json"
+                key=hashlib.sha256("\n".join(buf).encode("utf-8")).hexdigest()
+                src=BUILD_ASSET_CACHE/(key+".mmd")
+                dst=BUILD_ASSET_CACHE/(key+".png")
+                src.write_text("\n".join(buf),encoding="utf-8")
+                cfg=BUILD_ASSET_CACHE/"puppeteer.json"
+                if not cfg.exists():
                     cfg.write_text('{"args":["--no-sandbox","--disable-setuid-sandbox"]}',encoding="utf-8")
-                    render=subprocess.run(["mmdc","-i",str(src),"-o",str(dst),"-b","white","-p",str(cfg),"-t","neutral","-s","2"],capture_output=True,text=True)
-                    if render.returncode:
-                        raise RuntimeError("Mermaid render failed: "+render.stderr[-3000:])
-                    img=Image(str(dst),width=174*mm,height=180*mm,kind="proportional")
-                    out += [img,Spacer(1,8)]
+                render=subprocess.run(["mmdc","-i",str(src),"-o",str(dst),"-b","white","-p",str(cfg),"-t","neutral","-s","2"],capture_output=True,text=True)
+                if render.returncode:
+                    raise RuntimeError("Mermaid render failed: "+render.stderr[-3000:])
+                img=Image(str(dst),width=174*mm,height=180*mm,kind="proportional")
+                out += [img,Spacer(1,8)]
             else:
                 out.append(Paragraph("CODE / STRUCTURED EXAMPLE — "+(lang.upper() or "TEXT"),styles["Smallx"]))
                 out.append(Preformatted("\n".join(buf),styles["Codex"]))

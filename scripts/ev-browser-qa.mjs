@@ -41,9 +41,12 @@ try {
     if (count < 5) throw new Error("Expected at least five component/assembly images; found " + count);
     for (let i=0;i<count;i++) {
       await images.nth(i).scrollIntoViewIfNeeded();
-      await images.nth(i).evaluate(img => img.decode());
-      const size = await images.nth(i).evaluate(img => ({w:img.naturalWidth,h:img.naturalHeight,alt:img.alt}));
-      if (!size.w || !size.h || !size.alt) throw new Error("Image " + i + " failed to load or lacks alt text: " + JSON.stringify(size));
+      await images.nth(i).waitFor({ state: "visible" });
+    }
+    await page.waitForTimeout(1500);
+    const imageStates = await images.evaluateAll(nodes => nodes.map(img => ({src:img.currentSrc,w:img.naturalWidth,h:img.naturalHeight,alt:img.alt,complete:img.complete})));
+    const broken = imageStates.filter(img => !img.w || !img.h || !img.alt);
+    if (broken.length) throw new Error("Images failed to load or lack alt text: " + JSON.stringify(broken));
     }
   });
   await check("Symptom explorer updates evidence for charging", async () => {

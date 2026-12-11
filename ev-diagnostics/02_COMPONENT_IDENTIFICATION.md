@@ -12,6 +12,14 @@ Use the plate to recognise broad component families before opening the correct v
 
 The Advanced Propulsion Centre UK identifies three principal power-electronic component families in BEVs: inverter, HV-to-LV DC-DC converter and on-board charger (OBC). It notes that the inverter may be standalone or integrated with the electric motor into an electric drive unit. The component plate therefore shows conceptual assemblies, not a promise that every vehicle contains seven separate housings.
 
+## 1A. Verified physical component photograph
+
+The photograph below is a real, open electric-drive assembly. It is useful for recognising the physical construction of an electric motor, including the rotor/stator region and surrounding mechanical housing. It must **not** be described as a standalone inverter photograph: the image does not establish that the inverter is visible.
+
+![Photograph of an electric motor / drive assembly with internal components visible](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Inverter_motor_gearbox_1.jpg/960px-Inverter_motor_gearbox_1.jpg)
+
+**Image credit:** RudolfSimon, “Inverter motor gearbox 1.jpg”, 23 May 2023, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Inverter_motor_gearbox_1.jpg). The image may be reused with attribution and share-alike compliance; any adaptation must be identified as modified.
+
 ## 2. Component reference cards
 
 ### A. Traction battery pack

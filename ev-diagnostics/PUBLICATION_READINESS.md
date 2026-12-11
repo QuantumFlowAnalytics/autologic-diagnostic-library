@@ -214,3 +214,16 @@ The workflow for the earlier subsystem-exercise batch passed static validation a
 A fresh validation run is required against the latest branch head before treating the complete accelerated batch as QA-passed.
 
 **Publication remains NOT READY.** Technical/safety review, accessibility and physical-device testing, controlled rendered preview, and final PDF/offline-package review remain release gates.
+
+
+## Further accelerated development — 11 December 2026
+
+- Module 08 now includes a synthetic multi-ECU network event case. It distinguishes undervoltage events, missing-message symptoms, gateway/network hypotheses and diagnostic-tool/session limitations. It does not present a DTC list as proof of ECU failure.
+- Module 08 now includes a five-layer diagnostic-access map: physical/electrical, data-link/transport, diagnostic application, OEM data definition and authorisation.
+- Master contents now indexes the Module 08 network exercise, in addition to the Module 11 evidence-report exercise and Module 15 tool-coverage exercise.
+
+**Data integrity:** the new network case is explicitly fictional; no real vehicle, OEM scan or network topology is claimed.
+
+**Validation:** a new workflow run is required against the latest commits. Prior success on commit `df3c31de9f2d4898d5a1cbde9a8a42b01465c82c` does not validate these subsequent Module 08 and contents changes.
+
+**Release status remains NOT READY.** Independent engineering/HV safety review, accessibility and physical-device testing, controlled rendered preview, and final PDF/offline-package QA remain open.

@@ -20,6 +20,35 @@ The photograph below is a real, open electric-drive assembly. It is useful for r
 
 **Image credit:** RudolfSimon, “Inverter motor gearbox 1.jpg”, 23 May 2023, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Inverter_motor_gearbox_1.jpg). The image may be reused with attribution and share-alike compliance; any adaptation must be identified as modified.
 
+## 1B. Additional verified component photographs
+
+The following photographs broaden physical recognition beyond the open motor/drive assembly above. Captions describe only what the source image actually shows; they do not imply a universal component layout.
+
+### Traction battery pack
+
+![Photograph of an electric vehicle traction battery pack assembly](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Battery_pack_of_an_EV.jpg/960px-Battery_pack_of_an_EV.jpg)
+
+**Image credit:** Mugel2110, “Battery pack of an EV.jpg”, 4 May 2023, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Battery_pack_of_an_EV.jpg). This is a battery-pack assembly photograph, not an internal cell-level repair guide.
+
+### Integrated electric axle drive
+
+![Photograph of an integrated electric axle drive containing motor, inverter and reducer](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Vitesco_Technologies_EMR3.jpg/960px-Vitesco_Technologies_EMR3.jpg)
+
+**Image credit:** Caprolactam123, “Vitesco Technologies EMR3.jpg”, 20 September 2021, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Vitesco_Technologies_EMR3.jpg). The source describes an integrated motor, inverter and reducer assembly; it is not three separate component photographs.
+
+### Reduction gear
+
+![Photograph of a two-speed reduction gearbox from a Daihatsu Mira EV](https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Reduction_gear_of_Daihatsu_Mira_EV.JPG/1024px-Reduction_gear_of_Daihatsu_Mira_EV.JPG)
+
+**Image credit:** Tokumeigakarinoaoshima, “Reduction gear of Daihatsu Mira EV.JPG”, 8 November 2012, Wikimedia Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Original file record](https://commons.wikimedia.org/wiki/File:Reduction_gear_of_Daihatsu_Mira_EV.JPG). This is a two-speed reduction gear photographed for a Daihatsu Mira EV; it is not a universal BEV reducer design.
+
+### Vehicle charging inlet
+
+![Photograph of an electric vehicle charging inlet with a charging connector inserted](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Electric_Vehicle_Charging_Port.jpg/960px-Electric_Vehicle_Charging_Port.jpg)
+
+**Image credit:** Esthee2010, “Electric Vehicle Charging Port.jpg”, 22 October 2025, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Electric_Vehicle_Charging_Port.jpg). Connector format and pin arrangement remain vehicle-specific.
+
+
 ## 2. Component reference cards
 
 ### A. Traction battery pack

@@ -14,8 +14,9 @@
 | UK-03 | IMI NOS IMIEV04 — Isolate and re-energise HV systems: https://www.ukstandards.org.uk/en/nos-finder/IMIEV04/isolate-and-re-energise-high-voltage-systems-in-an-electric-vehicle | Distinct isolation and re-energisation competence. | Approved 2024. Task-specific; does not itself establish competence for all HV diagnosis or battery repair. |
 | UK-04 | IMI NOS IMIEV05 — EV powertrain and ancillary diagnosis: https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems | Powertrain and ancillary-system diagnostic competence. | Approved 2024; HV battery is expressly covered separately by IMIEV10. |
 | UK-05 | IMI NOS IMIEV10 — HV battery diagnosis: https://www.ukstandards.org.uk/en/nos-finder/IMIEV10/diagnose%2C-test-and-rectify-faults-in-electric-vehicle-high-voltage-batteries | Separate HV battery diagnostic competence. | Approved 2024. Not interchangeable with IMIEV05. |
-| UK-06 | IMI NOS IMIEV02b — Manage unstable HV systems: https://www.ukstandards.org.uk/en/nos-finder/IMIEV02b/manage-unstable-high-voltage-systems-in-an-electric-vehicle | Unstable/damaged EV first response and specialist escalation. | Approved 2024. Not a routine workshop diagnostic procedure. |
-| UK-07 | HSE — Safe working with vehicle air-conditioning systems (INDG349): https://www.hse.gov.uk/pubns/indg349.pdf | Refrigerant-related competence and safe handling boundary. | HSE guidance; use current applicable requirements and refrigerant-specific information. |
+| UK-06 | IMI NOS IMIEV02a — Provide a first response to a broken-down or accident-damaged EV: https://www.ukstandards.org.uk/en/nos-finder/IMIEV02a/provide-a-first-response-to-a-broken-down-or-accident-damaged-electric-vehicle | First-response risk assessment for an EV that may have HV and/or LV system damage. | Approved 2024. Not a routine workshop diagnostic or repair procedure. |
+| UK-07 | IMI NOS IMIEV02b — Manage unstable HV systems: https://www.ukstandards.org.uk/en/nos-finder/IMIEV02b/manage-unstable-high-voltage-systems-in-an-electric-vehicle | Specialist management of an unstable or potentially unstable HV-damaged EV. | Approved 2024. Distinct from IMIEV02a; not a routine workshop diagnostic procedure. |
+| UK-08 | HSE — Safe working with vehicle air-conditioning systems (INDG349): https://www.hse.gov.uk/pubns/indg349.pdf | Refrigerant-related competence and safe handling boundary. | HSE guidance; use current applicable requirements and refrigerant-specific information. |
 
 ## B. International standards and diagnostic communication
 
@@ -64,7 +65,7 @@ For diagnostic-tool coverage claims, record the tool maker, product, software ve
 
 ## F. Verification record
 
-On 11 December 2026, official UK NOS Finder entries were checked for IMIEV01, IMIEV04, IMIEV05, IMIEV10 and IMIEV02b; HSE EV guidance and ISO 14229-1:2026 were also checked. The NREL/SAE thermal-management paper was checked for its title, publication identity and stated example architecture.
+On 11 December 2026, official UK NOS Finder entries were checked for IMIEV01, IMIEV04, IMIEV05, IMIEV10, IMIEV02a and IMIEV02b; HSE EV guidance and ISO 14229-1:2026 were also checked. The NREL/SAE thermal-management paper was checked for its title, publication identity and stated example architecture.
 
 This is a source-register check, not a complete independent technical audit of all modules. All entries must be revalidated before publication.
 

@@ -16,7 +16,7 @@ The Advanced Propulsion Centre UK identifies three principal power-electronic co
 
 The photograph below is a real, open electric-drive assembly. It is useful for recognising the physical construction of an electric motor, including the rotor/stator region and surrounding mechanical housing. It must **not** be described as a standalone inverter photograph: the image does not establish that the inverter is visible.
 
-![Photograph of an electric motor / drive assembly with internal components visible](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Inverter_motor_gearbox_1.jpg/960px-Inverter_motor_gearbox_1.jpg)
+![Photograph of an electric motor / drive assembly with internal components visible](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Inverter_motor_gearbox_1.jpg/960px-Inverter_motor_gearbox_1.jpg)
 
 **Image credit:** RudolfSimon, “Inverter motor gearbox 1.jpg”, 23 May 2023, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Inverter_motor_gearbox_1.jpg). The image may be reused with attribution and share-alike compliance; any adaptation must be identified as modified.
 
@@ -26,13 +26,13 @@ The following photographs broaden physical recognition beyond the open motor/dri
 
 ### Traction battery pack
 
-![Photograph of an electric vehicle traction battery pack assembly](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Battery_pack_of_an_EV.jpg/960px-Battery_pack_of_an_EV.jpg)
+![Photograph of an electric vehicle traction battery pack assembly](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Battery_pack_of_an_EV.jpg/960px-Battery_pack_of_an_EV.jpg)
 
 **Image credit:** Mugel2110, “Battery pack of an EV.jpg”, 4 May 2023, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Battery_pack_of_an_EV.jpg). This is a battery-pack assembly photograph, not an internal cell-level repair guide.
 
 ### Integrated electric axle drive
 
-![Photograph of an integrated electric axle drive containing motor, inverter and reducer](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Vitesco_Technologies_EMR3.jpg/960px-Vitesco_Technologies_EMR3.jpg)
+![Photograph of an integrated electric axle drive containing motor, inverter and reducer](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Vitesco_Technologies_EMR3.jpg/960px-Vitesco_Technologies_EMR3.jpg)
 
 **Image credit:** Caprolactam123, “Vitesco Technologies EMR3.jpg”, 20 September 2021, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Vitesco_Technologies_EMR3.jpg). The source describes an integrated motor, inverter and reducer assembly; it is not three separate component photographs.
 
@@ -44,7 +44,7 @@ The following photographs broaden physical recognition beyond the open motor/dri
 
 ### Vehicle charging inlet
 
-![Photograph of an electric vehicle charging inlet with a charging connector inserted](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Electric_Vehicle_Charging_Port.jpg/960px-Electric_Vehicle_Charging_Port.jpg)
+![Photograph of an electric vehicle charging inlet with a charging connector inserted](https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Electric_Vehicle_Charging_Port.jpg/960px-Electric_Vehicle_Charging_Port.jpg)
 
 **Image credit:** Esthee2010, “Electric Vehicle Charging Port.jpg”, 22 October 2025, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Electric_Vehicle_Charging_Port.jpg). Connector format and pin arrangement remain vehicle-specific.
 

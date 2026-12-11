@@ -147,3 +147,40 @@ The following primary-source pages were re-opened during the current review. Thi
 ### Remaining limitation
 
 These checks validate the cited source identities and the specific claims stated above. They do not constitute an independent engineering review of every technical paragraph, a review by a qualified HV safety specialist, physical-device compatibility testing, or final PDF approval. Publication remains blocked until those checks are completed and recorded.
+
+
+## Primary-source verification update — 11 December 2026 (second review)
+
+**Reviewed against live official source pages on 11 December 2026. This remains a targeted source and scope review, not independent engineering or HV-safety sign-off.**
+
+### Confirmed source details
+
+- **HSE — Electric and hybrid vehicles** (page updated 8 May 2025): the live guidance explicitly identifies manufacturer design variation and the need for vehicle-specific information; identifies retained dangerous voltage and unexpected movement risks; and states that HV systems must be isolated, secured against inadvertent reconnection and proven dead before work. It also warns that isolated batteries/components may retain substantial energy and that some electronic components may retain dangerous charge. This supports the resource's safety boundary and its prohibition on generic isolation/discharge instructions. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
+- **IMIEV05:** official NOS page confirms approved 2024, Version 3, current, indicative review 2027. Its scope includes electric-vehicle powertrain and HV ancillary diagnosis but expressly excludes the HV battery, which is covered separately by IMIEV10. Importantly, the NOS definition of electric vehicle includes HEV, PHEV, range-extended, BEV and FCEV. The AutoLogic first-release product scope remains BEV; this NOS is used as a UK competence reference and must not be described as a BEV-only standard. https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems
+- **IMIEV04:** official page confirms the distinct isolation/re-energisation competence. https://www.ukstandards.org.uk/en/nos-finder/IMIEV04/isolate-and-re-energise-high-voltage-systems-in-an-electric-vehicle
+- **IMIEV10:** official page confirms separate HV battery diagnosis, testing and rectification competence. https://www.ukstandards.org.uk/en/nos-finder/IMIEV10/diagnose%2C-test-and-rectify-faults-in-electric-vehicle-high-voltage-batteries
+- **IMIEV02a and IMIEV02b:** official pages confirm separate first-response risk assessment for broken-down/accident-damaged EVs and management of unstable HV-damaged EVs. https://www.ukstandards.org.uk/en/nos-finder/IMIEV02a/provide-a-first-response-to-a-broken-down-or-accident-damaged-electric-vehicle and https://www.ukstandards.org.uk/en/nos-finder/IMIEV02b/manage-unstable-high-voltage-systems-in-an-electric-vehicle
+- **ISO 14229-1:2026:** ISO confirms Edition 4, published June 2026. Its abstract defines data-link-independent diagnostic application services and explicitly says it does not specify implementation requirements. The programme correctly treats OEM DIDs, scaling, routines, security and implementation as vehicle-specific rather than universal. https://www.iso.org/standard/87962.html
+- **ISO 11898-1:2024:** ISO confirms Edition 3, published May 2024, for the CAN data-link layer and physical coding sublayer. Higher-layer handling is outside the cited scope. https://www.iso.org/standard/86384.html
+- **ISO 13400-4:2016:** ISO confirms the edition was reviewed and confirmed in October 2026. Its scope is the Ethernet-based high-speed diagnostic data-link connector and its electrical/contact requirements; it is not the complete DoIP protocol specification. The module/source register must retain this narrow scope wording. https://www.iso.org/standard/57317.html
+
+### Editorial control arising from this check
+
+The UK NOS documents use a broader electric-vehicle definition than this product's BEV-only first-release scope. Keep the two scopes explicit: the learning content is BEV-focused; the NOS references are occupational competence standards whose stated scope can include other electrically propelled vehicle types. Do not imply that the standards themselves are BEV-exclusive.
+
+### Automated validation evidence
+
+- Branch head checked: `9c093529089381f7162f988fe7c1a669c3854e19`.
+- GitHub Actions run **48887796476**, workflow **EV Preview Static and Browser QA**, completed **successfully** against that exact head commit on 11 December 2026.
+- This is evidence of the configured static and Chromium checks passing. It is not evidence of physical-device testing, screen-reader/accessibility conformance, independent engineering review or specialist HV safety approval.
+
+### Outstanding
+
+- Continue module-by-module technical review, including source traceability for claims about battery estimation, cell/group voltage interpretation, charging paths, thermal systems, motor control and LV/DC-DC wake logic.
+- Confirm the cited 2026 battery SoH research paper's full bibliographic identity, method and applicability before retaining any specific claim derived from it.
+- Review every source register entry and every module's local source list for title/edition/scope consistency.
+- Independent review by a suitably qualified UK EV/HV safety specialist remains mandatory before publication.
+- Physical iPhone Safari, Android Chrome and desktop browser/accessibility checks remain uncompleted.
+- Final PDF and offline package remain unbuilt pending closure of the technical and safety gates.
+
+**Publication decision remains: NOT READY FOR PUBLICATION.**

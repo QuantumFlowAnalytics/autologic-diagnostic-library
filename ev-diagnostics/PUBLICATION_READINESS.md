@@ -15,6 +15,7 @@
 - Low-voltage supply and DC–DC converter diagnostic module.
 - Thermal-management diagnostic module and conceptual system diagram.
 - UK EV safety and competence framework covering IMIEV01, IMIEV04, IMIEV05, IMIEV10 and IMIEV02b.
+- Diagnostic-tool capability and vehicle/ECU coverage assessment module.
 - Main EV preview HTML with navigation links.
 
 ## Critical publication blockers
@@ -111,3 +112,13 @@ The prior checks verified file content, links and static markers only. They did 
 - The module does not provide generic isolation, live-test, battery-opening or emergency-response instructions.
 - Linked Module 14 from the EV overview and fetched the module and overview again from the development branch.
 - This source check is not an independent safety sign-off or legal determination of an individual's competence.
+
+
+## Additional development record — 11 December 2026 (diagnostic equipment)
+
+- Added Module 15: EV diagnostic equipment, tool coverage and capability assessment.
+- The module separates vehicle coverage, physical interface, protocol, ECU data definitions, active tests, security authorisation, programming and reporting.
+- Added a tool-neutral capability assessment matrix and a diagnostic-session record template.
+- Explicitly excludes security bypass, credential extraction and unauthorised programming guidance.
+- Linked Module 15 from the overview and re-fetched the module and overview from the development branch.
+- This is a generic tool-evaluation framework; it does not certify or rank any diagnostic product.

@@ -1,7 +1,7 @@
-# 13 — BEV thermal-management systems and diagnostic reasoning
+# 13 — BEV thermal architecture and data interpretation
 
 **Status:** Engineering learning module — draft for technical review  
-**Scope:** Generic battery-electric vehicle thermal-management concepts. Loop arrangement, refrigerant, coolant, valves, pumps, heat exchangers, control logic and component integration vary by manufacturer, platform and model year.
+**Scope:** Thermal-system architecture, component relationships and interpretation of control/data evidence in battery-electric vehicles. Module 07 covers the symptom-led diagnostic workflow; this module concentrates on understanding system design and the difference between commanded states, feedback and physical outcomes. Loop arrangement, refrigerant, coolant, valves, pumps, heat exchangers, control logic and component integration vary by manufacturer, platform and model year.
 
 ![Conceptual BEV thermal management system map](assets/thermal-management-concept.svg)
 
@@ -40,7 +40,7 @@ Common design patterns include:
 
 The same component name can refer to different constructions and control strategies. Confirm the exact vehicle architecture and refrigerant/coolant specification before interpreting data or planning work.
 
-## 4. Diagnostic reasoning by symptom
+## 4. Reading thermal-system behaviour
 
 ### A. Battery temperature-related power limitation
 

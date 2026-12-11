@@ -75,4 +75,5 @@ function choose(i){if(answered)return;answered=true;const step=active.steps[inde
 function advance(){if(index<active.steps.length-1){index++;render();return}document.getElementById("game").classList.add("hidden");document.getElementById("result").classList.remove("hidden");document.getElementById("bar").style.width="100%";document.getElementById("resultTitle").textContent=points===active.steps.length*10?"Evidence-led diagnosis":"Case reviewed";document.getElementById("resultText").textContent="You scored "+points+" out of "+(active.steps.length*10)+". The important result is the diagnostic reasoning: separate possible causes, use the correct test, and state only what the evidence supports.";document.getElementById("score").textContent="Score: "+points+"/"+(active.steps.length*10)+" points"}
 function showIntro(){document.getElementById("game").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("intro").classList.remove("hidden");active=null}
 </script>
+<script src="/analytics-consent.js" defer></script>
 </body></html>

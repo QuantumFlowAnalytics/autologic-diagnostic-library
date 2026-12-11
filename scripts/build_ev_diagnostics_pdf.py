@@ -69,7 +69,7 @@ def parse_md(text, source_file):
             if lang=="mermaid":
                 with tempfile.TemporaryDirectory() as td:
                     src=Path(td)/"diagram.mmd"; dst=Path(td)/"diagram.svg"
-                    src.write_text("\\n".join(buf),encoding="utf-8")
+                    src.write_text("\n".join(buf),encoding="utf-8")
                     cfg=Path(td)/"puppeteer.json"
                     cfg.write_text('{"args":["--no-sandbox","--disable-setuid-sandbox"]}',encoding="utf-8")
                     render=subprocess.run(["mmdc","-i",str(src),"-o",str(dst),"-b","transparent","-p",str(cfg),"-t","neutral","-s","1"],capture_output=True,text=True)

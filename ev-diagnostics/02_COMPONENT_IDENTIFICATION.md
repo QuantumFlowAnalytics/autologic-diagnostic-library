@@ -134,7 +134,7 @@ The APC UK report gives a useful high-level overview of inverter, DC-DC and OBC 
 
 The labelled component plate in `assets/bev-component-identification.svg` is an original generic vector illustration created for this learning module. It is intentionally schematic and is not a photograph of real OEM parts. It must be labelled as an illustration wherever shown.
 
-For the final customer product, the image library should progressively add verified real component photographs from OEM or supplier sources with permission, or images carrying a checked reuse licence. Every image record must include:
+The current development preview includes a separate, attributed set of five real component photographs. Before publication, confirm that every photograph remains paired with its exact caption, depicted assembly scope, source URL, licence and attribution in both the PDF and offline package. Add further photographs only where they materially improve component recognition and the reuse rights can be verified. Every image record must include:
 
 - exact depicted component and assembly context;
 - creator/rights holder;

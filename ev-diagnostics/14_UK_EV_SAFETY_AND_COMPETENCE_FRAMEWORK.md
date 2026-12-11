@@ -33,7 +33,7 @@ This matrix is an educational orientation aid, not a legal determination of an i
 
 ## 3. HSE principles relevant to workshop diagnosis
 
-HSE guidance highlights additional hazards associated with EVs, including unexpected vehicle movement, high-voltage electrical components, stored energy, damaged batteries and vehicle-specific design. It emphasises access to manufacturer-specific information and precautions appropriate to the task. [S6]
+HSE guidance highlights additional hazards associated with EVs, including unexpected vehicle movement, high-voltage electrical components, stored energy, damaged batteries and vehicle-specific design. It emphasises access to manufacturer-specific information and precautions appropriate to the task. [S7]
 
 The learning platform therefore adopts these rules:
 

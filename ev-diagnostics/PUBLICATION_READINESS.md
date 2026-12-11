@@ -184,3 +184,33 @@ The UK NOS documents use a broader electric-vehicle definition than this product
 - Final PDF and offline package remain unbuilt pending closure of the technical and safety gates.
 
 **Publication decision remains: NOT READY FOR PUBLICATION.**
+
+
+## Accelerated development batch — 11 December 2026
+
+The following additional synthetic learning exercises have been added to the development branch. They are authored training examples, not real vehicle records, OEM captures or component verdicts.
+
+- **Module 05 — Charging:** AC/DC session comparison. Learners distinguish EVSE available power, vehicle-permitted power and observed session power, and identify why unmatched SoC/temperature conditions prevent a direct capability comparison.
+- **Module 06 — Inverter/motor:** normalised torque trace. Learners trace driver request, vehicle permission and inverter-reported delivery without mistaking a BMS power restriction for an inverter defect.
+- **Module 07 — Thermal:** progressive temperature-channel divergence. Learners retain both sensor-plausibility and genuine local thermal-condition hypotheses and are warned not to dismiss a credible thermal warning.
+- **Module 11 — Evidence/reporting:** worked synthetic evidence record and defensible conclusion. The example distinguishes observed event, measured value, inference and unconfirmed cause.
+- **Module 12 — LV/DC–DC:** wake-state timeline. Learners assess why an inactive converter status during an unmet enable prerequisite does not establish converter failure.
+- **Module 15 — Tool coverage:** partial-coverage assessment. Learners distinguish ECU identification, DTC access, parameter definition/scaling, unavailable data, EVSE evidence and unsafe/unverified active-test execution.
+
+The master contents file indexes the four new subsystem exercises in Modules 05, 06, 07 and 12. Modules 11 and 15 contain additional worked exercises in their own sections.
+
+### Quality controls retained
+
+- All added values and entities are labelled synthetic.
+- No added values are presented as OEM limits, thresholds, specifications or real diagnostic captures.
+- No new generic HV test, isolation, pack-opening or repair instruction has been introduced.
+- The exercises explicitly distinguish tool output, physical result, inference and confirmation.
+- The examples do not present component replacement as a justified conclusion without discriminating evidence.
+
+### Automated validation
+
+The workflow for the earlier subsystem-exercise batch passed static validation and Chromium browser interaction checks on commit `412ab51ada5b6817ac35feb0c94139255c32bf52` (run **48889418061**). This proves the tested web preview was not broken by that batch; it does not yet validate the later Module 11 and Module 15 editorial additions.
+
+A fresh validation run is required against the latest branch head before treating the complete accelerated batch as QA-passed.
+
+**Publication remains NOT READY.** Technical/safety review, accessibility and physical-device testing, controlled rendered preview, and final PDF/offline-package review remain release gates.

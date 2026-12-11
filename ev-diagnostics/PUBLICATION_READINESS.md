@@ -1,0 +1,78 @@
+# EV Diagnostics — Publication Readiness Gate
+
+**Status: NOT READY FOR PUBLICATION**  
+**Branch:** `ev-diagnostics-foundation`  
+**Scope:** BEV learning modules, interactive HTML exercises and source register.
+
+## Verified development assets
+
+- Technical foundation and BEV architecture module.
+- Battery/BMS, charging, inverter/motor, thermal and vehicle-network modules.
+- Synthetic diagnostic case studies and learner assessment.
+- Symptom-led pathway module and interactive explorer.
+- Interactive case lab.
+- Interactive battery, thermal and charging data visualiser.
+- Main EV preview HTML with navigation links.
+
+## Critical publication blockers
+
+### P0 — Real rendered preview
+
+GitHub `blob` links display source code. They are **not** a rendered customer preview. Before release, deploy the HTML to a controlled staging URL with a distinct preview path, or package a tested standalone HTML build. Verify that a user opening the link sees the interactive page, not HTML source.
+
+**Acceptance:** rendered page opens directly on iPhone Safari, Android Chrome and desktop Chrome/Firefox; navigation and all exercises function.
+
+### P0 — Functional and mobile browser QA
+
+The prior checks verified file content, links and static markers only. They did **not** constitute execution testing. Run and record:
+- JavaScript syntax and runtime console-error checks.
+- Each tab and scenario selection.
+- Chart redraws and metric calculations, including final cell-group spread.
+- All case-lab answer paths, scoring and reset.
+- All six symptom selections.
+- Mobile layout at 320, 375, 390, 768 and desktop widths.
+- Keyboard focus and screen-reader names.
+- Links, image loading, contrast and touch targets.
+- No unintended remote script or tracker dependencies.
+
+### P0 — Safety and technical review
+
+- Verify every high-voltage safety statement against HSE and applicable UK competence standards.
+- Confirm all standards titles, editions, URLs, scope and regulatory jurisdiction.
+- Independently verify key engineering claims against authoritative OEM/standards sources.
+- Ensure no generic HV isolation, live-probing, pack-opening, bypass or repair instructions are presented as safe procedures.
+- Confirm every synthetic dataset is labelled and cannot be mistaken for real vehicle or OEM data.
+- Confirm the distinction between diagnostic observations, inferences and confirmed causes.
+
+### P1 — Illustration and source presentation
+
+- Replace any unreadable or overlapping diagram with a responsive, legible visual.
+- Provide properly identified real component photographs where licensed and available.
+- Distinguish representative images from exact OEM components.
+- Organise source references into readable tabs/cards rather than long raw URLs.
+- Record creator, licence, attribution and source retrieval date for external images.
+- Verify image accessibility and licence requirements.
+
+### P1 — Product integration
+
+- Review learning sequence, naming and navigation.
+- Provide a coherent downloadable/offline format if part of the product promise.
+- Validate all links in the final ZIP/build.
+- Prepare accurate product description and limitations.
+- Preserve the existing OBD-II toolkit and Payhip listings unless separately authorised.
+
+## Known corrections
+
+- **Data visualiser:** fixed final cell-group spread metric, which previously used the last three entries of one concatenated array rather than the final value from each of the three groups. Re-read the updated GitHub file to verify the corrected expression.
+- **Preview URL:** GitHub file view is source-code view; do not present it as a live interactive preview.
+
+## Release evidence required
+
+1. QA run date, environment, browser/device versions and commit SHA.
+2. Screenshots or recordings of actual rendered desktop/mobile pages.
+3. Test results with any failed cases and corrective commits.
+4. Safety/technical review sign-off and source register.
+5. Final customer-package integrity check.
+6. Explicit release approval.
+
+**No publication, main-branch merge, live-site deployment or Payhip change until these gates pass.**

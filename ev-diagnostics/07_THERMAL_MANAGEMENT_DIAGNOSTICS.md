@@ -136,3 +136,29 @@ HSE guidance notes the high energy stored in EV batteries, design variation and 
 - Technical review of all thermal safety statements and scope boundaries.
 
 **Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**
+
+
+## 10. Synthetic thermal trend exercise — sensor divergence or real local condition?
+
+**Training exercise only:** the following temperatures and timestamps are invented. They are not OEM thresholds, sensor tolerances or evidence of a safe operating range.
+
+| Elapsed time | Pack sensor A | Pack sensor B | Pack sensor C | Thermal controller request | Reported pump feedback |
+|---|---:|---:|---:|---|---|
+| 00 min | 21 °C | 21 °C | 22 °C | Low demand | Available |
+| 05 min | 22 °C | 22 °C | 29 °C | Increased cooling request | Available |
+| 10 min | 22 °C | 23 °C | 36 °C | Increased cooling request | Available |
+| 15 min | 23 °C | 23 °C | 43 °C | Protective thermal state reported | Available |
+
+### Interpretation
+
+1. Sensor C diverges progressively from A and B in this invented trace.
+2. The controller's cooling request increases as the reported divergence grows.
+3. Reported pump feedback is present, but it does not prove actual coolant flow, correct valve routing or heat transfer.
+4. The pattern supports two competing hypotheses: a sensor/channel plausibility fault, or a genuine local thermal condition not represented by the other sensors.
+5. The data cannot distinguish those hypotheses without the exact sensor-location map, parameter definitions, event context and OEM-directed diagnostic evidence.
+
+### Learner task
+
+Identify the safest justified conclusion and the next evidence required. Do not call Sensor C defective and do not dismiss the warning as a false reading. A credible battery thermal warning must be managed under the vehicle maker's safety and escalation instructions; do not reproduce an unsafe event for training.
+
+**Teaching point:** a disagreement between sensors is a diagnostic clue, not permission to ignore the highest reported temperature.

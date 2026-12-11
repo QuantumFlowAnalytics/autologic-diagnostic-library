@@ -13,6 +13,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 from reportlab.lib.colors import HexColor
 from reportlab.platypus.tableofcontents import TableOfContents
+from svglib.svglib import svg2rlg
+from reportlab.graphics import renderPDF
 from xml.sax.saxutils import escape
 
 ROOT=Path("ev-diagnostics")
@@ -146,6 +148,25 @@ for f in MODULES:
     p=ROOT/f
     if not p.exists(): raise SystemExit("Missing source file: "+str(p))
     story.append(PageBreak())
+    # Place original, authored functional SVG plates directly into the relevant modules.
+    if f=="02_COMPONENT_IDENTIFICATION.md":
+        svg=ROOT/"assets/bev-component-identification.svg"
+        if svg.exists():
+            drawing=svg2rlg(str(svg))
+            if drawing:
+                scale=min((174*mm)/drawing.width,(105*mm)/drawing.height)
+                drawing.width*=scale; drawing.height*=scale
+                drawing.scale(scale,scale)
+                story += [Paragraph("Functional component-identification plate — generic BEV architecture, not OEM component location",styles["Smallx"]),drawing,Spacer(1,8)]
+    if f=="13_THERMAL_MANAGEMENT_DIAGNOSTICS.md":
+        svg=ROOT/"assets/thermal-management-concept.svg"
+        if svg.exists():
+            drawing=svg2rlg(str(svg))
+            if drawing:
+                scale=min((174*mm)/drawing.width,(105*mm)/drawing.height)
+                drawing.width*=scale; drawing.height*=scale
+                drawing.scale(scale,scale)
+                story += [Paragraph("Thermal-management concept map — generic functional illustration, not a vehicle-specific circuit",styles["Smallx"]),drawing,Spacer(1,8)]
     md=p.read_text(encoding="utf-8")
     story.extend(parse_md(md))
 doc=SimpleDocTemplate(str(OUT),pagesize=A4,rightMargin=18*mm,leftMargin=18*mm,topMargin=22*mm,bottomMargin=20*mm,title="AutoLogic Academy — BEV Diagnostics Technical Review Proof",author="AutoLogic Academy",subject="Development proof — not approved for customer sale")

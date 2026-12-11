@@ -208,3 +208,16 @@ This is a targeted automated interaction check in Chromium, not a complete cross
 - Chromium browser run `48883728478` passed the component-image loading/alt-text check and all other interactive checks on commit `19b3933159feb007076ff57bc8d17ef3d2c292e4`.
 - A later static/browser workflow run exposed a syntax error in the QA script after a diagnostic enhancement. The script has been recreated and static validation passed on the new commit; a clean browser run is still required to validate that final script revision.
 - Photographs are representative examples, not exact components or locations for every vehicle. ShareAlike licence obligations and the final commercial publication treatment require review before release.
+
+
+## Final corrected static and Chromium QA run — PASS
+
+- **Workflow run:** https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/48884044920
+- **Tested commit:** `1d3ee7cc39eb65e16d069f87a03b54109919579c`
+- **Static validation:** PASS.
+- **Chromium browser interaction validation:** PASS.
+- **Checks passed:** overview and 15 module navigation; component photographs load and have alternative text; symptom explorer updates; thermal tab/scenario and chart traces; battery spread and EVSE scenario; incorrect-answer feedback, scoring and case reset; horizontal overflow at 320, 375, 390, 768 and 1280 CSS-pixel widths.
+- **Browser console errors:** none reported.
+- **Test failures:** none reported.
+
+This is a controlled headless Chromium result. It does not equal testing on physical iPhone Safari, Android Chrome, Firefox, assistive technology or real vehicle hardware. Those checks remain release requirements.

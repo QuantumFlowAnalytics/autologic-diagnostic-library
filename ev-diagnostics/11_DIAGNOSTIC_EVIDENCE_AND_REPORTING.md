@@ -137,7 +137,7 @@ Do not upload vehicle security credentials, access tokens, immobiliser data or o
 - No live HV measurement procedure is supplied.
 
 **Outstanding before customer publication**
-- Add a printable report worksheet and anonymised example.
+- Printable evidence worksheet created; complete privacy review and anonymised example before release.
 - Review privacy wording against current UK data-protection requirements.
 - Independent workshop-practice review.
 - Confirm report template works in the final PDF and offline package.

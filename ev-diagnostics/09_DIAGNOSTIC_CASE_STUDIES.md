@@ -172,6 +172,84 @@ Review the exact vehicle's cold-temperature operating strategy, battery conditio
 
 ---
 
+## Case 5 — Thermal warning with one temperature channel out of family
+
+### Customer report
+“A battery temperature warning appeared during a normal journey. The vehicle subsequently limited available power.”
+
+### Vehicle and event context
+- Vehicle: fictional BEV with liquid-cooled traction battery.
+- Ambient: 18 °C.
+- Vehicle had completed a moderate journey before the warning.
+- No collision, underbody impact or visible coolant leak reported in the synthetic scenario.
+
+### Synthetic scan evidence
+
+| Evidence | Training observation |
+|---|---|
+| Battery temperature channels | One reported channel is materially different from the other pack channels |
+| Ambient and soak context | Other reported channels are broadly plausible for the stated conditions |
+| BMS status | Temperature-related power limitation active |
+| Thermal controller | Cooling request present |
+| Pump feedback | Reported feedback available; physical coolant flow not independently established |
+| DTC context | One temperature-sensor plausibility DTC; no pack isolation or cell-voltage DTC in this example |
+
+### Diagnostic reasoning
+1. The warning and power limitation are genuine reported vehicle states in the scenario.
+2. The disagreement between one temperature channel and the others raises a sensor-plausibility hypothesis.
+3. It does not prove that the outlying channel is wrong: local temperature gradients and sensor location must be understood.
+4. The cooling request and reported pump feedback do not establish actual coolant flow or heat transfer.
+5. The safest interpretation is to preserve the limitation and follow the exact OEM battery-temperature diagnostic path; do not attempt to reproduce a potentially unsafe thermal event.
+
+### Next evidence to obtain
+Review the OEM sensor-location map, parameter definitions, event data and prescribed plausibility test. Establish whether the reported temperature is consistent with adjacent sensors and other independent evidence using only approved procedures.
+
+### Training conclusion
+**Most supported interpretation:** a temperature-channel plausibility issue is a leading hypothesis, but a genuine local thermal condition remains possible.  
+**Confidence:** moderate for the hypothesis; low for any component verdict.  
+**Confirmed component failure:** none.
+
+---
+
+## Case 6 — 12 V supply instability and intermittent DC–DC status
+
+### Customer report
+“The vehicle intermittently fails to wake or enter READY after being parked. Several unrelated warning messages may appear.”
+
+### Vehicle and event context
+- Vehicle: fictional BEV with an HV-to-LV DC–DC converter.
+- The 12 V auxiliary battery has a recent history of low state of charge.
+- The vehicle has been left unused for variable periods.
+- No assumption is made that the converter is defective.
+
+### Synthetic scan and measurement evidence
+
+| Evidence | Training observation |
+|---|---|
+| 12 V battery | State-of-charge test indicates low charge; battery condition requires separate assessment |
+| DC–DC ECU status | Converter not enabled during one captured wake attempt |
+| Vehicle state | READY request was not accepted in that capture |
+| BMS / VCU | A wake/enable prerequisite was not reported as satisfied |
+| Network DTCs | Several intermittent communication DTCs recorded during the same event |
+| After approved LV battery support | Vehicle wakes normally on one repeat; no conclusion about long-term reliability |
+
+### Diagnostic reasoning
+1. The converter being inactive during one capture does not prove converter failure.
+2. The vehicle was not in a confirmed state where the DC–DC converter was expected to be enabled.
+3. The low 12 V battery condition and unmet wake/enable prerequisite may explain the observed converter state.
+4. The temporary improvement after approved LV support supports an LV supply/wake-state hypothesis, but one successful repeat does not establish a permanent repair.
+5. Battery condition, sleep/wake strategy, parasitic load, converter enable logic and relevant wiring/network evidence remain to be separated.
+
+### Next evidence to obtain
+Use the exact OEM sleep/wake and DC–DC diagnostic strategy. Record the vehicle state, LV battery test, converter request/enable/feedback and related ECU data across the specified operating sequence. Do not infer a failed converter from a single inactive status.
+
+### Training conclusion
+**Most supported interpretation:** LV supply and wake/enable conditions are the first evidence path; converter failure is not established.  
+**Confidence:** moderate for the diagnostic direction; low for a component verdict.  
+**Confirmed component failure:** none.
+
+---
+
 ## 10. Evidence-quality framework
 
 Every case study must separate four categories:
@@ -208,7 +286,7 @@ For each case, answer:
 
 ## 12. Source and data integrity
 
-All four cases are deliberately synthetic and authored for diagnostic reasoning practice. They are not derived from real customer vehicles, workshop records, OEM diagnostic captures or proprietary service data. Numerical values are illustrative only.
+All six cases are deliberately synthetic and authored for diagnostic reasoning practice. They are not derived from real customer vehicles, workshop records, OEM diagnostic captures or proprietary service data. Numerical values are illustrative only.
 
 Technical principles used in the cases are cross-referenced to the relevant modules:
 - charging-system principles: `05_CHARGING_SYSTEMS_AND_DIAGNOSTICS.md`;
@@ -220,7 +298,7 @@ Technical principles used in the cases are cross-referenced to the relevant modu
 
 **Checks performed during drafting**
 
-- Four cases are explicitly identified as synthetic.
+- Six cases are explicitly identified as synthetic.
 - No synthetic number is represented as an OEM specification or pass/fail threshold.
 - Each case separates evidence, inference and confirmation.
 - Each case includes alternative hypotheses and next evidence.

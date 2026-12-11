@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install PDF builder
-        run: python -m pip install --upgrade pip reportlab
+        run: python -m pip install --upgrade pip reportlab svglib
       - name: Build technical review proof
         run: python scripts/build_ev_diagnostics_pdf.py
       - name: Check PDF structure

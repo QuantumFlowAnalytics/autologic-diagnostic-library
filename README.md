@@ -10,14 +10,11 @@ AutoLogic is a browser-based reference library for generic OBD-II diagnostic tro
 
 ## Current customer bundle
 
-The corrected customer bundle is named:
+The repository currently contains this application archive:
 
-`AutoLogic_Complete_Toolkit_Corrected_2026-12-07.zip`
+`AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip`
 
-It contains:
-- The AutoLogic Complete Automotive Diagnostic Toolkit PDF (v1.1).
-- The corrected AutoLogic browser application and its diagnostic data.
-- A UK-focused start-here guide.
+This is the filename present in the GitHub repository. The customer-facing Payhip download is a separate distribution item; its exact downloadable filename and contents should be checked against the live marketplace listing before any package is renamed or replaced.
 
 The application dataset contains **9,533 records** with **9,533 unique code entries**. Exact-code lookup is designed to return the matching code rather than unrelated records that merely share a search term. General text search remains available.
 

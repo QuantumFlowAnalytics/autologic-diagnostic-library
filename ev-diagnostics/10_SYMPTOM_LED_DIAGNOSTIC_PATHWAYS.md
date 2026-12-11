@@ -9,7 +9,7 @@ A symptom-led pathway helps a technician decide what evidence to preserve and wh
 
 The pathway starts with vehicle identity and safety condition, then separates the complaint into a system domain. Every branch ends with an evidence request or OEM-directed next step, not an automatic parts recommendation.
 
-## 2. Universal entry checks
+## 2. Common initial checks
 
 Before selecting a fault pathway:
 

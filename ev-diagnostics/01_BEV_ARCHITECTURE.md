@@ -24,38 +24,71 @@ A BEV has two interacting electrical domains:
 
 The domains interact through controlled power-conversion and control functions. They must not be treated as electrically interchangeable.
 
-### Conceptual energy and control map
+### System overview — four separate views
 
-> **Important:** This is a functional block diagram, not a wiring diagram. It deliberately omits pin numbers, cable routing, fuse ratings, interlock topology, isolation-monitor implementation and OEM-specific contactor arrangements.
+The first draft used one large graph. On a phone, its long crossing connectors and small labels become difficult to follow. The revised learning layout separates the same system into four smaller views. These are functional diagrams; they are not physical-layout drawings or wiring diagrams.
+
+#### View A — Propulsion energy path
 
 ```mermaid
 flowchart TB
-    GRID[AC electricity supply] -->|AC charge| INLET[Charge inlet]
-    INLET --> OBC[On-board charger]
-    OBC -->|DC output| HV[HV battery pack]
-    RAPID[DC rapid-charge supply] -->|DC charge path| INLET
-    HV <-->|DC energy, controlled switching| PDU[HV distribution / power distribution]
-    PDU --> INV[Traction inverter]
-    INV <-->|Variable AC phase power| MOTOR[Traction motor / generator]
-    MOTOR --> RED[Reduction gear / differential]
-    RED --> WHEELS[Driven wheels]
-    MOTOR -->|Regenerative braking energy| INV
-    INV -->|DC returned to HV bus| PDU
-    PDU --> DCDC[HV-to-LV DC-DC converter]
-    DCDC --> LV[12 V / LV battery and loads]
-    PDU --> THERM[HV-fed thermal loads where fitted]
-    BMS[Battery management system] -. cell, pack and safety data .-> HV
-    BMS -. limits / status .-> VCU[Vehicle control unit]
-    VCU -. torque and operating requests .-> INV
-    VCU -. charging coordination .-> OBC
-    VCU -. enable / demand coordination .-> DCDC
-    VCU -. vehicle-level coordination .-> THERM
-    LV -. control power / wake-up .-> BMS
-    LV -. control power / wake-up .-> VCU
-    LV -. control power / wake-up .-> INV
+    BAT["Traction battery pack<br/>DC energy"] --> PDU["HV distribution<br/>contactors / switching"]
+    PDU --> INV["Traction inverter<br/>DC to controlled AC"]
+    INV --> MOT["Traction motor"]
+    MOT --> RED["Reduction gear / differential"]
+    RED --> WHL["Driven wheels"]
+    WHL -. "Vehicle kinetic energy during braking" .-> MOT
+    MOT -. "Generator operation" .-> INV
+    INV -. "Controlled energy return" .-> BAT
 ```
 
-**Reading the map:** solid arrows show principal energy paths or energy exchange; dotted arrows show representative control, status or low-voltage dependencies. Real vehicles may integrate the PDU, inverter, OBC, DC-DC converter and control electronics into shared assemblies. Some vehicles use multiple motors/inverters, multiple voltage domains, or different charging and thermal layouts.
+#### View B — Charging paths
+
+```mermaid
+flowchart TB
+    AC["AC supply / EVSE"] --> PORT["Vehicle charge inlet"]
+    PORT --> OBC["On-board charger"]
+    OBC -->|"DC output"| BAT["Traction battery"]
+    DC["External DC rapid charger"] -->|"DC charging path"| PORT
+    PORT -. "Vehicle control, communication and safety coordination" .-> CTRL["Charging control / BMS / vehicle controllers"]
+    CTRL -. "Permitted charge limits and status" .-> DC
+```
+
+**Interpretation:** the OBC performs AC-to-DC conversion for AC charging. During DC rapid charging, the external charging equipment performs the principal conversion; the vehicle still controls and supervises the charging process. The exact switching path varies by vehicle.
+
+#### View C — HV and LV power domains
+
+```mermaid
+flowchart TB
+    HV["HV traction battery"] --> PDU["HV distribution"]
+    PDU --> LOADS["HV consumers<br/>inverter, OBC-related paths,<br/>heating / compressor where fitted"]
+    PDU --> DCDC["HV-to-LV DC-DC converter"]
+    DCDC --> LV["LV battery and 12 V network"]
+    LV --> ECUS["Control units and vehicle electronics"]
+    LV -. "Wake-up / control power" .-> BMS["Battery management"]
+    LV -. "Wake-up / control power" .-> VCU["Vehicle control"]
+    BMS -. "Battery state and limits" .-> VCU
+    VCU -. "Requests and coordination" .-> LOADS
+```
+
+**Interpretation:** the LV system is a critical control and support domain. It is not a substitute for the traction battery, and the two domains must not be treated as electrically interchangeable.
+
+#### View D — Physical component identification
+
+The next illustrated plate will use verified photographs or technically reviewed component renders, with each image tied to a named function:
+
+| Component to identify | What the learner should recognise |
+|---|---|
+| Traction battery pack | Underfloor or otherwise packaged high-energy storage assembly; external casing only does not reveal internal construction |
+| HV distribution / battery junction unit | Enclosure containing high-voltage switching and distribution functions; exact integration varies |
+| Traction inverter | Power-electronics assembly controlling electrical power to/from the traction machine |
+| Traction motor / drive unit | Electrical machine; may be integrated with inverter and reduction gear |
+| On-board charger (OBC) | AC charging conversion assembly; may be integrated with other power electronics |
+| HV-to-LV DC-DC converter | Converts traction-bus voltage to the vehicle's low-voltage supply |
+| Charge inlet | Vehicle interface for AC and, where supported, DC charging |
+| LV auxiliary battery | Supplies low-voltage vehicle systems and control functions |
+
+**Image integrity rule:** a photograph must depict the component named in its caption. An illustrative render must be labelled as an illustration. A combined drive unit must not be captioned as a standalone inverter or motor unless the image clearly identifies the subassemblies. Vehicle-specific location must not be implied by a generic component photograph.
 
 ## 2. Propulsion: battery to wheels
 
@@ -159,25 +192,50 @@ This module therefore does **not** provide a generic HV isolation sequence, prov
 
 The UK National Occupational Standards distinguish diagnosis of EV powertrain and ancillary systems (IMIEV05) from diagnosis and testing of HV batteries (IMIEV10). They are separate competence areas; this learning module is not a qualification or evidence of competence.
 
-## 11. Technical source register
+## 11. Technical source library
 
-| ID | Source | What it supports | Boundary / limitation |
+The source list is being organised as expandable reference groups so that learners can open the category they need without scrolling through a dense block of URLs. In the finished academy interface, these groups should become consistent futuristic tabs or segmented navigation panels.
+
+<details>
+<summary><strong>UK safety and competence</strong> — HSE and National Occupational Standards</summary>
+
+| ID | Source | Relevance | Limitation |
 |---|---|---|---|
-| S1 | HSE — Electric and hybrid vehicles | UK workshop hazards, design variation, retained energy, isolation and proving dead, manufacturer information | Safety guidance; not a vehicle-specific repair manual |
-| S2 | UK NOS IMIEV05 (IMI, approved 2024, version 3) | Scope of EV powertrain and ancillary diagnosis; explicitly excludes HV battery, which is covered separately | Occupational standard; not a step-by-step test procedure |
-| S3 | UK NOS IMIEV10 (IMI, approved 2024, version 1) | Separate competence for HV battery diagnosis, testing and condition assessment | Occupational standard; not a universal battery threshold reference |
-| S4 | NHTSA — Electric and Hybrid Vehicles | Functional descriptions of inverter and DC-DC converter; DC battery and AC traction motor relationship | General educational overview; not UK legal guidance |
-| S5 | Advanced Propulsion Centre UK — Power electronics onboard electric vehicles | OBC, inverter and DC-DC converter functions and typical system role | Industry overview; example ratings are not specifications for an individual vehicle |
-| S6 | US DOE — Vehicle-Grid Integration Assessment Report (January 2025) | Functional relationship among battery, inverter, motor, regenerative braking, DC-DC converter and thermal management | System-level report; not an OEM diagnostic procedure |
+| S1 | HSE — Electric and hybrid vehicles | UK workshop hazards, design variation, retained energy, isolation/proving-dead principles and manufacturer information | Safety guidance; not a vehicle-specific repair manual |
+| S2 | UK NOS IMIEV05 | EV powertrain and ancillary diagnosis; battery competence is separately scoped | Occupational standard; not a step-by-step test procedure |
+| S3 | UK NOS IMIEV10 | Separate competence for HV battery diagnosis, testing and condition assessment | Occupational standard; not a universal battery threshold reference |
 
-### Source URLs
+- [S1 — HSE: Electric and hybrid vehicles](https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm)
+- [S2 — IMIEV05: Diagnose and rectify faults in an EV powertrain and ancillary systems](https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems)
+- [S3 — IMIEV10: Diagnose, test and rectify faults in EV high-voltage batteries](https://www.ukstandards.org.uk/en/nos-finder/IMIEV10/diagnose%2C-test-and-rectify-faults-in-electric-vehicle-high-voltage-batteries)
 
-- S1: https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
-- S2: https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems
-- S3: https://www.ukstandards.org.uk/en/nos-finder/IMIEV10/diagnose%2C-test-and-rectify-faults-in-electric-vehicle-high-voltage-batteries
-- S4: https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles
-- S5: https://www.apcuk.co.uk/wp-content/uploads/2023/02/Power-Electronics-Value-Chain-Insight-report.pdf
-- S6: https://www.energy.gov/sites/default/files/2025-01/Vehicle_Grid_Integration_Asseessment_Report_01162025.pdf
+</details>
+
+<details>
+<summary><strong>Vehicle system fundamentals</strong> — component functions and energy flow</summary>
+
+| ID | Source | Relevance | Limitation |
+|---|---|---|---|
+| S4 | NHTSA — Electric and Hybrid Vehicles | General descriptions of inverter, DC-DC converter and EV system functions | General educational overview; not UK legal guidance |
+| S5 | Advanced Propulsion Centre UK — Power electronics onboard electric vehicles | OBC, inverter and DC-DC converter roles | Industry overview; example ratings are not vehicle specifications |
+| S6 | US DOE — Vehicle-Grid Integration Assessment Report (January 2025) | Battery, inverter, motor, regeneration, DC-DC and thermal-system relationships | System-level report; not an OEM diagnostic procedure |
+
+- [S4 — NHTSA: Electric and Hybrid Vehicles](https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles)
+- [S5 — APC UK: Power Electronics Value Chain Insight Report](https://www.apcuk.co.uk/wp-content/uploads/2023/02/Power-Electronics-Value-Chain-Insight-report.pdf)
+- [S6 — US DOE: Vehicle-Grid Integration Assessment Report](https://www.energy.gov/sites/default/files/2025-01/Vehicle_Grid_Integration_Asseessment_Report_01162025.pdf)
+
+</details>
+
+<details>
+<summary><strong>Image and component evidence</strong> — photographic references and licensing</summary>
+
+Candidate public-domain/Creative Commons image sources are being assessed separately from technical evidence. Each image used in the finished product must have a checked caption, depicted-part identity, creator, source URL and licence/attribution record. A source image is not automatically technically authoritative simply because it is reusable.
+
+- [Wikimedia Commons — Electric vehicle parts category](https://commons.wikimedia.org/wiki/Category:Electric_vehicle_parts)
+- [Wikimedia Commons — EV charger port photograph (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Charger_port_of_electric_vehicles.jpg)
+- [US DOE — Vehicle-Grid Integration Assessment Report, component overview figure](https://www.energy.gov/sites/default/files/2025-01/Vehicle_Grid_Integration_Asseessment_Report_01162025.pdf)
+
+</details>
 
 ## 12. Module QA record
 

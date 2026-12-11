@@ -41,6 +41,12 @@ for (const page of pages) {
   if (!html.includes("viewport")) failures.push(page + ": missing responsive viewport metadata");
   report.push({ page, localLinks: links.length, inlineScripts: scripts.length, duplicateIds: [...new Set(duplicates)] });
 }
+const cases = fs.readFileSync(path.join(root, "09_DIAGNOSTIC_CASE_STUDIES.md"), "utf8");
+const caseCount = (cases.match(/^## Case [1-6] —/gm) || []).length;
+if (caseCount < 6) failures.push("Expected at least six numbered synthetic case studies; found " + caseCount);
+if (!cases.includes("All six cases are deliberately synthetic")) failures.push("Case-study source/data integrity statement missing");
+const master = fs.readFileSync(path.join(root, "00_MASTER_CONTENTS_AND_LEARNING_ROUTE.md"), "utf8");
+if (!master.includes("Thermal architecture and data interpretation")) failures.push("Master contents does not distinguish Module 13 from Module 07");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const p of ["00_MASTER_CONTENTS_AND_LEARNING_ROUTE.md", "SOURCE_REGISTER.md", "PUBLICATION_READINESS.md", "11_DIAGNOSTIC_EVIDENCE_AND_REPORTING.md", "WORKSHEET_DIAGNOSTIC_EVIDENCE.md"]) {
   if (!index.includes(p)) failures.push("Overview navigation does not link to " + p);

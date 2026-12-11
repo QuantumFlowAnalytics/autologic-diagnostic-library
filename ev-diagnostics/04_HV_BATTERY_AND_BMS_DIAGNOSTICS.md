@@ -3,6 +3,14 @@
 **Status:** Engineering learning module — draft for technical review  
 **Scope:** Battery-electric vehicle traction batteries and battery management systems. This is diagnostic education, not a battery opening, isolation, prove-dead, live measurement or repair procedure.
 
+## Illustrated battery monitoring and distribution architecture
+
+![Functional view of traction battery cell groups, BMS monitoring, battery junction and vehicle HV distribution](assets/bev-battery-monitoring-distribution.svg)
+
+**Reading the illustration:** the cell-group area represents the energy-storage assembly; the monitoring path represents voltage and temperature acquisition; the BMS/pack controller interprets data and manages limits; the battery junction represents the vehicle-specific switching and protection functions that connect the pack to the HV bus. The diagram deliberately does not specify contactor sequencing, internal wiring, test points or isolation steps.
+
+**Diagnostic lesson:** BMS data is interpreted in context. Record the reported parameter definition, operating state, temperature, current direction, SoC, time history and relevant DTCs. A displayed value or protective limit is evidence to investigate, not proof of a failed cell, module or pack.
+
 ## 1. What the BMS is responsible for
 
 A battery management system (BMS) monitors battery conditions and manages operating limits and protective functions. Depending on the vehicle, functions may be distributed across pack controllers, cell-monitoring devices, battery junction units and the vehicle control system.

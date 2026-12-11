@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a clearly marked technical-review PDF from the EV Diagnostics Markdown source."""
 from pathlib import Path
-import re, html, os
+import re, html, os, subprocess, tempfile
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -65,9 +65,22 @@ def parse_md(text, source_file):
             while i<len(lines) and not lines[i].strip().startswith("```"):
                 buf.append(lines[i]); i+=1
             i+=1
-            label=("DIAGRAM / FLOW SOURCE — " if lang=="mermaid" else "CODE / STRUCTURED EXAMPLE — ")+ (lang.upper() or "TEXT")
-            out.append(Paragraph(label,styles["Smallx"]))
-            out.append(Preformatted("\n".join(buf),styles["Codex"])); continue
+            if lang=="mermaid":
+                with tempfile.TemporaryDirectory() as td:
+                    src=Path(td)/"diagram.mmd"; dst=Path(td)/"diagram.svg"
+                    src.write_text("\\n".join(buf),encoding="utf-8")
+                    cfg=Path(td)/"puppeteer.json"
+                    cfg.write_text('{"args":["--no-sandbox","--disable-setuid-sandbox"]}',encoding="utf-8")
+                    subprocess.run(["mmdc","-i",str(src),"-o",str(dst),"-b","transparent","-c",str(cfg),"-t","neutral","-s","1"],check=True,capture_output=True,text=True)
+                    drawing=svg2rlg(str(dst))
+                    if drawing and drawing.width and drawing.height:
+                        scale=min((174*mm)/drawing.width,(180*mm)/drawing.height)
+                        drawing.width*=scale; drawing.height*=scale; drawing.scale(scale,scale)
+                        out += [drawing,Spacer(1,8)]
+            else:
+                out.append(Paragraph("CODE / STRUCTURED EXAMPLE — "+(lang.upper() or "TEXT"),styles["Smallx"]))
+                out.append(Preformatted("\\n".join(buf),styles["Codex"]))
+            continue
         if st.startswith("|") and i+1<len(lines) and re.match(r"^\s*\|?\s*:?-{2,}",lines[i+1]):
             rows=[]
             while i<len(lines) and lines[i].strip().startswith("|"):

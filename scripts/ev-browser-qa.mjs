@@ -33,6 +33,19 @@ try {
       if (!(await page.locator("body").innerText()).includes(n + " ·")) throw new Error("Missing module " + n);
     }
   });
+  await check("Component photographs load and are individually labelled", async () => {
+    await page.goto("http://127.0.0.1:4173/ev-diagnostics/index.html");
+    await page.locator("#t-components").click();
+    const images = page.locator("#p-components img");
+    const count = await images.count();
+    if (count < 5) throw new Error("Expected at least five component/assembly images; found " + count);
+    for (let i=0;i<count;i++) {
+      await images.nth(i).scrollIntoViewIfNeeded();
+      await images.nth(i).evaluate(img => img.decode());
+      const size = await images.nth(i).evaluate(img => ({w:img.naturalWidth,h:img.naturalHeight,alt:img.alt}));
+      if (!size.w || !size.h || !size.alt) throw new Error("Image " + i + " failed to load or lacks alt text: " + JSON.stringify(size));
+    }
+  });
   await check("Symptom explorer updates evidence for charging", async () => {
     await page.goto("http://127.0.0.1:4173/ev-diagnostics/pathway-explorer.html");
     await page.locator('button[data-id="charge"]').click();

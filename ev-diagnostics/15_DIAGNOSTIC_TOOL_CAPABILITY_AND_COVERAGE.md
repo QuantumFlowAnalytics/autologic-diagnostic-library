@@ -99,6 +99,47 @@ Do not run active tests or routines merely because a scan tool exposes a button.
 - **S3 — UK NOS IMIEV05:** powertrain and ancillary diagnosis; reinforces the need for competence and vehicle-specific technical information. https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems
 - **S4 — HSE, Electric and hybrid vehicles:** manufacturer-specific information and safe work controls. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 
+
+## 9. Synthetic tool-coverage assessment — communication is not capability
+
+**Training example only:** the tool, vehicle, ECU names and results are fictional. This is not a statement about any real diagnostic platform or vehicle.
+
+### Job requirement
+
+A technician needs to investigate a battery-temperature-related charging-power limitation on a fictional BEV. The required evidence includes BMS DTC status, battery temperature channels, charge-power limit, thermal controller status and EVSE session information.
+
+### Tool result
+
+| Required function | Synthetic tool result | Capability classification |
+|---|---|---|
+| Identify VCU | ECU responds; identity displayed | Supported for this session |
+| Identify BMS | ECU responds; identity displayed | Supported for this session |
+| Read BMS DTCs | DTC list and status returned | Supported for this session |
+| Read battery temperature channels | Two generic temperature values displayed; sensor mapping and scaling not documented | Limited / unverified |
+| Read BMS charge-power limit | Parameter not listed | Not available in this session |
+| Read thermal controller | ECU identified; live data unavailable | Limited |
+| Read EVSE session log | Not a vehicle ECU function; separate EVSE record required | Not provided by this tool |
+| Run thermal actuator routine | Routine visible but OEM preconditions and risk not verified | Do not execute |
+
+### Correct capability statement
+
+“The tool identified the VCU and BMS and returned BMS DTCs for this vehicle session. It displayed two temperature parameters, but their sensor mapping and scaling were not verified. The BMS charge-power limit was not available, and thermal-controller live data could not be retrieved. The tool therefore did not provide enough verified data to determine the origin of the charging-power limitation. EVSE session records and the applicable OEM diagnostic information are still required.”
+
+### Key reasoning
+
+1. ECU identification proves that a module responded; it does not prove complete diagnostic coverage.
+2. A displayed parameter is not fully interpretable without a verified definition, unit, scaling and sensor context.
+3. An unavailable parameter is a tool/data limitation, not evidence that the vehicle has no such function.
+4. A visible active-test button is not permission to execute the routine.
+5. EVSE logs and vehicle diagnostic data are different evidence sources and may need to be correlated by timestamp.
+
+### Learner task
+
+Classify every row as supported, limited, unavailable or unverified. Identify the minimum additional evidence needed before stating whether the limitation is battery-led, thermal-led or EVSE-related.
+
+**Teaching point:** report what the tool actually demonstrated, not what its marketing description implies.
+
+
 ## 9. QA and release status
 
 **Checks performed during drafting**

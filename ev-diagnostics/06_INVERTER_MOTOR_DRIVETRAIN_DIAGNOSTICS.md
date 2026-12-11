@@ -3,6 +3,14 @@
 **Status:** Engineering learning module — draft for technical review  
 **Scope:** Functional diagnosis of BEV traction power electronics, electric machines and reduction drives. Vehicle topology and test methods vary. This is not an HV isolation, live measurement, inverter opening or repair procedure.
 
+## Illustrated traction powerflow and drivetrain
+
+![Functional diagram tracing battery DC through inverter, motor, reduction gear, differential and driven wheels, including regenerative energy return](assets/bev-traction-drivetrain-powerflow.svg)
+
+**How to read this plate:** orange identifies the HV electrical supply to the inverter; blue identifies the mechanical torque path and the conceptual regenerative return. The inverter controls electrical power to and from the traction machine. The reduction gear changes speed/torque relationship, while the differential distributes torque to the driven half-shafts where that architecture is used.
+
+**Diagnostic lesson:** distinguish an electrical power-conversion issue from a motor feedback/control issue and from a mechanical driveline issue. Correlate requested and permitted torque, inverter state, motor speed/position, thermal data, vehicle speed, noise/vibration conditions and BMS power limits. The diagram is functional, not a universal physical layout.
+
 ## 1. Functional relationship
 
 The traction inverter controls electrical power between the HV DC system and the traction machine. During propulsion it supplies controlled electrical power to produce torque. During regenerative operation it manages the return of electrical energy towards the HV system, within battery and vehicle limits.

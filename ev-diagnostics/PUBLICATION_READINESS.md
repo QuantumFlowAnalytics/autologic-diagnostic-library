@@ -147,3 +147,6 @@ The prior checks verified file content, links and static markers only. They did 
 - Workflow run 1 was triggered by the workflow commit and was still in progress at the time of this update. Its result must be recorded after completion.
 - Static automated checks do not replace real browser execution, assistive-technology testing, device testing, technical review or safety sign-off.
 - Added a printable diagnostic evidence worksheet and linked it from Module 11, the master contents and the overview.
+
+
+- **QA automation correction:** First workflow execution exposed an escaping error in the JavaScript QA script's regular expression. The script has been corrected and committed; a fresh run is required to confirm the correction. The initial failed run is retained as evidence of the defect being caught and addressed.

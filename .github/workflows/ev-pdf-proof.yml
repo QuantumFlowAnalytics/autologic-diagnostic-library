@@ -26,7 +26,8 @@ jobs:
       - name: Install PDF and Mermaid renderers
         run: |
           python -m pip install --upgrade pip reportlab svglib
-          npm install --global @mermaid-js/mermaid-cli
+          npm install --global @mermaid-js/mermaid-cli puppeteer
+          npx --yes puppeteer browsers install chrome --install-deps
       - name: Build technical review proof
         run: python scripts/build_ev_diagnostics_pdf.py
       - name: Check PDF structure

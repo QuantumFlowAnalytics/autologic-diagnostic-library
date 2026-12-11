@@ -144,3 +144,31 @@ Only appropriately trained and authorised personnel should undertake HV tasks us
 - Independently review any detailed test instructions against exact OEM procedures.
 
 **Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**
+
+
+## 10. Synthetic torque-limit trace — locating the controlling constraint
+
+**Training exercise only:** all values and signals are invented. They are not OEM scaling, torque limits, performance specifications or pass/fail thresholds.
+
+| Capture | Driver torque request (normalised) | Vehicle permitted torque (normalised) | Inverter-reported actual torque (normalised) | BMS discharge-power state | Inverter temperature status |
+|---|---:|---:|---:|---|---|
+| A — initial READY | 0.20 | 0.20 | 0.19 | No additional limit reported | No limit reported |
+| B — acceleration request | 0.85 | 0.48 | 0.47 | Reduced discharge permission reported | No limit reported |
+| C — steady load | 0.60 | 0.48 | 0.48 | Reduced discharge permission remains | No limit reported |
+| D — after operating condition changes | 0.60 | 0.60 | 0.59 | Previous restriction no longer reported | No limit reported |
+
+*Normalised values are dimensionless teaching values, not Nm, kW, percentages or real ECU data.*
+
+### Interpretation
+
+- At B and C, actual torque closely follows the permitted value rather than the higher driver request.
+- The BMS restriction is correlated with the reduced permitted torque; this supports a battery-led constraint hypothesis in this synthetic scenario.
+- The trace does not establish why the BMS reduced discharge permission. Temperature, SoC, cell voltage, current, faults and vehicle strategy remain possible contributors.
+- The close tracking between permitted and actual torque makes an inverter inability to deliver the permitted request less strongly supported by this particular trace, but it does not prove the inverter is fault-free.
+- Capture D shows the restriction is no longer reported; without controlled conditions and OEM definitions, it does not prove a repair or identify the reason the limit changed.
+
+### Learner task
+
+State what is observed, what is inferred and what remains unproven. Then list the BMS and vehicle-context channels required to investigate the origin of the power limit.
+
+**Teaching point:** trace the torque request through vehicle permission to inverter-reported delivery. Do not jump directly from reduced acceleration to an inverter verdict.

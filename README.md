@@ -8,7 +8,7 @@
 
 AutoLogic is a browser-based reference library for generic OBD-II diagnostic trouble codes. Search a code to review its description and associated reference information.
 
-## Current customer bundle
+## Repository application archive
 
 The repository currently contains this application archive:
 

@@ -118,7 +118,60 @@ This module does not provide security bypasses, seed/key algorithms, credential 
 - **S4 — ITU-T X.1381 (2023):** security guidance for Ethernet-based in-vehicle networks; describes UDS over DoIP/IP transport. https://www.itu.int/rec/T-REC-X.1381-202303-I
 - **S5 — CAN in Automation, CAN Dictionary v1.3 (2026):** CAN, CAN FD, CAN XL and higher-layer protocol context. https://www.can-cia.org/fileadmin/cia/documents/brochures/can_dictionary_v13_2026.pdf
 
-## 10. QA and release status
+
+## 10. Synthetic network case — primary supply event or network fault?
+
+**Training exercise only:** the vehicle, modules, timestamps and DTC descriptions are fictional. The example is not an OEM scan, network topology or test specification.
+
+### Customer concern
+
+Several warning messages appeared after a failed wake-up. The vehicle entered READY on a later attempt.
+
+### Synthetic scan extract
+
+| Time | Module | Training observation | Status in this example |
+|---|---|---|---|
+| 08:14:02 | Gateway | LV supply event recorded | Historic |
+| 08:14:03 | ABS/ESC | Undervoltage event | Historic |
+| 08:14:03 | Steering controller | Missing message from ABS/ESC | Historic |
+| 08:14:04 | Thermal controller | Lost communication with gateway | Historic |
+| 08:14:04 | BMS | ECU responds; no active network DTC | Current communication confirmed |
+| 08:18:30 | Full rescan after approved LV support | Gateway, ABS/ESC, steering and thermal controllers respond | No matching communication event recurs in this single repeat |
+
+### Evidence interpretation
+
+1. Several events are time-correlated, but the DTCs originate from different modules and do not all describe the same failure.
+2. The gateway and ABS/ESC undervoltage records provide a plausible shared supply-related explanation.
+3. The steering missing-message event may be secondary to ABS/ESC availability; it does not independently prove a steering ECU or CAN wiring fault.
+4. The thermal-controller communication event needs its own source, network path and timestamp context.
+5. A successful later scan is useful evidence, but one repeat does not prove the fault is permanently resolved or that every network segment is fault-free.
+
+### Competing hypotheses
+
+- **H1 — Shared LV supply disturbance:** supported by the time-correlated undervoltage records; needs supply/battery evidence under the OEM test conditions.
+- **H2 — Gateway or network-segment issue:** remains possible; needs exact topology, gateway status and OEM-directed checks.
+- **H3 — Individual ECU or local wiring fault:** not excluded; needs evidence local to the affected ECU/segment.
+- **H4 — Tool/session limitation:** must be considered if the missing-module pattern changes with interface, route, software or authorisation.
+
+### Learner task
+
+Classify each DTC as a supply event, missing-message symptom or unresolved communication event. Identify which evidence would discriminate H1 from H2. Explain why replacing the steering controller would be unjustified from this extract.
+
+**Training conclusion:** the evidence prioritises investigation of shared supply and wake-state conditions before treating each secondary communication DTC as an independent ECU failure. No confirmed root cause is established.
+
+## 11. Network-layer map — what has actually been demonstrated?
+
+The following conceptual sequence is a diagnostic reasoning aid, not a physical vehicle topology. Real vehicles may combine, omit or implement these layers differently.
+
+1. **Physical/electrical layer:** wiring, connector, transceiver, power/ground and signal integrity.
+2. **Data-link and transport:** CAN/CAN FD or Ethernet/DoIP transport and routing.
+3. **Diagnostic application:** supported UDS service, session and timing.
+4. **OEM data definition:** ECU-specific DIDs, DTC details, scaling, routines and preconditions.
+5. **Authorisation:** required permissions, account, security access and tool licence.
+
+A successful result at one layer does not prove the next layer is available. For example, an ECU may respond to identification while a requested DID is unsupported or access-restricted.
+
+## 12. QA and release status
 
 **Checks performed during drafting**
 

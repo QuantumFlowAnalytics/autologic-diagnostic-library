@@ -178,3 +178,21 @@ The prior checks verified file content, links and static markers only. They did 
 - The first browser run successfully exercised the overview, charging pathway, battery/charging visualiser scenarios, all four case-lab questions and the mobile overflow check, with no browser console errors.
 - It flagged one test assertion that expected the word “diverges” while the correct thermal scenario description says “departs”. The assertion was corrected to match the actual user-facing wording.
 - A fresh browser run is in progress against commit `9e73e157579b1f29a77edc022999284fc46d0a4e`. The first run remains recorded as failed; the corrected run must pass before this gate can be updated to a browser-QA pass.
+
+
+## Browser interaction QA result — PASS
+
+- **Workflow:** EV Preview Static and Browser QA.
+- **Run:** https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/48883126243
+- **Browser run:** https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/48883126281
+- **Tested commit:** `2f486676980e71b2f5064b5425fdfe21fc1ae8be`
+- **Browser:** Playwright-controlled headless Chromium.
+- **Overview:** loaded and all 15 numbered modules were present.
+- **Symptom explorer:** charging pathway selection updated the evidence panel and selected state.
+- **Data visualiser:** thermal tab and outlier scenario updated; battery divergence and EVSE charging scenarios updated; expected plotted traces were present.
+- **Case lab:** four scenarios could be answered, score reached 4/4, and reset returned to scenario 1.
+- **Responsive layout:** no horizontal overflow at 320, 375, 390 or 768 CSS-pixel viewport widths.
+- **Browser console/page errors:** none.
+- **Failures:** none.
+
+This is a targeted automated interaction check in Chromium, not a complete cross-browser, real-device, accessibility or independent engineering validation. iOS Safari, Android Chrome, desktop browsers, assistive technology and final production hosting still require separate validation.

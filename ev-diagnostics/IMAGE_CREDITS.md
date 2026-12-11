@@ -70,20 +70,10 @@ Before commercial release:
 5. Prefer locally hosted copies where permitted, preserving required attribution and licence notices.
 6. Add any new image only after its depicted subject and reuse rights are verified.
 
-### 4. Integrated electric axle drive
-- **File:** Vitesco Technologies EMR3.jpg
-- **Creator:** Caprolactam123
-- **Source:** https://commons.wikimedia.org/wiki/File:Vitesco_Technologies_EMR3.jpg
-- **Licence:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-- **Image URL used:** https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Vitesco_Technologies_EMR3.jpg/960px-Vitesco_Technologies_EMR3.jpg
-- **Caption scope:** Integrated electric axle drive comprising motor, inverter and reducer. It is not a standalone inverter photograph.
-- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+## Verification record
 
-### 5. Reduction gear
-- **File:** Reduction gear of Daihatsu Mira EV.JPG
-- **Creator:** Tokumeigakarinoaoshima
-- **Source:** https://commons.wikimedia.org/wiki/File:Reduction_gear_of_Daihatsu_Mira_EV.JPG
-- **Licence:** Creative Commons CC0 1.0 Universal Public Domain Dedication.
-- **Image URL used:** https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Reduction_gear_of_Daihatsu_Mira_EV.JPG/1024px-Reduction_gear_of_Daihatsu_Mira_EV.JPG
-- **Caption scope:** Two-speed reduction gear photographed for the Daihatsu Mira EV. This is an example, not a universal BEV gearbox design.
-- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+- **Source pages checked:** 11 December 2026.
+- **Verified against Wikimedia Commons file pages:** creator/uploader, file description and licence statement for all five images.
+- **Browser verification:** all five images loaded in Chromium; all have non-empty alternative text. The browser test checks image dimensions and accessibility text, not legal status.
+- **Commercial-use note:** CC BY-SA images require appropriate credit, a link to the licence and indication of changes; adaptations must comply with ShareAlike. The CC0 image may be reused without copyright permission, but its source is still credited here as good practice.
+- **Important:** preserve licence terms and full attribution in every distributed PDF/offline package containing these images.

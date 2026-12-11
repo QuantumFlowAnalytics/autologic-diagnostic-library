@@ -19,6 +19,8 @@
 - Diagnostic evidence and technical reporting module.
 - Master contents and learning route.
 - Consolidated technical source register.
+- Printable BEV diagnostic evidence worksheet.
+- Automated static QA script and branch-specific GitHub Actions workflow.
 - Main EV preview HTML with navigation links.
 
 ## Critical publication blockers
@@ -136,3 +138,12 @@ The prior checks verified file content, links and static markers only. They did 
 - Linked master contents, source register and publication gate from the main EV overview.
 - Re-fetched the new module, master contents, source register and overview from the development branch.
 - The source register explicitly distinguishes UK guidance from US research, generic standards from OEM-specific procedures, and verified source metadata from a full technical audit.
+
+
+## Additional development record — 11 December 2026 (QA automation)
+
+- Added a Node.js static QA script at `scripts/ev-preview-qa.mjs`.
+- Added branch-scoped GitHub Actions workflow `.github/workflows/ev-preview-qa.yml` to validate required assets, local HTML links, duplicate HTML IDs, inline JavaScript syntax, responsive viewport metadata, and synthetic-data warnings.
+- Workflow run 1 was triggered by the workflow commit and was still in progress at the time of this update. Its result must be recorded after completion.
+- Static automated checks do not replace real browser execution, assistive-technology testing, device testing, technical review or safety sign-off.
+- Added a printable diagnostic evidence worksheet and linked it from Module 11, the master contents and the overview.

@@ -150,3 +150,5 @@ The prior checks verified file content, links and static markers only. They did 
 
 
 - **QA automation correction:** First workflow execution exposed an escaping error in the JavaScript QA script's regular expression. The script has been corrected and committed; a fresh run is required to confirm the correction. The initial failed run is retained as evidence of the defect being caught and addressed.
+
+- **QA automation correction 2:** A second run exposed escaped backticks in the generated script. The script has been rewritten without template-literal interpolation and committed. A new workflow run is required; do not treat previous failed runs as a pass.

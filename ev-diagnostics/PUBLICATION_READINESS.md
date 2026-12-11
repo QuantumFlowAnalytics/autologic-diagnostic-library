@@ -32,7 +32,7 @@ The static validation workflow has passed on the current development branch. It 
 
 ### Chromium browser execution
 
-The latest completed run, GitHub Actions run **48884260146**, completed successfully. Its browser job exercised the actual local HTML pages in headless Chromium.
+The latest completed run verified during this review, GitHub Actions run **48886445583**, completed successfully. The run's head commit is `a68477924f12161075e0c617d70b76cd3a1c4e0e`. The earlier detailed browser matrix below is retained as the recorded test scope; the latest run confirms the updated workflow completed successfully. Its browser job exercised the actual local HTML pages in headless Chromium.
 
 | Test | Result |
 |---|---|
@@ -118,3 +118,12 @@ GitHub `blob` links display source code; they are not a rendered customer previe
 - Added static acceptance checks for the six-case minimum and for the distinction between Module 07 (symptom-led thermal diagnosis) and Module 13 (thermal architecture and data interpretation).
 - Reframed Module 13 in the master learning route so the thermal content has a distinct learning purpose rather than appearing as a duplicate module.
 - Updated the UK competence framework and source register to distinguish IMIEV02a first response to a broken-down or accident-damaged EV from IMIEV02b management of an unstable HV system. These are separate occupational standards and must not be conflated.
+
+
+## Review update — 11 December 2026
+
+- Re-opened the publication gate and the current module/source files at commit `a68477924f12161075e0c617d70b76cd3a1c4e0e`.
+- Confirmed that the release blockers remain open: controlled rendered preview, independent technical/safety review, accessibility/presentation review, and final PDF/offline-package validation.
+- Confirmed that the component photograph captions distinguish an integrated drive assembly from a standalone inverter, and identify the Daihatsu Mira EV two-speed reduction-gear example as vehicle-specific.
+- Confirmed that all six diagnostic cases are explicitly synthetic and that the master contents warns against treating synthetic values as OEM limits.
+- No PDF is being labelled final and no release approval is implied by successful static or browser QA.

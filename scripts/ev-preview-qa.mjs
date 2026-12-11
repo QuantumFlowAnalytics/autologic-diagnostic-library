@@ -19,35 +19,35 @@ const required = [
 const failures = [];
 const report = [];
 const exists = p => fs.existsSync(path.join(root, p));
-for (const p of required) if (!exists(p)) failures.push(\`Missing required asset: \${p}\`);
+for (const p of required) if (!exists(p)) failures.push("Missing required asset: " + p);
 for (const page of pages) {
   const full = path.join(root, page);
-  if (!fs.existsSync(full)) { failures.push(\`Missing HTML page: \${page}\`); continue; }
+  if (!fs.existsSync(full)) { failures.push("Missing HTML page: " + page); continue; }
   const html = fs.readFileSync(full, "utf8");
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
   const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
-  if (duplicates.length) failures.push(\`\${page}: duplicate IDs: \${[...new Set(duplicates)].join(", ")}\`);
+  if (duplicates.length) failures.push(page + ": duplicate IDs: " + [...new Set(duplicates)].join(", "));
   const links = [...html.matchAll(/(?:href|src)=["']([^"']+)["']/g)].map(m => m[1])
     .filter(v => !/^(https?:|#|data:|mailto:|tel:)/i.test(v));
   for (const link of links) {
     const target = link.split("#")[0];
-    if (target && !fs.existsSync(path.join(root, target))) failures.push(\`\${page}: broken local link: \${link}\`);
+    if (target && !fs.existsSync(path.join(root, target))) failures.push(page + ": broken local link: " + link);
   }
   const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
   for (let i = 0; i < scripts.length; i++) {
-    try { new vm.Script(scripts[i], { filename: \`\${page} inline script \${i + 1}\` }); }
-    catch (e) { failures.push(\`\${page}: JavaScript syntax error: \${e.message}\`); }
+    try { new vm.Script(scripts[i], { filename: page + " inline script " + (i + 1) }); }
+    catch (e) { failures.push(page + ": JavaScript syntax error: " + e.message); }
   }
-  if (!html.includes("viewport")) failures.push(\`\${page}: missing responsive viewport metadata\`);
+  if (!html.includes("viewport")) failures.push(page + ": missing responsive viewport metadata");
   report.push({ page, localLinks: links.length, inlineScripts: scripts.length, duplicateIds: [...new Set(duplicates)] });
 }
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const p of ["00_MASTER_CONTENTS_AND_LEARNING_ROUTE.md", "SOURCE_REGISTER.md", "PUBLICATION_READINESS.md", "11_DIAGNOSTIC_EVIDENCE_AND_REPORTING.md", "WORKSHEET_DIAGNOSTIC_EVIDENCE.md"]) {
-  if (!index.includes(p)) failures.push(\`Overview navigation does not link to \${p}\`);
+  if (!index.includes(p)) failures.push("Overview navigation does not link to " + p);
 }
 for (const p of ["09_DIAGNOSTIC_CASE_STUDIES.md", "data-visualiser.html"]) {
   const c = fs.readFileSync(path.join(root, p), "utf8").toLowerCase();
-  if (!c.includes("synthetic")) failures.push(\`\${p}: missing synthetic-data warning\`);
+  if (!c.includes("synthetic")) failures.push(p + ": missing synthetic-data warning");
 }
 console.log(JSON.stringify({ checkedAt: new Date().toISOString(), pages: report, requiredAssets: required.length, failures }, null, 2));
 if (failures.length) process.exit(1);

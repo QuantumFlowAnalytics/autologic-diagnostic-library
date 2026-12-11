@@ -127,3 +127,23 @@ GitHub `blob` links display source code; they are not a rendered customer previe
 - Confirmed that the component photograph captions distinguish an integrated drive assembly from a standalone inverter, and identify the Daihatsu Mira EV two-speed reduction-gear example as vehicle-specific.
 - Confirmed that all six diagnostic cases are explicitly synthetic and that the master contents warns against treating synthetic values as OEM limits.
 - No PDF is being labelled final and no release approval is implied by successful static or browser QA.
+
+
+## Independent source spot-check — 11 December 2026
+
+The following primary-source pages were re-opened during the current review. This is a targeted spot-check, not a complete technical sign-off:
+
+- HSE, **Electric and hybrid vehicles**: current page confirms design variation, the need for manufacturer-specific information, stored-energy hazards, retained dangerous voltage after switch-off/isolation, and the requirement to isolate and prove dead before HV work. It also states that only suitable tools and test equipment should be used. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
+- UK NOS Finder: IMIEV01, IMIEV04, IMIEV05, IMIEV10, IMIEV02a and IMIEV02b pages were individually checked. The task distinctions used in Module 14 are supported by the official summaries: non-HV work; isolation/re-energisation; powertrain/ancillary diagnosis excluding the HV battery; HV battery diagnosis; first response to a broken-down/accident-damaged EV; and management of unstable HV systems. https://www.ukstandards.org.uk/en/nos-finder
+- ISO 14229-1:2026: ISO catalogue confirms Edition 4, published June 2026, and describes UDS application-layer diagnostic services. The module's caution that this does not define every OEM DID, scaling rule, routine or implementation is retained. https://www.iso.org/standard/87962.html
+- ISO 11898-1:2024: ISO catalogue confirms Edition 3, published May 2024, for the CAN data-link layer and physical coding sublayer. https://www.iso.org/standard/86384.html
+- ISO 13400-4:2016: ISO catalogue confirms Edition 1 and that it was reviewed and confirmed in 2026, so the cited edition remains current. Its scope is the Ethernet-based high-speed diagnostic data-link connector, not all DoIP behaviour. https://www.iso.org/standard/57317.html
+
+### Editorial corrections made during this review
+
+- Module 10 heading changed from **“Universal entry checks”** to **“Common initial checks”**. The original wording overstated universality across differing BEV architectures and OEM procedures.
+- Module 02 image guidance updated to acknowledge the five existing attributed component photographs and require their captions, assembly scope, source, licence and attribution to remain paired in the PDF and offline package.
+
+### Remaining limitation
+
+These checks validate the cited source identities and the specific claims stated above. They do not constitute an independent engineering review of every technical paragraph, a review by a qualified HV safety specialist, physical-device compatibility testing, or final PDF approval. Publication remains blocked until those checks are completed and recorded.

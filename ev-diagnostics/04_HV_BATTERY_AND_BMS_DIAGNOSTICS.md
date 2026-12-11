@@ -127,7 +127,7 @@ Potential evidence sources include OEM DTC detail, isolation-monitor status, int
 
 ## 9. SoH and battery test repeatability
 
-A battery health result must be interpreted with its method and conditions. A 2026 open-access vehicle-level study reports that SoH measurement and differential-voltage analysis are affected by charging power, temperature, current direction and resting SoC, and discusses repeatability/comparability limitations. This supports a key teaching rule: a health result without test conditions is incomplete evidence.
+A battery health result must be interpreted with its method and conditions. A 2026 vehicle-level study by Bilfinger et al. evaluated state-of-health (SoH) determination and differential-voltage analysis under variations in charging power, ambient temperature, current direction and resting SoC, and examined reproducibility across vehicles of the same model. The authors report that results were robust and reproducible when boundary conditions were consistently controlled. This is research evidence from specified BEV models and a defined measurement method; it does not validate every aftermarket SoH test or make results universally comparable. The practical teaching rule remains: a battery-health result without its method and test conditions is incomplete evidence.
 
 Record, where available:
 
@@ -154,7 +154,7 @@ This module does not include pack disassembly, cell replacement, live probing, g
 - **S2 — UK NOS IMIEV05:** EV powertrain and ancillary diagnosis competence. https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems
 - **S3 — HSE: Electric and hybrid vehicles:** UK workplace safety guidance. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 - **S4 — Element Energy / Energy Technologies Institute, Battery Cost and Performance and BMS Capability Report (2016):** BMS monitoring, evaluation, cell balancing, communication and state estimation. https://ukerc.rl.ac.uk/publications/technical_report/AdHoc_ESD_TR1006_7.pdf
-- **S5 — Bilfinger et al., eTransportation (May 2026), Battery pack diagnostics for electric vehicles:** SoH measurement and differential-voltage analysis sensitivity to operating conditions. https://www.sciencedirect.com/science/article/pii/S2590116826000470
+- **S5 — Philip Bilfinger, Philipp Rosner, Markus Schreiber, Tobias Brehler, Cristina Grosu, Jan Schöberl, Kareem Abo Gamra and Markus Lienkamp, “Battery pack diagnostics for electric vehicles: Robustness of the state of health measurement and differential voltage analysis at the vehicle level”, eTransportation 28 (2026), Article 100589, DOI: 10.1016/j.etran.2026.100589.** Vehicle-level research on Volkswagen ID.3, Cupra Born and Tesla Model 3; evaluates charging power, ambient temperature, current direction, resting SoC, reproducibility and comparability. Research method and boundary conditions must be retained; not an OEM warranty test or a universal aftermarket-tool validation. https://doi.org/10.1016/j.etran.2026.100589
 - **S6 — Scientific Reports (2025), Advanced battery diagnostics for electric vehicles using CAN-based BMS data:** example use of cell voltage, current, temperature and time-series data. https://www.nature.com/articles/s41598-025-18042-6
 
 ## 12. QA and release status

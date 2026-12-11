@@ -72,7 +72,7 @@ def parse_md(text, source_file):
                     src.write_text("\\n".join(buf),encoding="utf-8")
                     cfg=Path(td)/"puppeteer.json"
                     cfg.write_text('{"args":["--no-sandbox","--disable-setuid-sandbox"]}',encoding="utf-8")
-                    render=subprocess.run(["mmdc","-i",str(src),"-o",str(dst),"-b","transparent","-c",str(cfg),"-t","neutral","-s","1"],capture_output=True,text=True)
+                    render=subprocess.run(["mmdc","-i",str(src),"-o",str(dst),"-b","transparent","-p",str(cfg),"-t","neutral","-s","1"],capture_output=True,text=True)
                     if render.returncode:
                         raise RuntimeError("Mermaid render failed: "+render.stderr[-3000:])
                     drawing=svg2rlg(str(dst))

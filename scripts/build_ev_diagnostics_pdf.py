@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Mermaid diagrams are rendered as vector artwork during proof generation.
 """Build a clearly marked technical-review PDF from the EV Diagnostics Markdown source."""
 from pathlib import Path
 import re, html, os, subprocess, tempfile

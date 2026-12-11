@@ -211,6 +211,40 @@ jobs:
               html_path.write_text(html, encoding='utf-8')
           print('Customer-friendly detail renderer and responsive section styling installed.')
           PY
+      - name: Put search results before the optional detail panel on mobile
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/app.js')
+          js = p.read_text(encoding='utf-8')
+          old = 'function renderDetail(r){\\n selected=r;'
+          new = 'function renderDetail(r){\\n selected=r;$("detail").hidden=false;'
+          if old not in js:
+              raise SystemExit('Expected renderDetail selection hook not found; refusing deployment.')
+          js = js.replace(old, new, 1)
+          old_apply = 'function apply(){\\nconst raw = $("q").value.trim();'
+          new_apply = 'function apply(){\\nselected=null;$("detail").hidden=true;\\nconst raw = $("q").value.trim();'
+          if old_apply not in js:
+              raise SystemExit('Expected search apply hook not found; refusing deployment.')
+          js = js.replace(old_apply, new_apply, 1)
+          p.write_text(js, encoding='utf-8')
+          html_path = Path('/tmp/deploy/index.html')
+          html = html_path.read_text(encoding='utf-8')
+          old_aside = '<aside id="detail" class="detail" aria-live="polite">'
+          new_aside = '<aside id="detail" class="detail" aria-live="polite" hidden>'
+          if old_aside not in html:
+              raise SystemExit('Expected initially-empty detail panel not found; refusing deployment.')
+          html = html.replace(old_aside, new_aside, 1)
+          css = """
+          .detail[hidden]{display:none!important}
+          @media(max-width:760px){.layout>.detail{grid-row:2}.layout>section{grid-row:1}}
+          """
+          pos = html.lower().find('</style>')
+          if pos < 0: raise SystemExit('Stylesheet boundary not found; refusing deployment.')
+          html = html[:pos] + css + '\\n' + html[pos:]
+          html_path.write_text(html, encoding='utf-8')
+          print('Empty detail panel hidden; mobile search results placed first; selected details shown beneath results.')
+          PY
       - name: Add public product discovery and crawler files
         run: |
           cp obd2-code-reference.html /tmp/deploy/obd2-code-reference.html

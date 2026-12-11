@@ -116,6 +116,101 @@ jobs:
           print('Patched exact DTC matching, automatic family selection and app-relative dataset URL.')
           PY
 
+      - name: Render diagnostic details as customer-friendly sections
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/app.js')
+          js = p.read_text(encoding='utf-8')
+          start = js.find('function listSection(')
+          end = js.find('function render(){', start)
+          if start < 0 or end < 0:
+              raise SystemExit('Known detail-renderer boundaries not found; refusing to publish.')
+          replacement = r'''function plainText(value){
+           if(typeof value==="string")return value;
+           if(value&&typeof value==="object")return en(value.label)||en(value.title)||en(value.description)||en(value)||"";
+           return "";
+          }
+          function humanise(value){return safe(value).replace(/[_-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
+          function likelihoodLabel(value){const labels={high:"High",medium:"Medium",low:"Low"};return labels[String(value||"").toLowerCase()]||humanise(value||"Not rated");}
+          function listSection(title,items){
+           if(!arr(items).length)return "";
+           return `<section class="detail-section"><h3>${esc(title)}</h3><ul class="detail-list">${items.map(x=>`<li>${esc(plainText(x)||humanise(x))}</li>`).join("")}</ul></section>`;
+          }
+          function causesSection(items){
+           if(!arr(items).length)return "";
+           return `<section class="detail-section"><h3>Possible causes</h3><div class="cause-list">${items.map(item=>{
+            if(typeof item==="string")return `<article class="cause-item"><p>${esc(item)}</p></article>`;
+            const label=plainText(item.label)||plainText(item)||humanise(item.id||"Possible cause");
+            const likelihood=item.likelihood?`<span class="likelihood likelihood-${esc(String(item.likelihood).toLowerCase())}">${esc(likelihoodLabel(item.likelihood))} likelihood</span>`:"";
+            const detail=plainText(item.description);
+            return `<article class="cause-item"><div class="cause-heading"><strong>${esc(label)}</strong>${likelihood}</div>${detail?`<p>${esc(detail)}</p>`:""}</article>`;
+           }).join("")}</div></section>`;
+          }
+          function repairSection(repair){
+           if(!repair||typeof repair!=="object")return listSection("Generic repair notes",repair);
+           const rows=[];
+           if(repair.difficulty)rows.push(["Difficulty",humanise(repair.difficulty)]);
+           if(typeof repair.diy_possible==="boolean")rows.push(["DIY suitability",repair.diy_possible?"May be suitable for competent DIY repair":"Professional diagnosis or repair may be required"]);
+           if(Array.isArray(repair.estimated_hours)&&repair.estimated_hours.length===2)rows.push(["Indicative labour time",`${repair.estimated_hours[0]}–${repair.estimated_hours[1]} hours`]);
+           if(Array.isArray(repair.estimated_cost_eur)&&repair.estimated_cost_eur.length===2)rows.push(["Dataset cost estimate",`€${repair.estimated_cost_eur[0]}–€${repair.estimated_cost_eur[1]} (EUR; not a UK quote)`]);
+           if(!rows.length)return "";
+           return `<section class="detail-section"><h3>Repair information</h3><dl class="detail-facts">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="meta">Indicative dataset information only. Actual labour and parts costs vary by vehicle and location.</p></section>`;
+          }
+          function flagsSection(flags){
+           if(!flags||typeof flags!=="object")return listSection("Record notes",flags);
+           const labels={mil:"Malfunction indicator lamp may be triggered",emissions_relevant:"Emissions-related fault",drive_cycle_required:"A drive cycle may be required for confirmation",limp_mode_possible:"Reduced-power mode may be possible"};
+           const active=Object.entries(flags).filter(([,v])=>v===true).map(([k])=>labels[k]||humanise(k));
+           return listSection("Additional indicators",active);
+          }
+          function renderDetail(r){
+           selected=r;const refs=arr(r.references),sources=arr(r.sources),related=arr(r.related_codes),components=arr(r.affected_components);
+           const categoryNames={powertrain:"Powertrain",body:"Body",chassis:"Chassis",network:"Network"};
+           $("detail").innerHTML=`<article class="diagnostic-detail"><div class="meta">${esc(categoryNames[r.category]||humanise(r.category))}${r.reviewed?` · Dataset review date: ${esc(r.reviewed)}`:""}</div><header class="detail-header"><h2>${esc(r.code)} — ${esc(en(r.title)||"Untitled reference")}</h2><p class="detail-description">${esc(en(r.description)||"No English description supplied.")}</p></header>
+           ${listSection("Affected components",components.map(humanise))}
+           ${causesSection(r.common_causes)}
+           ${listSection("Symptoms",r.symptoms)}
+           ${repairSection(r.repair)}
+           ${flagsSection(r.flags)}
+           ${related.length?`<section class="detail-section"><h3>Related fault codes</h3><div class="related-codes">${related.map(x=>{let c=typeof x==="string"?x:(x.code||"");return c?`<button class="secondary related" data-code="${esc(c)}" type="button">${esc(c)}</button>`:""}).join("")}</div></section>`:""}
+           ${sources.length?`<section class="detail-section"><h3>Source material</h3><ul class="detail-list">${sources.map(x=>{let u=typeof x==="string"?x:(x.url||x.uri||"");let label=typeof x==="string"?x:(x.title||u);return u?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(label)}</a></li>`:`<li>${esc(label)}</li>`}).join("")}</ul></section>`:""}
+           ${refs.length?listSection("Reference identifiers",refs):""}
+           <p class="detail-boundary">General reference information only — not an OEM repair procedure. Confirm the exact vehicle, engine, control module and code definition before testing or replacing components.</p></article>`;
+           $("detail").querySelectorAll(".related").forEach(b=>b.addEventListener("click",()=>{$("q").value=b.dataset.code;apply();}));
+          }
+          '''
+          js = js[:start] + replacement + js[end:]
+          p.write_text(js, encoding='utf-8')
+          html_path = Path('/tmp/deploy/index.html')
+          html = html_path.read_text(encoding='utf-8')
+          css = """
+          .diagnostic-detail{max-width:100%;overflow-wrap:anywhere}
+          .detail-header{padding-bottom:12px;border-bottom:1px solid var(--line)}
+          .detail-description{font-size:15px;line-height:1.65;color:#33485a}
+          .detail-section{margin:16px 0;padding:0 0 13px;border-bottom:1px solid var(--line)}
+          .detail-section h3{font-size:16px;margin:0 0 9px}
+          .detail-list{padding-left:20px;margin:0}
+          .detail-list li{margin:7px 0;line-height:1.5}
+          .cause-list{display:grid;gap:9px}
+          .cause-item{padding:11px 12px;background:#f5f8fb;border:1px solid #dce5ed;border-radius:9px}
+          .cause-item p{font-size:14px;color:#45596a;margin:6px 0 0}
+          .cause-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;flex-wrap:wrap}
+          .cause-heading strong{flex:1;min-width:160px}
+          .likelihood{font-size:11px;font-weight:800;white-space:nowrap;padding:3px 7px;border-radius:20px;background:#e8eef4;color:#34495a}
+          .likelihood-high{background:#e4f2e8;color:#176536}.likelihood-medium{background:#fff2d9;color:#805500}.likelihood-low{background:#edf0f3;color:#596775}
+          .detail-facts{margin:0}.detail-facts div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #edf1f4}
+          .detail-facts dt{font-weight:700;color:#526575}.detail-facts dd{margin:0;text-align:right}
+          .related-codes{display:flex;flex-wrap:wrap;gap:7px}
+          .detail-boundary{margin-top:16px!important;padding:11px 12px;background:#fff5df;border-left:4px solid #d6a43a;border-radius:5px;font-size:13px;line-height:1.5}
+          @media(max-width:760px){.detail{padding:14px}.detail-facts div{display:block}.detail-facts dd{text-align:left;margin-top:2px}.cause-heading{display:block}.likelihood{display:inline-block;margin-top:6px}}
+          """
+          if '.diagnostic-detail{max-width:100%' not in html:
+              pos = html.lower().find('</style>')
+              if pos < 0: raise SystemExit('App stylesheet boundary not found; refusing to publish.')
+              html = html[:pos] + css + '\n' + html[pos:]
+              html_path.write_text(html, encoding='utf-8')
+          print('Customer-friendly detail renderer and responsive section styling installed.')
+          PY
       - name: Add public product discovery and crawler files
         run: |
           cp obd2-code-reference.html /tmp/deploy/obd2-code-reference.html

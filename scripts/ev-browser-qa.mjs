@@ -58,16 +58,19 @@ try {
   });
   await check("Case lab scores and resets", async () => {
     await page.goto("http://127.0.0.1:4173/ev-diagnostics/case-lab.html");
-    for (let i=0;i<4;i++) {
+    await page.locator('[data-choice="0"]').click();
+    if (!(await page.locator("#feedback").innerText()).includes("Review the evidence")) throw new Error("Incorrect-answer feedback did not render");
+    await page.locator("#next").click();
+    for (let i=1;i<4;i++) {
       await page.locator('[data-choice="1"]').click();
       await page.locator("#next").click();
     }
-    if (!(await page.locator("body").innerText()).includes("Your result: 4 / 4")) throw new Error("Expected 4/4 score");
+    if (!(await page.locator("body").innerText()).includes("Your result: 3 / 4")) throw new Error("Expected 3/4 score after one incorrect answer");
     await page.locator("#again").click();
     if (!(await page.locator("body").innerText()).includes("SCENARIO 1 OF 4")) throw new Error("Case lab did not reset");
   });
   await check("Mobile viewport does not overflow horizontally", async () => {
-    for (const width of [320,375,390,768]) {
+    for (const width of [320,375,390,768,1280]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto("http://127.0.0.1:4173/ev-diagnostics/index.html");
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);

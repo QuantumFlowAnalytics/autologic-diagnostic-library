@@ -100,7 +100,7 @@ def parse_md(text, source_file):
             out.append(Paragraph(inline(st),styles["Bulletx"])); i+=1; continue
         if st.startswith("!["):
             # Embed local authored artwork and preserve aspect ratio.
-            m=re.match(r"!\\[([^]]*)\\]\\(([^)]+)\\)",st)
+            m=re.match(r"!\[([^\]]*)\]\(([^)]+)\)",st)
             if m:
                 caption, relpath=m.groups()
                 asset=(ROOT/relpath).resolve()

@@ -20,6 +20,8 @@
 - Master contents and learning route.
 - Consolidated technical source register.
 - Printable BEV diagnostic evidence worksheet.
+- Attributed real component photographs: traction battery pack, open electric motor/drive assembly, integrated electric axle drive, reduction gear and charging inlet.
+- Image credits and reuse register recording creator, source, licence and caption scope.
 - Automated static QA script and branch-specific GitHub Actions workflow.
 - Main EV preview HTML with navigation links.
 
@@ -196,3 +198,13 @@ The prior checks verified file content, links and static markers only. They did 
 - **Failures:** none.
 
 This is a targeted automated interaction check in Chromium, not a complete cross-browser, real-device, accessibility or independent engineering validation. iOS Safari, Android Chrome, desktop browsers, assistive technology and final production hosting still require separate validation.
+
+
+## Component imagery and browser validation
+
+- Added five photographic examples to the Components panel: traction battery pack, open electric motor/drive assembly, integrated motor/inverter/reducer axle, EV reduction gear and vehicle charging inlet.
+- Added explicit labels, descriptive alternative text and visible source/licence attribution beside each photograph.
+- Added an image-credit register with CC BY-SA 3.0, CC BY-SA 4.0 and CC0 details. The DC–DC converter image search identified one misleadingly titled diagram; it was deliberately not used as a component photograph.
+- Chromium browser run `48883728478` passed the component-image loading/alt-text check and all other interactive checks on commit `19b3933159feb007076ff57bc8d17ef3d2c292e4`.
+- A later static/browser workflow run exposed a syntax error in the QA script after a diagnostic enhancement. The script has been recreated and static validation passed on the new commit; a clean browser run is still required to validate that final script revision.
+- Photographs are representative examples, not exact components or locations for every vehicle. ShareAlike licence obligations and the final commercial publication treatment require review before release.

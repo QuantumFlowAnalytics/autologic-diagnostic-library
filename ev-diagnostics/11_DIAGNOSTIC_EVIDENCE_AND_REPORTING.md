@@ -126,6 +126,44 @@ Diagnostic exports may contain VINs, location/time information, driver profiles,
 
 Do not upload vehicle security credentials, access tokens, immobiliser data or other secrets into training materials.
 
+
+## 9. Worked synthetic evidence record — from scan observation to defensible report
+
+**Training example only:** fictional vehicle, tool output and events. No real VIN, customer record, OEM data or repair outcome is represented.
+
+### Initial record
+
+| Field | Training entry |
+|---|---|
+| Vehicle | Fictional BEV, model/variant not specified |
+| Customer concern | Intermittent failure to enter READY after parking |
+| Tool | Fictional multi-system diagnostic platform; software and VCI versions recorded in the training job file |
+| Initial state | Vehicle awake; READY request not accepted |
+| Scan observation | Gateway and several ECUs contain historic communication/undervoltage DTCs |
+| LV evidence | Tool-reported LV voltage is low during the failed wake event; units and timestamp are recorded |
+| DC–DC evidence | Converter status reads “not enabled”; vehicle enable prerequisite is not shown as satisfied |
+| Repeat | After approved LV support, one repeat wake reaches READY; this is one successful repeat only |
+
+### Correct evidence classification
+
+- **Observation:** the vehicle did not enter READY during the first documented attempt.
+- **Measurement:** the diagnostic tool recorded an LV voltage value at a stated timestamp and operating state. The tool source, units and refresh limitations must accompany the value.
+- **Inference:** LV supply instability or wake/enable sequencing may explain the initial event and the converter's inactive status.
+- **Not confirmed:** an auxiliary battery defect as the sole cause, a DC–DC converter defect, or a permanent repair.
+
+### Example professional conclusion
+
+“The initial capture recorded an unsuccessful READY request, low tool-reported LV supply voltage and historic communication/undervoltage events across multiple controllers. The DC–DC converter was reported not enabled while the vehicle's enable prerequisite was not satisfied. Following approved LV support, one repeat wake reached READY. These observations support further investigation of LV battery condition, vehicle wake/sleep behaviour and converter enable conditions. They do not establish a DC–DC converter failure or prove that the underlying concern is permanently resolved. Further testing must follow the exact vehicle manufacturer's diagnostic procedure.”
+
+### Why this report is defensible
+
+It records what happened, identifies the source and state of the measurement, explains the leading hypothesis and explicitly states what remains unproven. It does not convert a single successful repeat into proof of repair.
+
+### Learner task
+
+Rewrite the example as a concise customer-facing report. Preserve all four evidence categories, avoid unsupported component verdicts and state the next OEM-directed investigation.
+
+
 ## 9. QA and release status
 
 **Checks performed during drafting**

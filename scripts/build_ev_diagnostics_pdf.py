@@ -40,6 +40,7 @@ styles.add(ParagraphStyle(name="CoverSub",parent=styles["Normal"],fontSize=13,le
 styles.add(ParagraphStyle(name="H1x",parent=styles["Heading1"],fontSize=19,leading=24,textColor=HexColor("#123A5A"),spaceBefore=14,spaceAfter=9,keepWithNext=True))
 styles.add(ParagraphStyle(name="H2x",parent=styles["Heading2"],fontSize=14,leading=18,textColor=HexColor("#176B87"),spaceBefore=11,spaceAfter=6,keepWithNext=True))
 styles.add(ParagraphStyle(name="H3x",parent=styles["Heading3"],fontSize=11,leading=14,textColor=HexColor("#29465B"),spaceBefore=8,spaceAfter=4,keepWithNext=True))
+styles.add(ParagraphStyle(name="H4x",parent=styles["Heading3"],fontSize=10,leading=13,textColor=HexColor("#36566D"),spaceBefore=6,spaceAfter=3,keepWithNext=True))
 styles.add(ParagraphStyle(name="Bodyx",parent=styles["BodyText"],fontSize=9,leading=13,spaceAfter=5))
 styles.add(ParagraphStyle(name="Smallx",parent=styles["BodyText"],fontSize=7.5,leading=10,textColor=HexColor("#425466")))
 styles.add(ParagraphStyle(name="Callout",parent=styles["BodyText"],fontSize=9,leading=13,borderColor=HexColor("#D49B35"),borderWidth=0.8,borderPadding=7,backColor=HexColor("#FFF8E8"),spaceBefore=6,spaceAfter=8))
@@ -68,21 +69,18 @@ def parse_md(text, source_file):
             i+=1
             if lang=="mermaid":
                 with tempfile.TemporaryDirectory() as td:
-                    src=Path(td)/"diagram.mmd"; dst=Path(td)/"diagram.svg"
+                    src=Path(td)/"diagram.mmd"; dst=Path(td)/"diagram.png"
                     src.write_text("\n".join(buf),encoding="utf-8")
                     cfg=Path(td)/"puppeteer.json"
                     cfg.write_text('{"args":["--no-sandbox","--disable-setuid-sandbox"]}',encoding="utf-8")
-                    render=subprocess.run(["mmdc","-i",str(src),"-o",str(dst),"-b","transparent","-p",str(cfg),"-t","neutral","-s","1"],capture_output=True,text=True)
+                    render=subprocess.run(["mmdc","-i",str(src),"-o",str(dst),"-b","white","-p",str(cfg),"-t","neutral","-s","2"],capture_output=True,text=True)
                     if render.returncode:
                         raise RuntimeError("Mermaid render failed: "+render.stderr[-3000:])
-                    drawing=svg2rlg(str(dst))
-                    if drawing and drawing.width and drawing.height:
-                        scale=min((174*mm)/drawing.width,(180*mm)/drawing.height)
-                        drawing.width*=scale; drawing.height*=scale; drawing.scale(scale,scale)
-                        out += [drawing,Spacer(1,8)]
+                    img=Image(str(dst),width=174*mm,height=180*mm,kind="proportional")
+                    out += [img,Spacer(1,8)]
             else:
                 out.append(Paragraph("CODE / STRUCTURED EXAMPLE — "+(lang.upper() or "TEXT"),styles["Smallx"]))
-                out.append(Preformatted("\\n".join(buf),styles["Codex"]))
+                out.append(Preformatted("\n".join(buf),styles["Codex"]))
             continue
         if st.startswith("|") and i+1<len(lines) and re.match(r"^\s*\|?\s*:?-{2,}",lines[i+1]):
             rows=[]
@@ -104,10 +102,10 @@ def parse_md(text, source_file):
             continue
         if st in ("---","***"):
             out.append(HRFlowable(width="100%",thickness=0.6,color=HexColor("#B8C7D1"),spaceBefore=5,spaceAfter=8)); i+=1; continue
-        m=re.match(r"^(#{1,3})\s+(.+)",st)
+        m=re.match(r"^(#{1,4})\s+(.+)",st)
         if m:
             level=len(m.group(1)); title=m.group(2)
-            out.append(Paragraph(inline(title),styles[{1:"H1x",2:"H2x",3:"H3x"}[level]])); i+=1; continue
+            out.append(Paragraph(inline(title),styles[{1:"H1x",2:"H2x",3:"H3x",4:"H4x"}[level]])); i+=1; continue
         if st.startswith(">"):
             out.append(Paragraph(inline(st.lstrip("> ")),styles["Callout"])); i+=1; continue
         if re.match(r"^[-*+]\s+",st):

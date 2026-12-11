@@ -16,6 +16,9 @@
 - Thermal-management diagnostic module and conceptual system diagram.
 - UK EV safety and competence framework covering IMIEV01, IMIEV04, IMIEV05, IMIEV10 and IMIEV02b.
 - Diagnostic-tool capability and vehicle/ECU coverage assessment module.
+- Diagnostic evidence and technical reporting module.
+- Master contents and learning route.
+- Consolidated technical source register.
 - Main EV preview HTML with navigation links.
 
 ## Critical publication blockers
@@ -122,3 +125,14 @@ The prior checks verified file content, links and static markers only. They did 
 - Explicitly excludes security bypass, credential extraction and unauthorised programming guidance.
 - Linked Module 15 from the overview and re-fetched the module and overview from the development branch.
 - This is a generic tool-evaluation framework; it does not certify or rank any diagnostic product.
+
+
+## Additional development record — 11 December 2026 (programme consolidation)
+
+- Added Module 11: EV diagnostic evidence, measurement integrity and technical reporting.
+- Corrected the overview navigation so the numbered Module 11 is not confused with the separate interactive data visualiser.
+- Added the master contents and learning route covering Modules 01–15 and interactive resources.
+- Added a consolidated technical source register separating UK guidance/NOS, international standards, research and vehicle/tool-specific evidence requirements.
+- Linked master contents, source register and publication gate from the main EV overview.
+- Re-fetched the new module, master contents, source register and overview from the development branch.
+- The source register explicitly distinguishes UK guidance from US research, generic standards from OEM-specific procedures, and verified source metadata from a full technical audit.

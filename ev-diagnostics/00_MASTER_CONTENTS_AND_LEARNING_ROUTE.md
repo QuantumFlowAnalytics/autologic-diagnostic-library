@@ -27,7 +27,7 @@ The material is designed to support technical understanding and diagnostic reaso
 | 10 | [Symptom-led diagnostic pathways](10_SYMPTOM_LED_DIAGNOSTIC_PATHWAYS.md) | Move from customer symptom to evidence and targeted next investigation. |
 | 11 | [Diagnostic evidence and technical reporting](11_DIAGNOSTIC_EVIDENCE_AND_REPORTING.md) | Separate observations, measurements, inferences and confirmed causes. |
 | 12 | [Low-voltage and DC–DC diagnostics](12_LOW_VOLTAGE_AND_DC_DC_DIAGNOSTICS.md) | Investigate LV supply, converter operation and wake/sleep behaviour. |
-| 13 | [Thermal-management systems and diagnostic reasoning](13_THERMAL_MANAGEMENT_DIAGNOSTICS.md) | Understand thermal-loop concepts and the limits of generic diagrams. |
+| 13 | [Thermal architecture and data interpretation](13_THERMAL_MANAGEMENT_DIAGNOSTICS.md) | Understand thermal-loop architecture, component relationships and command/feedback/physical-result distinctions. |
 | 14 | [UK EV safety and competence framework](14_UK_EV_SAFETY_AND_COMPETENCE_FRAMEWORK.md) | Distinguish UK competence areas and the boundaries of diagnostic work. |
 | 15 | [Diagnostic-tool capability and coverage](15_DIAGNOSTIC_TOOL_CAPABILITY_AND_COVERAGE.md) | Assess exact vehicle/ECU coverage, protocols, data, routines and authorisation. |
 
@@ -45,7 +45,7 @@ The material is designed to support technical understanding and diagnostic reaso
 
 **Stage 1 — Understand the vehicle:** Modules 01–02.  
 **Stage 2 — Understand the diagnostic system:** Modules 03 and 08, then Module 15 for tool capability.  
-**Stage 3 — Diagnose the major subsystems:** Modules 04–07 and 12–13.  
+**Stage 3 — Diagnose the major subsystems:** Modules 04–07 and 12. Use Module 13 to deepen thermal-architecture and data-interpretation knowledge.  
 **Stage 4 — Apply a disciplined process:** Modules 09–11 and the interactive exercises.  
 **Stage 5 — Work within safe and competent boundaries:** Module 14 throughout the programme, not only at the end.
 

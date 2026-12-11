@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#101b28"/><stop offset="1" stop-color="#071019"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#e8edf1"/><stop offset="1" stop-color="#8795a2"/></linearGradient>
+ <linearGradient id="teal" x2="0" y2="1"><stop stop-color="#22e4d0"/><stop offset="1" stop-color="#087c8c"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1440" height="1040" rx="28" fill="url(#bg)"/>
+<text x="72" y="76" fill="#f3f7fa" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="2">AUTOLOGIC ACADEMY  /  BEV COMPONENT IDENTIFICATION</text>
+<text x="72" y="112" fill="#91a9b8" font-family="Arial,sans-serif" font-size="18">Generic educational component forms — packaging and integration vary by vehicle manufacturer.</text>
+<g fill="#122433" stroke="#12cfc5" stroke-width="2">
+ <rect x="55" y="155" width="315" height="360" rx="22"/><rect x="405" y="155" width="315" height="360" rx="22"/><rect x="755" y="155" width="315" height="360" rx="22"/><rect x="1105" y="155" width="280" height="360" rx="22"/>
+ <rect x="55" y="555" width="420" height="360" rx="22"/><rect x="510" y="555" width="420" height="360" rx="22"/><rect x="965" y="555" width="420" height="360" rx="22"/>
+</g>
+<!-- battery pack -->
+<g transform="translate(95 235)">
+ <path d="M8 50 L215 8 L255 28 L48 75 Z" fill="#dce3e8" stroke="#758797" stroke-width="4"/>
+ <path d="M48 75 L255 28 L255 150 L48 198 Z" fill="url(#metal)" stroke="#758797" stroke-width="4"/>
+ <path d="M8 50 L48 75 L48 198 L8 172 Z" fill="#687986" stroke="#758797" stroke-width="4"/>
+ <g stroke="#788894" stroke-width="3"><path d="M75 69V189 M112 61V181 M149 53V173 M186 45V165 M223 37V157"/></g>
+ <rect x="20" y="145" width="32" height="18" rx="4" fill="#ed8b24"/>
+</g>
+<!-- inverter -->
+<g transform="translate(450 235)">
+ <path d="M20 45 L218 20 L250 42 L250 160 L45 190 L20 168 Z" fill="url(#metal)" stroke="#748795" stroke-width="4"/>
+ <path d="M35 48 L218 28 M35 65 L218 45 M35 82 L218 62 M35 99 L218 79 M35 116 L218 96 M35 133 L218 113" stroke="#7d8e9b" stroke-width="5"/>
+ <rect x="65" y="143" width="70" height="30" rx="6" fill="#d87b1d"/><rect x="150" y="132" width="58" height="30" rx="6" fill="#d87b1d"/>
+</g>
+<!-- motor -->
+<g transform="translate(795 245)">
+ <rect x="35" y="38" width="205" height="132" rx="55" fill="url(#metal)" stroke="#748795" stroke-width="4"/>
+ <ellipse cx="35" cy="104" rx="28" ry="66" fill="#9eabb5" stroke="#748795" stroke-width="4"/>
+ <ellipse cx="240" cy="104" rx="28" ry="66" fill="#7d8c98" stroke="#748795" stroke-width="4"/>
+ <path d="M0 104H-28 M268 104H295" stroke="#cbd4db" stroke-width="13"/>
+ <path d="M75 45V163 M105 42V166 M135 40V168 M165 40V168 M195 42V166" stroke="#8797a3" stroke-width="5"/>
+</g>
+<!-- reduction gear -->
+<g transform="translate(1130 250)">
+ <path d="M25 55 L190 30 L220 65 L208 155 L65 180 L20 145 Z" fill="url(#metal)" stroke="#748795" stroke-width="4"/>
+ <circle cx="85" cy="112" r="42" fill="#6e7e89" stroke="#dce4e9" stroke-width="7"/><circle cx="85" cy="112" r="17" fill="#182936"/>
+ <circle cx="175" cy="95" r="26" fill="#82929e" stroke="#dce4e9" stroke-width="6"/><circle cx="175" cy="95" r="9" fill="#182936"/>
+ <path d="M0 112H43 M201 95H250" stroke="#d4dce2" stroke-width="12"/>
+</g>
+<!-- OBC -->
+<g transform="translate(95 635)">
+ <rect x="10" y="25" width="330" height="185" rx="16" fill="url(#metal)" stroke="#718493" stroke-width="5"/>
+ <path d="M30 52H320 M30 75H320 M30 98H320 M30 121H320 M30 144H320" stroke="#7d8d98" stroke-width="6"/>
+ <rect x="42" y="166" width="85" height="28" rx="5" fill="#d98120"/><rect x="260" y="166" width="55" height="28" rx="5" fill="#202f3b"/>
+</g>
+<!-- DC DC -->
+<g transform="translate(550 635)">
+ <rect x="12" y="30" width="330" height="178" rx="16" fill="url(#metal)" stroke="#718493" stroke-width="5"/>
+ <path d="M40 55H315 M40 75H315 M40 95H315 M40 115H315 M40 135H315" stroke="#7d8d98" stroke-width="5"/>
+ <rect x="42" y="165" width="74" height="26" rx="5" fill="#d98120"/><rect x="250" y="165" width="65" height="26" rx="5" fill="#263947"/>
+</g>
+<!-- charge port -->
+<g transform="translate(1010 625)">
+ <rect x="15" y="20" width="330" height="220" rx="24" fill="#263744" stroke="#91a2ae" stroke-width="6"/>
+ <rect x="65" y="48" width="230" height="165" rx="18" fill="#0b151e" stroke="#718492" stroke-width="5"/>
+ <circle cx="180" cy="105" r="48" fill="#182a37" stroke="#d7e0e6" stroke-width="5"/>
+ <g fill="#d8e2e8"><circle cx="160" cy="85" r="8"/><circle cx="200" cy="85" r="8"/><circle cx="180" cy="105" r="8"/><circle cx="160" cy="125" r="8"/><circle cx="200" cy="125" r="8"/></g>
+ <circle cx="145" cy="175" r="15" fill="#d8e2e8"/><circle cx="215" cy="175" r="15" fill="#d8e2e8"/>
+</g>
+<g fill="#eaf3f7" font-family="Arial,sans-serif" text-anchor="middle">
+ <text x="212" y="450" font-size="23" font-weight="700">TRACTION BATTERY</text><text x="212" y="480" font-size="16" fill="#9eb4c2">Stores traction energy (DC)</text>
+ <text x="562" y="450" font-size="23" font-weight="700">TRACTION INVERTER</text><text x="562" y="480" font-size="16" fill="#9eb4c2">Controls motor electrical power</text>
+ <text x="912" y="450" font-size="23" font-weight="700">ELECTRIC MOTOR</text><text x="912" y="480" font-size="16" fill="#9eb4c2">Converts electrical and mechanical energy</text>
+ <text x="1245" y="450" font-size="23" font-weight="700">REDUCTION GEAR</text><text x="1245" y="480" font-size="16" fill="#9eb4c2">Transfers torque to wheels</text>
+ <text x="265" y="850" font-size="23" font-weight="700">ON-BOARD CHARGER</text><text x="265" y="880" font-size="16" fill="#9eb4c2">AC-to-DC conversion for AC charging</text>
+ <text x="720" y="850" font-size="23" font-weight="700">HV-TO-LV DC-DC CONVERTER</text><text x="720" y="880" font-size="16" fill="#9eb4c2">Supplies the low-voltage network</text>
+ <text x="1175" y="850" font-size="23" font-weight="700">CHARGE INLET</text><text x="1175" y="880" font-size="16" fill="#9eb4c2">Vehicle interface; formats vary</text>
+</g>
+<text x="72" y="982" fill="#f4b85b" font-family="Arial,sans-serif" font-size="17">ILLUSTRATIVE GENERIC RENDERS — NOT OEM PHOTOGRAPHS, NOT TO SCALE, AND NOT A VEHICLE-SPECIFIC LOCATION GUIDE.</text>
+</svg>

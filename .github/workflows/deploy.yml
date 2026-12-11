@@ -207,7 +207,7 @@ jobs:
           if '.diagnostic-detail{max-width:100%' not in html:
               pos = html.lower().find('</style>')
               if pos < 0: raise SystemExit('App stylesheet boundary not found; refusing to publish.')
-              html = html[:pos] + css + '\n' + html[pos:]
+          html = html[:pos] + css + chr(10) + html[pos:]
               html_path.write_text(html, encoding='utf-8')
           print('Customer-friendly detail renderer and responsive section styling installed.')
           PY
@@ -217,13 +217,13 @@ jobs:
           from pathlib import Path
           p = Path('/tmp/deploy/app.js')
           js = p.read_text(encoding='utf-8')
-          old = 'function renderDetail(r){\\n selected=r;'
-          new = 'function renderDetail(r){\\n selected=r;$("detail").hidden=false;'
+          old = 'function renderDetail(r){' + chr(10) + ' selected=r;'
+          new = 'function renderDetail(r){' + chr(10) + ' selected=r;$("detail").hidden=false;'
           if old not in js:
               raise SystemExit('Expected renderDetail selection hook not found; refusing deployment.')
           js = js.replace(old, new, 1)
-          old_apply = 'function apply(){\\nconst raw = $("q").value.trim();'
-          new_apply = 'function apply(){\\nselected=null;$("detail").hidden=true;\\nconst raw = $("q").value.trim();'
+          old_apply = 'function apply(){' + chr(10) + 'const raw = $("q").value.trim();'
+          new_apply = 'function apply(){' + chr(10) + 'selected=null;$("detail").hidden=true;' + chr(10) + 'const raw = $("q").value.trim();'
           if old_apply not in js:
               raise SystemExit('Expected search apply hook not found; refusing deployment.')
           js = js.replace(old_apply, new_apply, 1)
@@ -241,7 +241,7 @@ jobs:
           """
           pos = html.lower().find('</style>')
           if pos < 0: raise SystemExit('Stylesheet boundary not found; refusing deployment.')
-          html = html[:pos] + css + '\\n' + html[pos:]
+          html = html[:pos] + css + chr(10) + html[pos:]
           html_path.write_text(html, encoding='utf-8')
           print('Empty detail panel hidden; mobile search results placed first; selected details shown beneath results.')
           PY

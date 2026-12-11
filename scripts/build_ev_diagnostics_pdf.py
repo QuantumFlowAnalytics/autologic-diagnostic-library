@@ -8,7 +8,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table,
-    TableStyle, Preformatted, KeepTogether, HRFlowable)
+    TableStyle, Preformatted, KeepTogether, HRFlowable, Image)
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 from reportlab.lib.colors import HexColor
@@ -55,7 +55,7 @@ def inline(s):
     s=re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)',r'<link href="\2" color="#126B91">\1</link>',s)
     return s
 
-def parse_md(text):
+def parse_md(text, source_file):
     lines=text.splitlines(); i=0; out=[]
     while i<len(lines):
         line=lines[i]; st=line.strip()
@@ -99,9 +99,25 @@ def parse_md(text):
         if re.match(r"^\d+[.)]\s+",st):
             out.append(Paragraph(inline(st),styles["Bulletx"])); i+=1; continue
         if st.startswith("!["):
-            # Markdown image source is retained as an explicit caption/link note if not locally embedded.
-            m=re.match(r"!\[([^]]*)\]\(([^)]+)\)",st)
-            if m: out.append(Paragraph("<i>Illustration: "+inline(m.group(1))+"</i>",styles["Smallx"]))
+            # Embed local authored artwork and preserve aspect ratio.
+            m=re.match(r"!\\[([^]]*)\\]\\(([^)]+)\\)",st)
+            if m:
+                caption, relpath=m.groups()
+                asset=(ROOT/relpath).resolve()
+                if asset.exists() and ROOT.resolve() in asset.parents:
+                    out.append(Paragraph("<i>"+inline(caption)+"</i>",styles["Smallx"]))
+                    if asset.suffix.lower()==".svg":
+                        drawing=svg2rlg(str(asset))
+                        if drawing and drawing.width and drawing.height:
+                            scale=min((174*mm)/drawing.width,(145*mm)/drawing.height)
+                            drawing.width*=scale; drawing.height*=scale
+                            drawing.scale(scale,scale)
+                            out.extend([drawing,Spacer(1,7)])
+                    elif asset.suffix.lower() in (".png",".jpg",".jpeg"):
+                        img=Image(str(asset),width=174*mm,height=125*mm,kind="proportional")
+                        out.extend([img,Spacer(1,7)])
+                else:
+                    out.append(Paragraph("<i>Illustration asset unavailable: "+inline(relpath)+"</i>",styles["Smallx"]))
             i+=1; continue
         buf=[st]; i+=1
         while i<len(lines) and lines[i].strip() and not re.match(r"^(#{1,3})\s|^\s*[-*+]\s+|^\s*\d+[.)]\s+|^\s*\||^\s*```|^\s*>|^---$",lines[i]):
@@ -168,7 +184,7 @@ for f in MODULES:
                 drawing.scale(scale,scale)
                 story += [Paragraph("Thermal-management concept map — generic functional illustration, not a vehicle-specific circuit",styles["Smallx"]),drawing,Spacer(1,8)]
     md=p.read_text(encoding="utf-8")
-    story.extend(parse_md(md))
+    story.extend(parse_md(md, p))
 doc=SimpleDocTemplate(str(OUT),pagesize=A4,rightMargin=18*mm,leftMargin=18*mm,topMargin=22*mm,bottomMargin=20*mm,title="AutoLogic Academy — BEV Diagnostics Technical Review Proof",author="AutoLogic Academy",subject="Development proof — not approved for customer sale")
 doc.build(story,onFirstPage=page,onLaterPages=page)
 print(f"PDF={OUT} BYTES={OUT.stat().st_size} SOURCES={len(MODULES)}")

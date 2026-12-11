@@ -3,6 +3,14 @@
 **Status:** Engineering learning module — draft for technical review  
 **Scope:** Functional thermal management of traction batteries, power electronics, electric machines and cabin systems in BEVs. Circuit layout, refrigerant, coolant, control strategy and service procedures vary by manufacturer.
 
+## Illustrated thermal-management architecture
+
+![Conceptual BEV thermal-management map showing battery, inverter and motor cooling, heat exchangers, cabin HVAC and control sensors](assets/bev-thermal-management-circuits.svg)
+
+**How to read this plate:** it groups the major thermal functions and shows that battery, power-electronics, motor and cabin thermal demands can interact. The coloured paths are conceptual, not a universal coolant routing specification. Some vehicles use multiple independent loops; others use valves, chillers or heat-pump arrangements to couple functions.
+
+**Diagnostic lesson:** identify the active circuit and operating mode before interpreting temperatures. Compare sensor trends, ambient conditions, load history, pump/valve requests and available feedback. A commanded pump or valve does not prove physical flow; one temperature sensor outside the expected pattern may indicate a sensor/data issue or a genuine local thermal condition.
+
 ## 1. Why thermal management matters
 
 A BEV's thermal system supports more than cabin comfort. Battery, inverter, motor, onboard charger and other power-electronic components operate within manufacturer-defined temperature ranges. Thermal control can influence:

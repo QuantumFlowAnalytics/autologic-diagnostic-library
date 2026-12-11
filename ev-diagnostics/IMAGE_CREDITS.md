@@ -31,6 +31,24 @@
 - **Caption scope:** Actual vehicle charging inlet and connector in use; connector format is vehicle-specific.
 - **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
 
+### 4. Integrated electric axle drive
+- **File:** Vitesco Technologies EMR3.jpg
+- **Creator:** Caprolactam123
+- **Source:** https://commons.wikimedia.org/wiki/File:Vitesco_Technologies_EMR3.jpg
+- **Licence:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+- **Image URL used:** https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Vitesco_Technologies_EMR3.jpg/960px-Vitesco_Technologies_EMR3.jpg
+- **Caption scope:** Integrated electric axle drive comprising electric motor, inverter and reducer. It is an integrated assembly, not three separate photographs.
+- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+
+### 5. Reduction gear
+- **File:** Reduction gear of Daihatsu Mira EV.JPG
+- **Creator:** Tokumeigakarinoaoshima
+- **Source:** https://commons.wikimedia.org/wiki/File:Reduction_gear_of_Daihatsu_Mira_EV.JPG
+- **Licence:** CC0 1.0 Universal Public Domain Dedication.
+- **Image URL used:** https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Reduction_gear_of_Daihatsu_Mira_EV.JPG/1024px-Reduction_gear_of_Daihatsu_Mira_EV.JPG
+- **Caption scope:** Two-speed reduction gear photographed for a Daihatsu Mira EV; not a universal BEV reducer design.
+- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+
 ## Original AutoLogic Academy vector illustrations
 
 - `assets/bev-component-identification.svg` — original generic component render plate. Not an OEM photograph, not to scale and not a vehicle-specific location guide.

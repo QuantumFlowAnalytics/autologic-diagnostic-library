@@ -185,3 +185,33 @@ For vehicle-side HV work, use the exact OEM service information, approved equipm
 - Independently review all charging safety and regulatory statements before release.
 
 **Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**
+
+
+## 9. Synthetic session comparison — AC versus DC
+
+**Training exercise only:** the vehicle, EVSE records and values below are invented. They are not specifications, expected charging rates or diagnostic limits for any production vehicle.
+
+| Evidence item | AC session A | DC session B |
+|---|---:|---:|
+| Starting SoC | 38% | 41% |
+| Ambient temperature | 12 °C | 11 °C |
+| Battery temperature reported by vehicle | 14 °C | 13 °C |
+| EVSE-reported available power | 7.0 kW | 100 kW |
+| Vehicle-reported permitted charge power | 6.6 kW | 48 kW |
+| Observed session power after initial ramp | 6.2 kW | 46 kW |
+| Session outcome | Completes | Completes |
+| Relevant DTCs in this example | None recorded | None recorded |
+
+### Interpretation
+
+1. Both sessions complete; neither record alone indicates a fault.
+2. In each session, observed power is below the EVSE's available power and close to the vehicle-reported permitted value.
+3. The DC session demonstrates why EVSE rating must not be mistaken for the vehicle's instantaneous acceptance limit.
+4. The two sessions began at different SoC and battery temperature, so they are not a controlled comparison of AC and DC capability.
+5. No conclusion about battery health, OBC condition or thermal-system performance is justified from these values alone.
+
+### Learner task
+
+Identify the next three data items needed to explain the DC permitted-power value. A strong answer would seek the exact vehicle's BMS charge limit definition, temperature-conditioning state and the relevant OEM charging curve/conditions. Do not invent a universal temperature or SoC threshold.
+
+**Teaching point:** session power is the result of interacting EVSE, vehicle, battery and environmental constraints. A low value is a symptom to explain, not a component diagnosis.

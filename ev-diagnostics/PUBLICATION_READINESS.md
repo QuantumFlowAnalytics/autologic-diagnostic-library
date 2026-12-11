@@ -14,6 +14,7 @@
 - Interactive battery, thermal and charging data visualiser.
 - Low-voltage supply and DC–DC converter diagnostic module.
 - Thermal-management diagnostic module and conceptual system diagram.
+- UK EV safety and competence framework covering IMIEV01, IMIEV04, IMIEV05, IMIEV10 and IMIEV02b.
 - Main EV preview HTML with navigation links.
 
 ## Critical publication blockers
@@ -100,3 +101,13 @@ The prior checks verified file content, links and static markers only. They did 
 - Re-fetched Module 13, the SVG and overview from GitHub. The module link and SVG title/description are present; no TODO/TBD/FIXME markers were found in those checked files.
 - Research basis includes HSE vehicle and refrigerant safety guidance, NREL/SAE thermal-management research and US DOE integrated-loop examples. Research examples are explicitly not presented as universal vehicle layouts.
 - No browser execution, physical vehicle test, OEM-specific procedure validation or independent safety sign-off is claimed.
+
+
+## Additional development record — 11 December 2026 (safety framework)
+
+- Added Module 14: UK EV safety, competence and diagnostic-work boundaries.
+- The module distinguishes non-HV operations (IMIEV01), HV isolation/re-energisation (IMIEV04), powertrain/ancillary diagnosis excluding the HV battery (IMIEV05), HV battery diagnosis (IMIEV10) and unstable HV system management (IMIEV02b).
+- Checked the listed standards against the UK National Occupational Standards Finder and HSE electric/hybrid vehicle guidance on 11 December 2026.
+- The module does not provide generic isolation, live-test, battery-opening or emergency-response instructions.
+- Linked Module 14 from the EV overview and fetched the module and overview again from the development branch.
+- This source check is not an independent safety sign-off or legal determination of an individual's competence.

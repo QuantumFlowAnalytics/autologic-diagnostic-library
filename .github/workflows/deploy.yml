@@ -181,6 +181,62 @@ jobs:
           print('Updated app meta description and added crawlable, safety-qualified reference guidance.')
           PY
 
+      - name: Add explicit green Search and red Clear Search controls
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/index.html')
+          html = p.read_text(encoding='utf-8')
+          script = """
+          <script id="autologic-search-controls">
+          (function () {
+            function installSearchControls() {
+              const clearButton = Array.from(document.querySelectorAll('button, input[type="button"], input[type="reset"]'))
+                .find(el => (el.textContent || el.value || '').trim().toLowerCase() === 'clear search');
+              if (!clearButton || document.getElementById('autologic-explicit-search')) return;
+              const style = document.createElement('style');
+              style.textContent = '#autologic-explicit-search{display:block;width:100%;min-height:52px;margin:12px 0 10px;padding:12px 18px;border:1px solid #146c32;border-radius:10px;background:#16803c;color:#fff;font:800 18px/1.2 system-ui,sans-serif;cursor:pointer}#autologic-explicit-search:focus-visible{outline:3px solid #9be7b0;outline-offset:3px}#autologic-explicit-search:active{background:#116b31}';
+              document.head.appendChild(style);
+              clearButton.style.background = '#c62828';
+              clearButton.style.borderColor = '#a91f1f';
+              clearButton.style.color = '#fff';
+              clearButton.style.fontWeight = '800';
+              clearButton.style.width = '100%';
+              clearButton.style.minHeight = '52px';
+              clearButton.style.borderRadius = '10px';
+              clearButton.style.marginTop = '0';
+              const searchButton = document.createElement('button');
+              searchButton.type = 'button';
+              searchButton.id = 'autologic-explicit-search';
+              searchButton.textContent = 'Search';
+              searchButton.setAttribute('aria-label', 'Search diagnostic code reference');
+              searchButton.addEventListener('click', function () {
+                const query = document.getElementById('q');
+                const category = document.getElementById('category');
+                if (query) query.dispatchEvent(new Event('input', { bubbles: true }));
+                if (category) category.dispatchEvent(new Event('change', { bubbles: true }));
+              });
+              clearButton.parentNode.insertBefore(searchButton, clearButton);
+            }
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', installSearchControls, { once: true });
+            } else {
+              installSearchControls();
+            }
+            const observer = new MutationObserver(installSearchControls);
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+          })();
+          </script>
+          """
+          if 'id="autologic-search-controls"' not in html:
+              body_end = html.lower().rfind('</body>')
+              if body_end < 0:
+                  raise SystemExit('Cannot find </body> in app index.html; refusing to publish.')
+              html = html[:body_end] + script + '\\n' + html[body_end:]
+              p.write_text(html, encoding='utf-8')
+          print('Explicit green Search and red Clear Search controls added above the existing clear control.')
+          PY
+
       - name: Verify JSON parses and has 9533 records
         run: |
           JSON_FILE=$(find /tmp/deploy -name "generic.min.json" | head -1)

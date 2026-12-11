@@ -44,7 +44,7 @@ try {
     await page.locator("#t-thermal").click();
     if (await page.locator("#p-thermal").evaluate(e => getComputedStyle(e).display) === "none") throw new Error("Thermal panel remains hidden");
     await page.locator("#thermalMode").selectOption("outlier");
-    if (!(await page.locator("#thermalSummary").innerText()).includes("diverges")) throw new Error("Thermal scenario summary did not update");
+    if (!(await page.locator("#thermalSummary").innerText()).includes("departs")) throw new Error("Thermal scenario summary did not update");
     if (await page.locator("#thermalChart path").count() !== 3) throw new Error("Expected three plotted thermal traces");
   });
   await check("Data visualiser updates battery and charging scenarios", async () => {

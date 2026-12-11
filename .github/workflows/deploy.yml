@@ -207,7 +207,7 @@ jobs:
           if '.diagnostic-detail{max-width:100%' not in html:
               pos = html.lower().find('</style>')
               if pos < 0: raise SystemExit('App stylesheet boundary not found; refusing to publish.')
-          html = html[:pos] + css + chr(10) + html[pos:]
+              html = html[:pos] + css + chr(10) + html[pos:]
               html_path.write_text(html, encoding='utf-8')
           print('Customer-friendly detail renderer and responsive section styling installed.')
           PY

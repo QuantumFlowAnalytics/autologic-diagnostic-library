@@ -45,6 +45,11 @@ const cases = fs.readFileSync(path.join(root, "09_DIAGNOSTIC_CASE_STUDIES.md"), 
 const caseCount = (cases.match(/^## Case [1-6] —/gm) || []).length;
 if (caseCount < 6) failures.push("Expected at least six numbered synthetic case studies; found " + caseCount);
 if (!cases.includes("All six cases are deliberately synthetic")) failures.push("Case-study source/data integrity statement missing");
+const safety = fs.readFileSync(path.join(root, "14_UK_EV_SAFETY_AND_COMPETENCE_FRAMEWORK.md"), "utf8");
+const sourceRegister = fs.readFileSync(path.join(root, "SOURCE_REGISTER.md"), "utf8");
+if (!safety.includes("IMIEV02a") || !safety.includes("IMIEV02b")) failures.push("Safety framework must distinguish IMIEV02a and IMIEV02b");
+if (!safety.includes("HSE guidance highlights additional hazards") || !safety.includes("[S7]")) failures.push("HSE paragraph must cite S7 after separate IMIEV02a/02b entries");
+if (!sourceRegister.includes("IMIEV02a") || !sourceRegister.includes("IMIEV02b")) failures.push("Source register must list both IMIEV02a and IMIEV02b");
 const master = fs.readFileSync(path.join(root, "00_MASTER_CONTENTS_AND_LEARNING_ROUTE.md"), "utf8");
 if (!master.includes("Thermal architecture and data interpretation")) failures.push("Master contents does not distinguish Module 13 from Module 07");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");

@@ -5,9 +5,9 @@
 
 ## Illustrated thermal-management architecture
 
-![Conceptual BEV thermal-management map showing battery, inverter and motor cooling, heat exchangers, cabin HVAC and control sensors](assets/bev-thermal-management-circuits.svg)
+![BEV side cutaway showing thermal-management components in approximate installed vehicle locations](assets/bev-thermal-management-circuits.svg)
 
-**How to read this plate:** it groups the major thermal functions and shows that battery, power-electronics, motor and cabin thermal demands can interact. The coloured paths are conceptual, not a universal coolant routing specification. Some vehicles use multiple independent loops; others use valves, chillers or heat-pump arrangements to couple functions.
+**How to read this plate:** the side cutaway places representative thermal components in vehicle context: front heat exchanger, coolant reservoir, pump/valve, battery cooling interface, chiller/heat exchanger, cabin HVAC and drive-unit cooling interface. The coloured paths show conceptual relationships only, not real hose routing or a universal coolant/refrigerant circuit. Some vehicles use multiple independent loops; others use valves, chillers or heat-pump arrangements to couple functions.
 
 **Diagnostic lesson:** identify the active circuit and operating mode before interpreting temperatures. Compare sensor trends, ambient conditions, load history, pump/valve requests and available feedback. A commanded pump or valve does not prove physical flow; one temperature sensor outside the expected pattern may indicate a sensor/data issue or a genuine local thermal condition.
 

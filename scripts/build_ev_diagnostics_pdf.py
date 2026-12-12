@@ -106,8 +106,8 @@ def inline(s):
 def parse_md(text, source_file):
     # Convert HTML disclosure wrappers used in the web edition into clean PDF headings.
     # Do not print raw <details>/<summary> tags into the technical document.
-    text=re.sub(r"<summary>\\s*<strong>(.*?)</strong>(.*?)</summary>",lambda m:"### "+m.group(1)+m.group(2),text,flags=re.S|re.I)
-    text=re.sub(r"</?details(?:\\s+[^>]*)?>","",text,flags=re.I)
+    text=re.sub(r"<summary>\s*<strong>(.*?)</strong>(.*?)</summary>",lambda m:"### "+m.group(1)+m.group(2),text,flags=re.S|re.I)
+    text=re.sub(r"</?details(?:\s+[^>]*)?>","",text,flags=re.I)
     lines=text.splitlines(); i=0; out=[]
     while i<len(lines):
         line=lines[i]; st=line.strip()

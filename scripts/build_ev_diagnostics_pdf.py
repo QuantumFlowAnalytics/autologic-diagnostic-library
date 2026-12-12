@@ -209,7 +209,7 @@ story += [Spacer(1,35*mm),Paragraph("AUTOLOGIC ACADEMY",styles["CoverSub"]),Spac
           Paragraph("Battery Electric Vehicle (BEV) Systems • Diagnostic Reasoning • Evidence-Led Practice",styles["CoverSub"]),
           Spacer(1,18*mm),HRFlowable(width="65%",thickness=2,color=HexColor("#1686A3"),hAlign="CENTER"),
           Spacer(1,15*mm),Paragraph("COMPLETE TECHNICAL REVIEW PROOF",ParagraphStyle("proof",parent=styles["CoverSub"],fontName="Helvetica-Bold",textColor=HexColor("#A05A00",),fontSize=12)),
-          Spacer(1,8*mm),Paragraph("Development edition • 11 December 2026",styles["CoverSub"]),
+          Spacer(1,8*mm),Paragraph("Development edition • 12 December 2026",styles["CoverSub"]),
           Spacer(1,28*mm),Paragraph("<b>STOP GUESSING. START DIAGNOSING.</b>",ParagraphStyle("tag",parent=styles["CoverSub"],fontSize=11,textColor=HexColor("#173B57"))),
           PageBreak()]
 story += [Paragraph("IMPORTANT PUBLICATION STATUS",styles["H1x"]),
@@ -219,36 +219,29 @@ story += [Paragraph("IMPORTANT PUBLICATION STATUS",styles["H1x"]),
           Paragraph("Synthetic case-study data",styles["H2x"]),
           Paragraph("All training case studies and invented values are explicitly synthetic. They are not real customer jobs, OEM captures, universal limits or pass/fail specifications.",styles["Bodyx"]),
           Paragraph("How to use this proof",styles["H2x"]),
-          Paragraph("Use the module headings as the learning route. Treat flowchart and diagram code blocks as source representations where the PDF has not yet rendered them as finished artwork. The interactive HTML learning tools remain separate companion resources.",styles["Bodyx"]),
+          Paragraph("Use the module headings as the learning route. Original SVG illustrations are embedded at their relevant learning points; Mermaid flow diagrams are rendered as vector artwork. Code and structured examples remain clearly identified as examples. The interactive HTML learning tools remain separate companion resources.",styles["Bodyx"]),
           PageBreak(),Paragraph("CONTENTS",styles["H1x"])]
 # Explicit contents
-for f in MODULES:
-    if f.startswith(("00_","01_","02_","03_","04_","05_","06_","07_","08_","09_","10_","11_","12_","13_","14_","15_")):
-        title=f.split("_",1)[1].replace("_"," ").replace(".md","").title()
-        story.append(Paragraph("• "+inline(title),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Programme contents and learning route"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("BEV architecture and energy flow"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Component identification and installed locations"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Diagnostic equipment and data capability"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("HV battery and BMS diagnostics"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("AC and DC charging systems"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Inverter, motor and drivetrain"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Thermal-management diagnosis"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Vehicle networks and diagnostic communications"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Diagnostic case studies"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Symptom-led diagnostic pathways"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Diagnostic evidence and reporting"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Low-voltage and DC–DC diagnostics"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Advanced thermal architecture and data"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("UK EV safety and competence framework"),styles["Bodyx"]))
+story.append(Paragraph("• "+inline("Diagnostic tool capability and coverage"),styles["Bodyx"]))
 for f in MODULES:
     p=ROOT/f
     if not p.exists(): raise SystemExit("Missing source file: "+str(p))
     story.append(PageBreak())
-    # Place original, authored functional SVG plates directly into the relevant modules.
-    if f=="02_COMPONENT_IDENTIFICATION.md":
-        svg=ROOT/"assets/bev-component-identification.svg"
-        if svg.exists():
-            drawing=svg2rlg(str(svg))
-            if drawing:
-                scale=min((174*mm)/drawing.width,(105*mm)/drawing.height)
-                drawing.width*=scale; drawing.height*=scale
-                drawing.scale(scale,scale)
-                story += [Paragraph("Functional component-identification plate — generic BEV architecture, not OEM component location",styles["Smallx"]),drawing,Spacer(1,8)]
-    if f=="13_THERMAL_MANAGEMENT_DIAGNOSTICS.md":
-        svg=ROOT/"assets/thermal-management-concept.svg"
-        if svg.exists():
-            drawing=svg2rlg(str(svg))
-            if drawing:
-                scale=min((174*mm)/drawing.width,(105*mm)/drawing.height)
-                drawing.width*=scale; drawing.height*=scale
-                drawing.scale(scale,scale)
-                story += [Paragraph("Thermal-management concept map — generic functional illustration, not a vehicle-specific circuit",styles["Smallx"]),drawing,Spacer(1,8)]
     md=p.read_text(encoding="utf-8")
     story.extend(parse_md(md, p))
 doc=SimpleDocTemplate(str(OUT),pagesize=A4,rightMargin=18*mm,leftMargin=18*mm,topMargin=22*mm,bottomMargin=20*mm,title="AutoLogic Academy — BEV Diagnostics Technical Review Proof",author="AutoLogic Academy",subject="Development proof — not approved for customer sale")

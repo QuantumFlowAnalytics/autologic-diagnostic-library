@@ -236,15 +236,15 @@ The source list is being organised as expandable reference groups so that learne
 </details>
 
 <details>
-<summary><strong>Image and component evidence</strong> — photographic references and licensing</summary>
+<summary><strong>Image and component evidence</strong> — relevance and provenance standard</summary>
 
-Candidate public-domain/Creative Commons image sources are being assessed separately from technical evidence. Each image used in the finished product must have a checked caption, depicted-part identity, creator, source URL and licence/attribution record. A source image is not automatically technically authoritative simply because it is reusable.
+The current learning proof uses original AutoLogic Academy vector illustrations where a visual is needed to explain component location or system function. The vehicle cutaway and front-compartment plate in Module 02 show components in approximate installed context; the thermal illustration in Module 07 shows representative thermal components in vehicle context. These drawings are generic and must not be used as OEM parts-location, wiring, isolation or service diagrams.
 
-- [Wikimedia Commons — Electric vehicle parts category](https://commons.wikimedia.org/wiki/Category:Electric_vehicle_parts)
-- [Wikimedia Commons — EV charger port photograph (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Charger_port_of_electric_vehicles.jpg)
-- [US DOE — Vehicle-Grid Integration Assessment Report, component overview figure](https://www.energy.gov/sites/default/files/2025-01/Vehicle_Grid_Integration_Asseessment_Report_01162025.pdf)
+No third-party component photographs are included in this proof. The previous draft's loosely related component photographs were removed because they did not consistently show the named part installed in its vehicle context. The image register records the current visual assets and the acceptance criteria for any future photography.
 
-</details>
+See [IMAGE_CREDITS.md](IMAGE_CREDITS.md) for the asset register and visual QA requirements.
+
+
 
 ## 12. Module QA record
 

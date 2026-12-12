@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="t d">
+<title id="t">BEV traction inverter, motor and mechanical drivetrain functional architecture</title>
+<desc id="d">A functional diagram tracing battery DC through an inverter to a traction motor, then through reduction gearing and differential to half-shafts and wheels. Regenerative energy flows in the reverse direction. Control and feedback signals are shown separately.</desc>
+<defs>
+<marker id="p" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#e58a24"/></marker>
+<marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2878bf"/></marker>
+<marker id="s" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7958b5"/></marker>
+<style>
+.bg{fill:#f3f7fb}.panel{fill:#fff;stroke:#cbd6e1;stroke-width:2}.box{fill:#fff;stroke:#30475d;stroke-width:2.5}.h{font:700 38px Arial;fill:#142b42}.sub{font:18px Arial;fill:#53677b}.head{font:700 23px Arial;fill:#183b59}.lab{font:700 20px Arial;fill:#1c354c}.txt{font:16px Arial;fill:#52667a}.tiny{font:14px Arial;fill:#5b6e80}.energy{fill:none;stroke:#e58a24;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#p)}.mech{fill:none;stroke:#2878bf;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#m)}.signal{fill:none;stroke:#7958b5;stroke-width:4;stroke-dasharray:10 8;marker-end:url(#s)}
+</style></defs>
+<rect width="1600" height="1050" class="bg"/>
+<text x="60" y="68" class="h">BEV TRACTION DRIVE — ELECTRICAL TO MECHANICAL POWER</text>
+<text x="62" y="105" class="sub">Functional sequence from HV DC supply to wheel torque, with regenerative energy return</text>
+<rect x="45" y="145" width="1510" height="555" rx="24" class="panel"/>
+<text x="80" y="190" class="head">PROPULSION POWER PATH</text>
+<rect x="85" y="265" width="220" height="145" rx="15" class="box"/><text x="195" y="320" text-anchor="middle" class="lab">TRACTION BATTERY</text><text x="195" y="356" text-anchor="middle" class="txt">HV DC energy supply</text><rect x="365" y="265" width="220" height="145" rx="15" class="box"/><text x="475" y="320" text-anchor="middle" class="lab">INVERTER</text><text x="475" y="356" text-anchor="middle" class="txt">DC ↔ controlled AC</text><rect x="645" y="265" width="220" height="145" rx="15" class="box"/><text x="755" y="320" text-anchor="middle" class="lab">TRACTION MOTOR</text><text x="755" y="356" text-anchor="middle" class="txt">Electrical ↔ torque</text><rect x="925" y="265" width="220" height="145" rx="15" class="box"/><text x="1035" y="320" text-anchor="middle" class="lab">REDUCTION GEAR</text><text x="1035" y="356" text-anchor="middle" class="txt">Speed reduction / torque increase</text><rect x="1205" y="265" width="220" height="145" rx="15" class="box"/><text x="1315" y="320" text-anchor="middle" class="lab">DIFFERENTIAL</text><text x="1315" y="356" text-anchor="middle" class="txt">Torque distribution</text>
+<path d="M305 338H365" class="energy"/><path d="M585 338H645" class="energy"/><path d="M865 338H925" class="mech"/><path d="M1145 338H1205" class="mech"/>
+<text x="335" y="310" text-anchor="middle" class="tiny">HV DC</text><text x="615" y="310" text-anchor="middle" class="tiny">AC phases</text><text x="895" y="310" text-anchor="middle" class="tiny">Motor shaft</text><text x="1175" y="310" text-anchor="middle" class="tiny">Gear output</text>
+<!-- wheels -->
+<path d="M1315 410V490H1010V560" class="mech"/><path d="M1315 490H1430V560" class="mech"/>
+<rect x="900" y="560" width="220" height="80" rx="14" class="box"/><text x="1010" y="592" text-anchor="middle" class="lab">LEFT HALF-SHAFT</text><text x="1010" y="619" text-anchor="middle" class="tiny">CV joints / shaft</text>
+<rect x="1320" y="560" width="220" height="80" rx="14" class="box"/><text x="1430" y="592" text-anchor="middle" class="lab">RIGHT HALF-SHAFT</text><text x="1430" y="619" text-anchor="middle" class="tiny">CV joints / shaft</text>
+<rect x="865" y="655" width="300" height="34" rx="8" fill="#eaf2fa"/><text x="1015" y="678" text-anchor="middle" class="tiny">Driven wheel assemblies (left / right)</text>
+<rect x="1285" y="655" width="300" height="34" rx="8" fill="#eaf2fa"/><text x="1435" y="678" text-anchor="middle" class="tiny">Driven wheel assemblies (left / right)</text>
+<!-- regen -->
+<path d="M1430 535V520H755V420" fill="none" stroke="#2878bf" stroke-width="5" stroke-dasharray="11 8" marker-end="url(#m)"/>
+<text x="1090" y="510" text-anchor="middle" class="tiny">Regenerative braking: wheel torque drives the motor as a generator</text>
+<path d="M755 265V225H475V265" fill="none" stroke="#2878bf" stroke-width="5" stroke-dasharray="11 8" marker-end="url(#m)"/>
+<text x="610" y="215" text-anchor="middle" class="tiny">Electrical energy is managed back towards the HV system</text>
+<!-- feedback -->
+<rect x="75" y="745" width="690" height="220" rx="18" class="panel"/>
+<text x="110" y="790" class="head">CONTROL &amp; FEEDBACK — SEPARATE FROM POWER FLOW</text>
+<text x="110" y="835" class="txt">• Torque request / permitted torque</text><text x="110" y="870" class="txt">• Motor speed and position feedback (architecture-specific)</text><text x="110" y="905" class="txt">• Phase current, DC-link and temperature data where exposed</text><text x="110" y="940" class="txt">• Inverter enable, protection state and communication DTCs</text>
+<rect x="810" y="745" width="715" height="220" rx="18" class="panel"/>
+<text x="845" y="790" class="head">DIAGNOSTIC INTERPRETATION</text>
+<text x="845" y="835" class="txt">A torque limitation may originate in battery permission, inverter,</text><text x="845" y="870" class="txt">motor feedback, thermal management, stability control or software.</text><text x="845" y="905" class="txt">A noise that follows motor speed is a clue, not proof of a motor fault.</text><text x="845" y="940" class="txt">Correlate operating state, requested/actual values and OEM test evidence.</text>
+<rect x="45" y="985" width="1510" height="42" rx="9" fill="#fff5e5" stroke="#e5c58e"/>
+<text x="65" y="1012" class="tiny">GENERIC FUNCTIONAL MODEL — not a physical vehicle layout, wiring diagram, connector pinout or test procedure. EDU integration, motor type, gearing and axle arrangement vary by vehicle.</text>
+</svg>

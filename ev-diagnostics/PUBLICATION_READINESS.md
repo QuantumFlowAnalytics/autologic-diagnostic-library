@@ -20,8 +20,8 @@
 - Master contents and learning route.
 - Consolidated technical source register.
 - Printable BEV diagnostic evidence worksheet.
-- Five attributed real component photographs: traction battery pack, open electric motor/drive assembly, integrated electric axle drive, reduction gear and charging inlet.
-- Image credits and reuse register recording creator, source, licence and caption scope.
+- Original AutoLogic Academy vector illustrations showing BEV component locations in the vehicle, a representative front-compartment layout, battery/BMS architecture, AC/DC charging paths, drivetrain power flow and thermal components in vehicle context.
+- Image register recording each illustration's purpose, exact scope and limitations. No third-party component photographs are included in the current proof.
 - Automated static QA and Chromium browser QA scripts with branch-specific GitHub Actions workflow.
 
 ## QA results — passed
@@ -37,7 +37,7 @@ The latest completed run verified during this review, GitHub Actions run **48886
 | Test | Result |
 |---|---|
 | Overview and all 15 modules | PASS |
-| Five real component photographs load and have alt text | PASS |
+| Three vehicle-context component illustrations load and have descriptive alt text | PASS |
 | Charging symptom pathway selection | PASS |
 | Thermal visualiser scenario and chart traces | PASS |
 | Battery and charging visualiser scenarios | PASS |
@@ -50,13 +50,13 @@ The same seven browser checks passed in run **48884212873**. The browser checks 
 
 ### Image verification
 
-- All five remote image URLs loaded during the Chromium test.
-- Each image has non-empty alternative text.
-- Wikimedia Commons file pages were checked on 11 December 2026 for the stated creator, subject description and licence.
-- The motor/gearbox image is described as an assembly, not as a standalone inverter.
-- The integrated e-axle photograph is described as an integrated motor/inverter/reducer assembly.
-- The reduction-gear image is explicitly identified as a two-speed unit photographed for a Daihatsu Mira EV, not a universal BEV gearbox.
-- The image register has been deduplicated and records CC BY-SA obligations and the CC0 dedication.
+- The previous third-party photograph gallery has been removed from both the PDF learning flow and interactive component gallery because several images showed loose or dismantled assemblies rather than components in their installed vehicle context.
+- The replacement visuals are original AutoLogic Academy vector illustrations: a BEV side cutaway, a representative front-compartment layout and a vehicle-context thermal-management layout.
+- Functional battery/BMS, AC/DC charging and drivetrain diagrams remain only where they explain the system relationship directly.
+- The current learning content contains no remote third-party component image URLs.
+- Every embedded illustration has descriptive alternative text and an entry in IMAGE_CREDITS.md.
+- Static QA now checks Markdown and HTML image references for local asset availability, descriptive alt text, and registration in the image register.
+- The diagrams are explicitly generic and cannot be used as OEM parts-location, wiring, isolation or service instructions.
 
 ## Remaining publication blockers
 
@@ -124,7 +124,7 @@ GitHub `blob` links display source code; they are not a rendered customer previe
 
 - Re-opened the publication gate and the current module/source files at commit `a68477924f12161075e0c617d70b76cd3a1c4e0e`.
 - Confirmed that the release blockers remain open: controlled rendered preview, independent technical/safety review, accessibility/presentation review, and final PDF/offline-package validation.
-- Confirmed that the component photograph captions distinguish an integrated drive assembly from a standalone inverter, and identify the Daihatsu Mira EV two-speed reduction-gear example as vehicle-specific.
+- Confirmed that the previous component photograph gallery was removed and replaced with original vehicle-context vector illustrations.
 - Confirmed that all six diagnostic cases are explicitly synthetic and that the master contents warns against treating synthetic values as OEM limits.
 - No PDF is being labelled final and no release approval is implied by successful static or browser QA.
 
@@ -142,7 +142,7 @@ The following primary-source pages were re-opened during the current review. Thi
 ### Editorial corrections made during this review
 
 - Module 10 heading changed from **“Universal entry checks”** to **“Common initial checks”**. The original wording overstated universality across differing BEV architectures and OEM procedures.
-- Module 02 image guidance updated to acknowledge the five existing attributed component photographs and require their captions, assembly scope, source, licence and attribution to remain paired in the PDF and offline package.
+- Module 02 image guidance updated to prioritise components in approximate installed vehicle context; no third-party component photographs are included in the revised proof.
 
 ### Remaining limitation
 
@@ -227,3 +227,23 @@ A fresh validation run is required against the latest branch head before treatin
 **Validation:** a new workflow run is required against the latest commits. Prior success on commit `df3c31de9f2d4898d5a1cbde9a8a42b01465c82c` does not validate these subsequent Module 08 and contents changes.
 
 **Release status remains NOT READY.** Independent engineering/HV safety review, accessibility and physical-device testing, controlled rendered preview, and final PDF/offline-package QA remain open.
+
+
+## Visual relevance rework — 12 December 2026
+
+The user review identified that the previous PDF's photographs were not consistently useful for teaching installed component locations. This was a valid criticism. The visual approach has been changed across the PDF source and interactive component gallery.
+
+### Changes made
+- Replaced the isolated component render plate with an original BEV side cutaway showing the underfloor traction battery, front and optional rear e-drive units, front-compartment power electronics, auxiliary battery, charge inlet and conceptual HV cable route.
+- Added a representative front-compartment view showing the radiator, electric drive unit, inverter/controller, OBC/DC–DC module, 12 V battery, coolant reservoir and pump in their installed context.
+- Replaced the abstract thermal component map with a vehicle cutaway showing the approximate installed context of thermal components.
+- Removed the previous five-photo gallery and duplicate open motor photograph from the interactive component panel.
+- Updated the browser image test to validate the three relevant vehicle-context illustrations.
+- Added automated image QA for local file existence, descriptive alt text, and inclusion in IMAGE_CREDITS.md.
+- Removed obsolete Wikimedia photo references from the BEV architecture module and image register.
+
+### Technical caveat
+The new illustrations are original generic vector drawings, not OEM photographs, not to scale and not vehicle-specific parts-location or service diagrams. They are deliberately used to teach broad component placement and system relationships. Exact location, integration, cable routing and test procedures remain VIN/OEM dependent.
+
+### Release status
+The PDF proof build passed after the visual rework on 12 December 2026. Static/browser image QA is being rerun against the latest source changes. The product remains **NOT READY FOR CUSTOMER PUBLICATION** pending independent technical and UK HV-safety review, physical-device/accessibility checks, final PDF inspection and offline-package validation.

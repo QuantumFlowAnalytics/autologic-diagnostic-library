@@ -22,6 +22,13 @@ Every image in the learning resource must directly support the technical subject
 - **Purpose:** Teach component families in approximate vehicle-installed context.
 - **Limitations:** Not to scale; generic packaging; not OEM-specific; no exact cable route, part location, access or isolation guidance.
 
+### Front-compartment installed component detail
+- **Asset:** `assets/bev-front-compartment-installed.svg`
+- **Use:** Module 02 — component identification.
+- **Content:** Representative top-down front-compartment illustration showing radiator, front electric drive unit, inverter/controller, combined OBC/DC–DC module, 12 V auxiliary battery, coolant reservoir and pump.
+- **Purpose:** Help learners understand installed packaging and component relationships in a front-drive BEV example.
+- **Limitations:** Illustrative packaging only; not universal, not to scale and not a parts-location, access, wiring or isolation guide.
+
 ### Thermal-management components in vehicle context
 - **Asset:** `assets/bev-thermal-management-circuits.svg`
 - **Use:** Module 07 — thermal-management diagnosis.

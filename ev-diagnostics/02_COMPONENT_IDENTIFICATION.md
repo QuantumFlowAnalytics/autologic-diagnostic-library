@@ -6,7 +6,6 @@
 
 ![Generic battery-electric vehicle cutaway showing major components in approximate installed positions](assets/bev-component-identification.svg)
 
-![Representative front-compartment layout showing power electronics, electric drive unit, low-voltage battery and thermal components in installed context](assets/bev-front-compartment-installed.svg)
 
 ## 1. How to use the component plate
 
@@ -28,6 +27,8 @@ The cutaway and front-compartment detail place the main component families in th
 - **Orange HV cable routes:** conceptual only. They are not a wiring diagram, connector pinout or safe probing guide.
 
 The illustration is designed to teach component recognition and broad packaging relationships. It must never be used to identify an exact component location, access route, fastener, cable route or isolation point on a real vehicle. Use the VIN-specific OEM parts catalogue, workshop information and high-voltage safety procedure.
+
+![Representative front-compartment layout showing power electronics, electric drive unit, low-voltage battery and thermal components in installed context](assets/bev-front-compartment-installed.svg)
 
 ## 2. Component reference cards
 

@@ -293,6 +293,17 @@ jobs:
               if head_end < 0:
                   raise SystemExit('Cannot find </head> in app index.html')
               html = html[:head_end] + '<meta name="description" content="' + description + '">' + html[head_end:]
+          # The application is listed in the public sitemap, so give it an explicit
+          # canonical URL and crawl directive rather than relying on search-engine inference.
+          head_end = html.lower().find('</head>')
+          if head_end < 0:
+              raise SystemExit('Cannot find </head> while adding app canonical metadata')
+          head = html[:head_end]
+          if not re.search(r'<link\\s+rel=["\\']canonical["\\']', head, re.I):
+              html = html[:head_end] + '<link rel="canonical" href="https://autologicacademy.co.uk/app/">\\n' + html[head_end:]
+              head_end = html.lower().find('</head>')
+          if not re.search(r'<meta\\s+name=["\\']robots["\\']', html[:head_end], re.I):
+              html = html[:head_end] + '<meta name="robots" content="index,follow">\\n' + html[head_end:]
           guidance = """
           <section id="autologic-reference-guide" aria-labelledby="reference-guide-title" style="max-width:1100px;margin:2rem auto;padding:1.25rem;line-height:1.6">
             <h2 id="reference-guide-title">About the AutoLogic OBD-II fault-code reference</h2>

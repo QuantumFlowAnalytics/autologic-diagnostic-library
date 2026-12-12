@@ -209,7 +209,7 @@ story += [Spacer(1,35*mm),Paragraph("AUTOLOGIC ACADEMY",styles["CoverSub"]),Spac
           Paragraph("Battery Electric Vehicle (BEV) Systems • Diagnostic Reasoning • Evidence-Led Practice",styles["CoverSub"]),
           Spacer(1,18*mm),HRFlowable(width="65%",thickness=2,color=HexColor("#1686A3"),hAlign="CENTER"),
           Spacer(1,15*mm),Paragraph("VEHICLE-CONTEXT ILLUSTRATED REVIEW PROOF",ParagraphStyle("proof",parent=styles["CoverSub"],fontName="Helvetica-Bold",textColor=HexColor("#A05A00",),fontSize=12)),
-          Spacer(1,8*mm),Paragraph("Development edition • 12 December 2026",styles["CoverSub"]),
+          Spacer(1,8*mm),Paragraph("Illustrated revision • 12 December 2026",styles["CoverSub"]),
           Spacer(1,28*mm),Paragraph("<b>STOP GUESSING. START DIAGNOSING.</b>",ParagraphStyle("tag",parent=styles["CoverSub"],fontSize=11,textColor=HexColor("#173B57"))),
           PageBreak()]
 story += [Paragraph("IMPORTANT PUBLICATION STATUS",styles["H1x"]),

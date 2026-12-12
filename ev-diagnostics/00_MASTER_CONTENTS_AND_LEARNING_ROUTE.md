@@ -41,9 +41,10 @@ The material is designed to support technical understanding and diagnostic reaso
 - **Worked evidence-report exercise:** Module 11 — synthetic LV/wake-state record, evidence classification and defensible customer-facing conclusion.
 - **Diagnostic-tool coverage exercise:** Module 15 — synthetic partial-coverage assessment, including unverified parameter scaling and unavailable ECU data.
 - **Network evidence exercise:** Module 08 — synthetic multi-ECU event correlation, primary versus secondary communication faults and diagnostic-layer boundaries.
-- [Generic BEV component identification plate](assets/bev-component-identification.svg) — representative component families, not OEM photographs.
-- [Conceptual thermal-management map](assets/thermal-management-concept.svg) — system relationships, not a vehicle plumbing diagram.
-- [Image credits and reuse register](IMAGE_CREDITS.md) — author, source and licence records for photographs and original illustrations.
+- [BEV component-location cutaway](assets/bev-component-identification.svg) — major components shown in approximate installed vehicle positions.
+- [Front-compartment component layout](assets/bev-front-compartment-installed.svg) — representative installed arrangement of the drive unit, inverter, OBC/DC–DC, LV battery and thermal auxiliaries.
+- [Thermal components in vehicle context](assets/bev-thermal-management-circuits.svg) — approximate installed locations and conceptual thermal paths, not a vehicle plumbing diagram.
+- [Image and illustration register](IMAGE_CREDITS.md) — purpose, scope and limitations of every visual asset.
 
 ## Learning route
 
@@ -67,7 +68,7 @@ Generic research does not replace OEM service information. Standards are cited o
 ## Important data and image rules
 
 - All synthetic case values and data visualiser plots are invented for education and are not OEM specifications or pass/fail limits.
-- Generic component drawings are representative illustrations, not exact component photographs or vehicle-specific locations.
+- Generic component drawings are representative illustrations, not OEM photographs, not to scale and not vehicle-specific parts-location guides.
 - Conceptual diagrams show relationships, not wiring, coolant routing, refrigerant plumbing or service points.
 - Real photographs may be added only when source, rights, licence and attribution are established.
 - Customer or vehicle identifiers must be removed from published training cases unless a lawful and documented basis for publication exists.

@@ -246,4 +246,23 @@ The user review identified that the previous PDF's photographs were not consiste
 The new illustrations are original generic vector drawings, not OEM photographs, not to scale and not vehicle-specific parts-location or service diagrams. They are deliberately used to teach broad component placement and system relationships. Exact location, integration, cable routing and test procedures remain VIN/OEM dependent.
 
 ### Release status
-The PDF proof build passed after the visual rework on 12 December 2026. Static/browser image QA is being rerun against the latest source changes. The product remains **NOT READY FOR CUSTOMER PUBLICATION** pending independent technical and UK HV-safety review, physical-device/accessibility checks, final PDF inspection and offline-package validation.
+The latest vehicle-context revision was validated on branch head `91113ebe32e1559111c8a7a8897f352c0672f909` on 12 December 2026. GitHub Actions run **48904503447** passed static image QA and all eight Chromium browser checks; run **48904503444** built the PDF, passed PDF structural validation and uploaded the review artifact; pull-request validation run **48904510360** passed the website HTML/JavaScript, browser smoke and privacy/sitemap checks. The product remains **NOT READY FOR CUSTOMER PUBLICATION** pending independent technical and UK HV-safety review, physical-device/accessibility checks, final PDF inspection and offline-package validation.
+
+
+### Final vehicle-context proof verification — 12 December 2026
+
+| Check | Evidence | Result |
+|---|---|---|
+| Image provenance and alt-text gate | Run 48904503447, static validation step | PASS |
+| Interactive image rendering | Run 48904503447, Chromium browser step | PASS |
+| Component gallery | Three vehicle-context illustrations loaded with descriptive alt text | PASS |
+| Diagnostic interactions | Charging pathway, thermal visualiser, battery/charging visualisers, case-lab scoring/reset | PASS |
+| Keyboard and responsive checks | Keyboard tab/focus; 320, 375, 390, 768 and 1,280 px | PASS |
+| Browser console errors | Chromium log | 0 |
+| PDF generation and structure | Run 48904503444 | PASS |
+| Website PR validation | Run 48904510360 | PASS |
+| Production website / Payhip | No changes made | PRESERVED |
+
+The revised PDF is a 99-page, approximately 33,500-word development proof. It uses original vehicle-context vector illustrations and functional system diagrams; it contains no third-party component photographs. The visual assets are generic and approximate, not OEM parts-location or service instructions.
+
+**Final status remains NOT READY FOR CUSTOMER PUBLICATION.** Passing automated checks does not replace independent engineering review, specialist UK HV-safety review, physical-device testing or final editorial approval.

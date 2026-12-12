@@ -415,8 +415,11 @@ jobs:
           cp website/winter-diagnostic-challenge/index.html /tmp/deploy/winter-diagnostic-challenge/index.html
           mkdir -p /tmp/deploy/virtual-workshop
           cp website/virtual-workshop/index.html /tmp/deploy/virtual-workshop/index.html
+          mkdir -p /tmp/deploy/electric-vehicle-diagnostics
+           cp website/electric-vehicle-diagnostics/index.html /tmp/deploy/electric-vehicle-diagnostics/index.html
           mkdir -p /tmp/deploy/diagnostic-assistant
           cp website/diagnostic-assistant/index.html /tmp/deploy/diagnostic-assistant/index.html
+          test -f /tmp/deploy/electric-vehicle-diagnostics/index.html
           test -f /tmp/deploy/diagnostic-assistant/index.html
           test -f /tmp/deploy/virtual-workshop/index.html
           test -f /tmp/deploy/winter-diagnostic-challenge/index.html
@@ -443,6 +446,7 @@ jobs:
               'https://autologicacademy.co.uk/winter-diagnostic-challenge/',
               'https://autologicacademy.co.uk/virtual-workshop/',
               'https://autologicacademy.co.uk/diagnostic-assistant/',
+               'https://autologicacademy.co.uk/electric-vehicle-diagnostics/',
               'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
               'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
               'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',
@@ -456,11 +460,11 @@ jobs:
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 16:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 16 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 16 canonical URLs are present.')
+          if len(urls) != 17:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 17 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 17 canonical URLs are present.')
           PY
-          echo "Verified all eight guides and all fifteen sitemap URLs in final Pages artifact."
+          echo "Verified all eight guides and all seventeen sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json

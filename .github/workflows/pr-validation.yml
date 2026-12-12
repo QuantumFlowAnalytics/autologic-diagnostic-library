@@ -35,7 +35,8 @@ jobs:
           ).splitlines()
           pages = [Path(p) for p in changed if p.startswith("website/") and p.endswith(".html")]
           if not pages:
-              raise SystemExit("No changed website HTML pages found; refusing an empty validation.")
+              print("No changed website HTML pages; HTML-specific validation has nothing to inspect.")
+              raise SystemExit(0)
 
           class Check(HTMLParser):
               def __init__(self):

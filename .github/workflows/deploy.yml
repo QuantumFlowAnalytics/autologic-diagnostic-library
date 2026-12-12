@@ -420,6 +420,8 @@ jobs:
           mkdir -p /tmp/deploy/diagnostic-assistant
           cp website/diagnostic-assistant/index.html /tmp/deploy/diagnostic-assistant/index.html
           test -f /tmp/deploy/electric-vehicle-diagnostics/index.html
+          grep -q 'Publication status' /tmp/deploy/electric-vehicle-diagnostics/index.html
+          grep -q 'HV battery and BMS diagnostics' /tmp/deploy/electric-vehicle-diagnostics/index.html
           test -f /tmp/deploy/diagnostic-assistant/index.html
           test -f /tmp/deploy/virtual-workshop/index.html
           test -f /tmp/deploy/winter-diagnostic-challenge/index.html

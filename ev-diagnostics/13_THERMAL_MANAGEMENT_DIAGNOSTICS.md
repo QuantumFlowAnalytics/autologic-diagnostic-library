@@ -3,9 +3,7 @@
 **Status:** Engineering learning module — draft for technical review  
 **Scope:** Thermal-system architecture, component relationships and interpretation of control/data evidence in battery-electric vehicles. Module 07 covers the symptom-led diagnostic workflow; this module concentrates on understanding system design and the difference between commanded states, feedback and physical outcomes. Loop arrangement, refrigerant, coolant, valves, pumps, heat exchangers, control logic and component integration vary by manufacturer, platform and model year.
 
-![Conceptual BEV thermal management system map](assets/thermal-management-concept.svg)
-
-> **Diagram limitation:** This is a conceptual relationship map, not a plumbing schematic. It does not identify real hose routing, refrigerant piping, valve positions, service ports, fill/bleed points, electrical connectors or test specifications. Use the exact OEM system diagram before any vehicle work.
+> **Visual reference:** Module 07 contains the vehicle-context thermal illustration. It shows approximate installed locations and conceptual thermal relationships only. It does not identify real hose routing, refrigerant piping, valve positions, service ports, fill/bleed points, electrical connectors or test specifications. Use the exact OEM system diagram before any vehicle work.
 
 ## 1. Why thermal management is an EV diagnostic system
 

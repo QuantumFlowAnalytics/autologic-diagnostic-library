@@ -50,7 +50,7 @@ const markdownFiles = fs.readdirSync(root).filter(name => name.endsWith(".md"));
 const imageAudit = [];
 for (const file of markdownFiles) {
   const content = fs.readFileSync(path.join(root, file), "utf8");
-  for (const match of content.matchAll(/!\[([^]]*)](([^)]+))/g)) {
+  for (const match of content.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)) {
     const alt = match[1].trim();
     const target = match[2].trim();
     if (!alt) failures.push(file + ": image missing descriptive alt text: " + target);

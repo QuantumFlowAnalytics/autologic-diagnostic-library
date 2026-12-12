@@ -84,7 +84,7 @@ flowchart TB
 
 #### View D — Physical component identification
 
-The next illustrated plate will use verified photographs or technically reviewed component renders, with each image tied to a named function:
+The component-location plates in Module 02 use original generic vector illustrations. They place the named component families in approximate vehicle context and are explicitly separated from VIN-specific OEM parts-location information:
 
 | Component to identify | What the learner should recognise |
 |---|---|
@@ -97,7 +97,7 @@ The next illustrated plate will use verified photographs or technically reviewed
 | Charge inlet | Vehicle interface for AC and, where supported, DC charging |
 | LV auxiliary battery | Supplies low-voltage vehicle systems and control functions |
 
-**Image integrity rule:** a photograph must depict the component named in its caption. An illustrative render must be labelled as an illustration. A combined drive unit must not be captioned as a standalone inverter or motor unless the image clearly identifies the subassemblies. Vehicle-specific location must not be implied by a generic component photograph.
+**Image integrity rule:** every visual must depict or explain the subject named in its caption. A photograph must show the named component in the stated context; an illustrative render must be labelled as an illustration. A combined drive unit must not be captioned as a standalone inverter or motor unless the image clearly identifies the subassemblies. Vehicle-specific location must not be implied by a generic component photograph or vector drawing.
 
 ## 2. Propulsion: battery to wheels
 

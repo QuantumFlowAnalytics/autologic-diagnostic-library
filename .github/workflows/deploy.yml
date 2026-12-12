@@ -410,6 +410,8 @@ jobs:
           cp website/apple-touch-icon-v2.png /tmp/deploy/apple-touch-icon-v2.png
           cp website/manifest.webmanifest /tmp/deploy/manifest.webmanifest
           cp website/autologic-hero-small.jpg /tmp/deploy/autologic-hero-small.jpg
+          cp website/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png /tmp/deploy/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png
+          cp website/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png /tmp/deploy/website/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png
           mkdir -p /tmp/deploy/website
           cp website/index.html /tmp/deploy/website/index.html
           cp website/sitemap.xml /tmp/deploy/website/sitemap.xml

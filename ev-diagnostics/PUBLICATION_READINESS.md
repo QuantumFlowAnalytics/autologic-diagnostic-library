@@ -98,7 +98,7 @@ GitHub `blob` links display source code; they are not a rendered customer previe
 
 - **Data visualiser:** corrected the final cell-group spread metric, which previously used the last three entries of one concatenated array rather than the final value from each of the three groups.
 - **Preview URL:** GitHub file view is source-code view; do not present it as a live interactive preview.
-- **Browser QA:** the Playwright suite now checks the rendered component photographs, actual scenario interactions, learner feedback/scoring/reset and horizontal overflow at five viewport widths.
+- **Browser QA:** the Playwright suite now checks the rendered vehicle-context illustrations, actual scenario interactions, learner feedback/scoring/reset and horizontal overflow at five viewport widths.
 
 ## Release evidence required
 

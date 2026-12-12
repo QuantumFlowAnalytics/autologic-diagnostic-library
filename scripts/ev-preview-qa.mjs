@@ -63,10 +63,10 @@ for (const file of markdownFiles) {
 // Apply the same local-asset and caption discipline to the interactive preview.
 for (const page of pages) {
   const html = fs.readFileSync(path.join(root, page), "utf8");
-  for (const match of html.matchAll(/<img\\b[^>]*>/gi)) {
+  for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
     const tag = match[0];
-    const src = (tag.match(/\\bsrc=["']([^"']+)["']/i) || [])[1] || "";
-    const alt = (tag.match(/\\balt=["']([^"']*)["']/i) || [])[1] || "";
+    const src = (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1] || "";
+    const alt = (tag.match(/\balt=["']([^"']*)["']/i) || [])[1] || "";
     if (!alt.trim()) failures.push(page + ": image missing descriptive alt text: " + src);
     if (/^https?:/i.test(src)) failures.push(page + ": remote image prohibited in the learning preview: " + src);
     if (src && !/^(data:|#)/i.test(src) && !fs.existsSync(path.join(root, src))) failures.push(page + ": missing local image asset: " + src);

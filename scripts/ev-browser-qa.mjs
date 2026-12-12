@@ -26,10 +26,10 @@ try {
     const body = await page.locator("body").innerText();
     for (const n of Array.from({length:15}, (_,i)=>String(i+1).padStart(2,"0"))) if (!body.includes(n + " ·")) throw new Error("Missing module " + n);
   });
-  await check("Five real component photographs load with alt text", async () => {
+  await check("Vehicle-context component illustrations load with alt text", async () => {
     await page.goto("http://127.0.0.1:4173/ev-diagnostics/index.html"); await page.locator("#t-components").click();
     const imgs=page.locator("#p-components img"), count=await imgs.count();
-    if(count<5) throw new Error("Expected at least five images; found "+count);
+    if(count<3) throw new Error("Expected the three relevant vehicle-context illustrations; found "+count);
     for(let i=0;i<count;i++) await imgs.nth(i).scrollIntoViewIfNeeded();
     await page.waitForTimeout(1800);
     const states=await imgs.evaluateAll(ns=>ns.map(x=>({src:x.currentSrc,w:x.naturalWidth,h:x.naturalHeight,alt:x.alt})));

@@ -15,6 +15,13 @@ Every image in the learning resource must directly support the technical subject
 
 ## 2. Original AutoLogic Academy vector illustrations
 
+### BEV functional electrical architecture
+- **Asset:** `assets/bev-functional-electrical-architecture.svg`
+- **Use:** Module 01 — BEV architecture and energy flow.
+- **Content:** Functional diagram showing the high-level relationship between traction battery, HV distribution, inverter/drive unit, charging path, DC–DC conversion and low-voltage systems.
+- **Purpose:** Explain energy conversion and system relationships before vehicle-specific diagnosis.
+- **Limitations:** Functional architecture only; not an OEM wiring diagram, exact HV cable route, connector pinout or isolation instruction.
+
 ### Component identification and installed locations
 - **Asset:** `assets/bev-component-identification.svg`
 - **Use:** Module 02 — component identification.

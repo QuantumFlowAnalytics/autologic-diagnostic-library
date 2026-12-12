@@ -2,9 +2,9 @@
 
 **Status:** Engineering learning module — draft for technical review  
 **Scope:** Generic battery electric vehicle component forms. Component packaging, integration, location, connector design and terminology vary by manufacturer and model.  
-**Image key:** The accompanying SVG is a generic educational illustration, not a collection of OEM photographs and not a vehicle-specific parts-location guide.
+**Image standard:** The illustration shows component families in approximate installed positions within a complete vehicle. It is an original educational vector drawing, not an OEM photograph, not to scale and not a VIN-specific parts-location guide.
 
-![Generic BEV component identification plate](assets/bev-component-identification.svg)
+![Generic battery-electric vehicle cutaway showing major components in approximate installed positions](assets/bev-component-identification.svg)
 
 ## 1. How to use the component plate
 
@@ -12,42 +12,20 @@ Use the plate to recognise broad component families before opening the correct v
 
 The Advanced Propulsion Centre UK identifies three principal power-electronic component families in BEVs: inverter, HV-to-LV DC-DC converter and on-board charger (OBC). It notes that the inverter may be standalone or integrated with the electric motor into an electric drive unit. The component plate therefore shows conceptual assemblies, not a promise that every vehicle contains seven separate housings.
 
-## 1A. Verified physical component photograph
+## 1A. Reading the in-vehicle illustration
 
-The photograph below is a real, open electric-drive assembly. It is useful for recognising the physical construction of an electric motor, including the rotor/stator region and surrounding mechanical housing. It must **not** be described as a standalone inverter photograph: the image does not establish that the inverter is visible.
+The cutaway places the main component families in their vehicle context rather than presenting disconnected bench-top assemblies:
 
-![Photograph of an electric motor / drive assembly with internal components visible](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Inverter_motor_gearbox_1.jpg/960px-Inverter_motor_gearbox_1.jpg)
+- **Traction battery:** shown beneath the passenger floor, between the axles.
+- **Front electric drive unit:** shown at the front axle, mechanically connected to the driven wheels.
+- **Rear electric drive unit:** shown as an optional second drive unit; not every BEV has one.
+- **Inverter / motor control:** shown adjacent to or integrated with the drive unit.
+- **OBC and DC–DC power electronics:** shown in the front compartment as a representative packaging arrangement; they may be separate, combined or located elsewhere.
+- **12 V auxiliary battery:** shown in a representative front-compartment position; actual location varies.
+- **Charge inlet:** shown in a rear-quarter body panel.
+- **Orange HV cable routes:** conceptual only. They are not a wiring diagram, connector pinout or safe probing guide.
 
-**Image credit:** RudolfSimon, “Inverter motor gearbox 1.jpg”, 23 May 2023, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Inverter_motor_gearbox_1.jpg). The image may be reused with attribution and share-alike compliance; any adaptation must be identified as modified.
-
-## 1B. Additional verified component photographs
-
-The following photographs broaden physical recognition beyond the open motor/drive assembly above. Captions describe only what the source image actually shows; they do not imply a universal component layout.
-
-### Traction battery pack
-
-![Photograph of an electric vehicle traction battery pack assembly](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Battery_pack_of_an_EV.jpg/960px-Battery_pack_of_an_EV.jpg)
-
-**Image credit:** Mugel2110, “Battery pack of an EV.jpg”, 4 May 2023, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Battery_pack_of_an_EV.jpg). This is a battery-pack assembly photograph, not an internal cell-level repair guide.
-
-### Integrated electric axle drive
-
-![Photograph of an integrated electric axle drive containing motor, inverter and reducer](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Vitesco_Technologies_EMR3.jpg/960px-Vitesco_Technologies_EMR3.jpg)
-
-**Image credit:** Caprolactam123, “Vitesco Technologies EMR3.jpg”, 20 September 2021, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Vitesco_Technologies_EMR3.jpg). The source describes an integrated motor, inverter and reducer assembly; it is not three separate component photographs.
-
-### Reduction gear
-
-![Photograph of a two-speed reduction gearbox from a Daihatsu Mira EV](https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Reduction_gear_of_Daihatsu_Mira_EV.JPG/1024px-Reduction_gear_of_Daihatsu_Mira_EV.JPG)
-
-**Image credit:** Tokumeigakarinoaoshima, “Reduction gear of Daihatsu Mira EV.JPG”, 8 November 2012, Wikimedia Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Original file record](https://commons.wikimedia.org/wiki/File:Reduction_gear_of_Daihatsu_Mira_EV.JPG). This is a two-speed reduction gear photographed for a Daihatsu Mira EV; it is not a universal BEV reducer design.
-
-### Vehicle charging inlet
-
-![Photograph of an electric vehicle charging inlet with a charging connector inserted](https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Electric_Vehicle_Charging_Port.jpg/960px-Electric_Vehicle_Charging_Port.jpg)
-
-**Image credit:** Esthee2010, “Electric Vehicle Charging Port.jpg”, 22 October 2025, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file record and licence](https://commons.wikimedia.org/wiki/File:Electric_Vehicle_Charging_Port.jpg). Connector format and pin arrangement remain vehicle-specific.
-
+The illustration is designed to teach component recognition and broad packaging relationships. It must never be used to identify an exact component location, access route, fastener, cable route or isolation point on a real vehicle. Use the VIN-specific OEM parts catalogue, workshop information and high-voltage safety procedure.
 
 ## 2. Component reference cards
 
@@ -161,16 +139,20 @@ The APC UK report gives a useful high-level overview of inverter, DC-DC and OBC 
 
 ## 6. Image provenance and limitations
 
-The labelled component plate in `assets/bev-component-identification.svg` is an original generic vector illustration created for this learning module. It is intentionally schematic and is not a photograph of real OEM parts. It must be labelled as an illustration wherever shown.
+The in-vehicle component-location illustration is an original AutoLogic Academy vector drawing. It contains no third-party photographs and no OEM branding. It is explicitly labelled generic and approximate. Its purpose is to explain where component families are commonly packaged, not to show a particular make or model.
 
-The current development preview includes a separate, attributed set of five real component photographs. Before publication, confirm that every photograph remains paired with its exact caption, depicted assembly scope, source URL, licence and attribution in both the PDF and offline package. Add further photographs only where they materially improve component recognition and the reuse rights can be verified. Every image record must include:
+The thermal-management vehicle illustration used in Module 07 is also an original vector drawing. It shows representative component locations and conceptual thermal paths only. It is not a coolant plumbing diagram or refrigerant schematic.
 
-- exact depicted component and assembly context;
-- creator/rights holder;
-- original source URL;
-- licence or written permission and attribution requirements;
-- whether the image is generic, supplier-specific or vehicle-specific;
-- date checked and any technical caveat.
+For any future photographic addition, require all of the following before inclusion:
+
+- the photograph visibly depicts the named part in the stated vehicle context;
+- the caption accurately describes what is visible and does not imply an unsupported location or function;
+- creator/rights holder, original source URL and reuse licence are verified;
+- the licence permits the intended commercial distribution;
+- any crop, annotation or other modification is recorded;
+- the exact asset is checked in the final PDF and offline package.
+
+**Visual acceptance rule:** no disconnected machinery, generic industrial equipment, unrelated workshop photographs or decorative stock imagery. Every image must directly teach vehicle component location, system arrangement, inspection context or diagnostic evidence.
 
 Candidate technical references:
 
@@ -187,12 +169,14 @@ Candidate technical references:
 - Integration caveats are explicit.
 - Diagnostic evidence is framed as information to obtain, not a universal test sequence.
 - No generic electrical thresholds, pinouts or live HV test instructions are supplied.
-- The component illustration is explicitly labelled generic and non-OEM.
-- Image licensing requirements are defined for future photographic additions.
+- The component illustration shows major component families in approximate vehicle-installed positions.
+- The illustration is explicitly labelled generic and non-OEM.
+- No unrelated or third-party machinery photographs are used.
+- Image acceptance criteria are defined for future photographic additions.
 
 **Outstanding before customer publication**
 
-- Add properly licensed real component photographs or obtain permission from rights holders.
+- Add real vehicle-context photographs only where they are clearly relevant, correctly captioned and commercially reusable.
 - Add model-specific examples only where OEM documentation is available and permitted.
 - Independently review detailed test procedures and safety statements.
 - Integrate the component cards into the academy's responsive tabbed interface and test on mobile.

@@ -208,7 +208,7 @@ story += [Spacer(1,35*mm),Paragraph("AUTOLOGIC ACADEMY",styles["CoverSub"]),Spac
           Paragraph("ELECTRIC VEHICLE<br/>DIAGNOSTICS",styles["CoverTitle"]),
           Paragraph("Battery Electric Vehicle (BEV) Systems • Diagnostic Reasoning • Evidence-Led Practice",styles["CoverSub"]),
           Spacer(1,18*mm),HRFlowable(width="65%",thickness=2,color=HexColor("#1686A3"),hAlign="CENTER"),
-          Spacer(1,15*mm),Paragraph("COMPLETE TECHNICAL REVIEW PROOF",ParagraphStyle("proof",parent=styles["CoverSub"],fontName="Helvetica-Bold",textColor=HexColor("#A05A00",),fontSize=12)),
+          Spacer(1,15*mm),Paragraph("VEHICLE-CONTEXT ILLUSTRATED REVIEW PROOF",ParagraphStyle("proof",parent=styles["CoverSub"],fontName="Helvetica-Bold",textColor=HexColor("#A05A00",),fontSize=12)),
           Spacer(1,8*mm),Paragraph("Development edition • 12 December 2026",styles["CoverSub"]),
           Spacer(1,28*mm),Paragraph("<b>STOP GUESSING. START DIAGNOSING.</b>",ParagraphStyle("tag",parent=styles["CoverSub"],fontSize=11,textColor=HexColor("#173B57"))),
           PageBreak()]
@@ -244,7 +244,7 @@ for f in MODULES:
     story.append(PageBreak())
     md=p.read_text(encoding="utf-8")
     story.extend(parse_md(md, p))
-doc=SimpleDocTemplate(str(OUT),pagesize=A4,rightMargin=18*mm,leftMargin=18*mm,topMargin=22*mm,bottomMargin=20*mm,title="AutoLogic Academy — BEV Diagnostics Technical Review Proof",author="AutoLogic Academy",subject="Development proof — not approved for customer sale")
+doc=SimpleDocTemplate(str(OUT),pagesize=A4,rightMargin=18*mm,leftMargin=18*mm,topMargin=22*mm,bottomMargin=20*mm,title="AutoLogic Academy — BEV Diagnostics Vehicle-Context Illustrated Review Proof",author="AutoLogic Academy",subject="Vehicle-context illustrated development proof — not approved for customer sale")
 doc.build(story,onFirstPage=page,onLaterPages=page)
 shutil.rmtree(BUILD_ASSET_CACHE,ignore_errors=True)
 print(f"PDF={OUT} BYTES={OUT.stat().st_size} SOURCES={len(MODULES)}")

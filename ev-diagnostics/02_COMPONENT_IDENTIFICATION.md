@@ -6,6 +6,8 @@
 
 ![Generic battery-electric vehicle cutaway showing major components in approximate installed positions](assets/bev-component-identification.svg)
 
+![Representative front-compartment layout showing power electronics, electric drive unit, low-voltage battery and thermal components in installed context](assets/bev-front-compartment-installed.svg)
+
 ## 1. How to use the component plate
 
 Use the plate to recognise broad component families before opening the correct vehicle-specific service information. It is not sufficient to identify a component by casing shape alone. Confirm the vehicle, part number, connector arrangement, mounting location and OEM component description.
@@ -14,7 +16,7 @@ The Advanced Propulsion Centre UK identifies three principal power-electronic co
 
 ## 1A. Reading the in-vehicle illustration
 
-The cutaway places the main component families in their vehicle context rather than presenting disconnected bench-top assemblies:
+The cutaway and front-compartment detail place the main component families in their vehicle context rather than presenting disconnected bench-top assemblies. The front-compartment drawing is a representative front-drive example, not a universal packaging arrangement:
 
 - **Traction battery:** shown beneath the passenger floor, between the axles.
 - **Front electric drive unit:** shown at the front axle, mechanically connected to the driven wheels.
@@ -139,7 +141,7 @@ The APC UK report gives a useful high-level overview of inverter, DC-DC and OBC 
 
 ## 6. Image provenance and limitations
 
-The in-vehicle component-location illustration is an original AutoLogic Academy vector drawing. It contains no third-party photographs and no OEM branding. It is explicitly labelled generic and approximate. Its purpose is to explain where component families are commonly packaged, not to show a particular make or model.
+The in-vehicle component-location and front-compartment illustrations are original AutoLogic Academy vector drawings. They contain no third-party photographs and no OEM branding. They are explicitly labelled generic and approximate. Their purpose is to explain where component families may be packaged, not to show a particular make or model.
 
 The thermal-management vehicle illustration used in Module 07 is also an original vector drawing. It shows representative component locations and conceptual thermal paths only. It is not a coolant plumbing diagram or refrigerant schematic.
 
@@ -169,8 +171,8 @@ Candidate technical references:
 - Integration caveats are explicit.
 - Diagnostic evidence is framed as information to obtain, not a universal test sequence.
 - No generic electrical thresholds, pinouts or live HV test instructions are supplied.
-- The component illustration shows major component families in approximate vehicle-installed positions.
-- The illustration is explicitly labelled generic and non-OEM.
+- The component illustrations show major component families in approximate vehicle-installed positions, including a representative front-compartment arrangement.
+- The illustrations are explicitly labelled generic and non-OEM.
 - No unrelated or third-party machinery photographs are used.
 - Image acceptance criteria are defined for future photographic additions.
 

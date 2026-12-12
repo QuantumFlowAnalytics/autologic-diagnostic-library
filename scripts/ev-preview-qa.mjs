@@ -14,7 +14,9 @@ const required = [
   "12_LOW_VOLTAGE_AND_DC_DC_DIAGNOSTICS.md", "13_THERMAL_MANAGEMENT_DIAGNOSTICS.md",
   "14_UK_EV_SAFETY_AND_COMPETENCE_FRAMEWORK.md", "15_DIAGNOSTIC_TOOL_CAPABILITY_AND_COVERAGE.md",
   "WORKSHEET_DIAGNOSTIC_EVIDENCE.md", "assets/bev-component-identification.svg",
-  "assets/thermal-management-concept.svg"
+  "assets/bev-front-compartment-installed.svg", "assets/bev-thermal-management-circuits.svg",
+  "assets/bev-battery-monitoring-distribution.svg", "assets/bev-traction-drivetrain-powerflow.svg",
+  "assets/bev-ac-dc-charging-paths.svg", "assets/thermal-management-concept.svg"
 ];
 const failures = [];
 const report = [];
@@ -41,6 +43,27 @@ for (const page of pages) {
   if (!html.includes("viewport")) failures.push(page + ": missing responsive viewport metadata");
   report.push({ page, localLinks: links.length, inlineScripts: scripts.length, duplicateIds: [...new Set(duplicates)] });
 }
+// Image relevance and provenance gate: all learning images must be local,
+ // have descriptive alternative text, and be recorded in the image register.
+const imageRegister = fs.readFileSync(path.join(root, "IMAGE_CREDITS.md"), "utf8");
+const markdownFiles = fs.readdirSync(root).filter(name => name.endsWith(".md"));
+const imageAudit = [];
+for (const file of markdownFiles) {
+  const content = fs.readFileSync(path.join(root, file), "utf8");
+  for (const match of content.matchAll(/!\\[([^\\]]*)\\]\\(([^)]+)\\)/g)) {
+    const alt = match[1].trim();
+    const target = match[2].trim();
+    if (!alt) failures.push(file + ": image missing descriptive alt text: " + target);
+    if (/^https?:/i.test(target)) failures.push(file + ": remote image prohibited in the learning PDF: " + target);
+    if (!exists(target)) failures.push(file + ": missing local image asset: " + target);
+    if (!imageRegister.includes(target)) failures.push(file + ": image absent from IMAGE_CREDITS.md: " + target);
+    imageAudit.push({ file, target, hasAlt: Boolean(alt), registered: imageRegister.includes(target) });
+  }
+}
+for (const asset of required.filter(p => p.endsWith(".svg"))) {
+  const svg = fs.readFileSync(path.join(root, asset), "utf8");
+  if (!/<title[ >]/i.test(svg) || !/<desc[ >]/i.test(svg)) failures.push(asset + ": SVG must contain accessible title and description");
+}
 const cases = fs.readFileSync(path.join(root, "09_DIAGNOSTIC_CASE_STUDIES.md"), "utf8");
 const caseCount = (cases.match(/^## Case [1-6] —/gm) || []).length;
 if (caseCount < 6) failures.push("Expected at least six numbered synthetic case studies; found " + caseCount);
@@ -60,5 +83,5 @@ for (const p of ["09_DIAGNOSTIC_CASE_STUDIES.md", "data-visualiser.html"]) {
   const c = fs.readFileSync(path.join(root, p), "utf8").toLowerCase();
   if (!c.includes("synthetic")) failures.push(p + ": missing synthetic-data warning");
 }
-console.log(JSON.stringify({ checkedAt: new Date().toISOString(), pages: report, requiredAssets: required.length, failures }, null, 2));
+console.log(JSON.stringify({ checkedAt: new Date().toISOString(), pages: report, requiredAssets: required.length, imageAudit, failures }, null, 2));
 if (failures.length) process.exit(1);

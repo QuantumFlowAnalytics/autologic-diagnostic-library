@@ -1,79 +1,79 @@
-# EV Diagnostics — image credits and reuse register
+# EV Diagnostics — image and illustration register
 
-**Status:** Development asset register. Verify each file and licence again before publication.
+**Status:** Development edition — 12 December 2026. This register describes the visual assets included in the current technical-review proof.
 
-## Wikimedia Commons photographs used in the component-identification preview
+## 1. Visual acceptance standard
 
-### 1. Traction battery pack
-- **File:** Battery pack of an EV.jpg
-- **Creator:** Mugel2110
-- **Source:** https://commons.wikimedia.org/wiki/File:Battery_pack_of_an_EV.jpg
-- **Licence:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-- **Image URL used:** https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Battery_pack_of_an_EV.jpg/960px-Battery_pack_of_an_EV.jpg
-- **Caption scope:** Actual EV battery-pack assembly; not a vehicle-specific pack location or internal repair guide.
-- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+Every image in the learning resource must directly support the technical subject beside it. The visual standard is:
 
-### 2. Electric motor / drive assembly
-- **File:** Inverter motor gearbox 1.jpg
-- **Creator:** RudolfSimon
-- **Source:** https://commons.wikimedia.org/wiki/File:Inverter_motor_gearbox_1.jpg
-- **Licence:** Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
-- **Image URL used:** https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Inverter_motor_gearbox_1.jpg/960px-Inverter_motor_gearbox_1.jpg
-- **Caption scope:** Open electric motor/drive assembly. It is not described as a standalone inverter photograph.
-- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+- Prefer components shown installed in the vehicle or in their correct system context.
+- Use functional diagrams where a photograph cannot reliably explain an electrical or thermal relationship.
+- Do not use unrelated machinery, disconnected industrial equipment, decorative stock imagery or photographs whose subject does not match the caption.
+- Do not imply that a generic illustration is an OEM component-location guide.
+- Never use a generic diagram to infer an actual vehicle's cable route, connector pinout, service point, HV isolation point, pipework or repair procedure.
+- Any future photograph must be checked for exact subject relevance, accurate caption, provenance and commercial reuse rights before inclusion.
 
-### 3. Vehicle charging inlet
-- **File:** Electric Vehicle Charging Port.jpg
-- **Creator:** Esthee2010
-- **Source:** https://commons.wikimedia.org/wiki/File:Electric_Vehicle_Charging_Port.jpg
-- **Licence:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-- **Image URL used:** https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Electric_Vehicle_Charging_Port.jpg/960px-Electric_Vehicle_Charging_Port.jpg
-- **Caption scope:** Actual vehicle charging inlet and connector in use; connector format is vehicle-specific.
-- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+## 2. Original AutoLogic Academy vector illustrations
 
-### 4. Integrated electric axle drive
-- **File:** Vitesco Technologies EMR3.jpg
-- **Creator:** Caprolactam123
-- **Source:** https://commons.wikimedia.org/wiki/File:Vitesco_Technologies_EMR3.jpg
-- **Licence:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-- **Image URL used:** https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Vitesco_Technologies_EMR3.jpg/960px-Vitesco_Technologies_EMR3.jpg
-- **Caption scope:** Integrated electric axle drive comprising electric motor, inverter and reducer. It is an integrated assembly, not three separate photographs.
-- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+### Component identification and installed locations
+- **Asset:** `assets/bev-component-identification.svg`
+- **Use:** Module 02 — component identification.
+- **Content:** Generic side cutaway of a BEV showing the underfloor traction battery, front and optional rear electric drive units, inverter/motor-control region, front-compartment power electronics, 12 V auxiliary battery, charge inlet and conceptual orange HV cable route.
+- **Purpose:** Teach component families in approximate vehicle-installed context.
+- **Limitations:** Not to scale; generic packaging; not OEM-specific; no exact cable route, part location, access or isolation guidance.
 
-### 5. Reduction gear
-- **File:** Reduction gear of Daihatsu Mira EV.JPG
-- **Creator:** Tokumeigakarinoaoshima
-- **Source:** https://commons.wikimedia.org/wiki/File:Reduction_gear_of_Daihatsu_Mira_EV.JPG
-- **Licence:** CC0 1.0 Universal Public Domain Dedication.
-- **Image URL used:** https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Reduction_gear_of_Daihatsu_Mira_EV.JPG/1024px-Reduction_gear_of_Daihatsu_Mira_EV.JPG
-- **Caption scope:** Two-speed reduction gear photographed for a Daihatsu Mira EV; not a universal BEV reducer design.
-- **Modification:** Displayed as a responsive image; no crop or derivative editing intended.
+### Thermal-management components in vehicle context
+- **Asset:** `assets/bev-thermal-management-circuits.svg`
+- **Use:** Module 07 — thermal-management diagnosis.
+- **Content:** Generic vehicle cutaway showing front heat exchanger, reservoir, pump/valve, battery cooling interface, chiller/heat exchanger, cabin HVAC and drive-unit thermal interface, with conceptual thermal paths.
+- **Purpose:** Show where thermal components may sit in the vehicle and how thermal subsystems can relate.
+- **Limitations:** Not a coolant plumbing diagram or refrigerant schematic. Path colours are explanatory only; no universal circuit layout is implied.
 
-## Original AutoLogic Academy vector illustrations
+### Battery monitoring and HV distribution
+- **Asset:** `assets/bev-battery-monitoring-distribution.svg`
+- **Use:** Module 04 — HV battery and BMS diagnostic reasoning.
+- **Content:** Functional system diagram of cell groups, monitoring, battery junction and vehicle HV distribution.
+- **Purpose:** Explain monitoring and power-distribution relationships.
+- **Limitations:** Functional representation, not an internal pack repair diagram, OEM wiring diagram or live-test instruction.
 
-- `assets/bev-component-identification.svg` — original generic component render plate. Not an OEM photograph, not to scale and not a vehicle-specific location guide.
-- `assets/thermal-management-concept.svg` — original conceptual thermal relationship map. Not a vehicle-specific coolant or refrigerant plumbing schematic.
+### Traction drivetrain power flow
+- **Asset:** `assets/bev-traction-drivetrain-powerflow.svg`
+- **Use:** Module 06 — inverter, motor and drivetrain diagnosis.
+- **Content:** Functional energy path from battery DC through inverter, motor and reduction gearing to the driven wheels, including regenerative energy return.
+- **Purpose:** Explain propulsion and regeneration energy conversion.
+- **Limitations:** Functional diagram, not a physical component-location or OEM wiring diagram.
 
-## Assets deliberately not used as real component photographs
+### AC and DC charging paths
+- **Asset:** `assets/bev-ac-dc-charging-paths.svg`
+- **Use:** Module 05 — charging systems and diagnosis.
+- **Content:** Side-by-side functional comparison of AC charging through the vehicle OBC and DC charging through the vehicle's DC charging path.
+- **Purpose:** Prevent confusion between the OBC conversion path and external DC EVSE conversion.
+- **Limitations:** Functional representation; exact contactors, power electronics, communication and interlock implementation are vehicle-specific.
 
-- A Wikimedia file titled “DC-DC converter.jpg” was inspected and found to be a whole-vehicle schematic/diagram rather than a standalone physical converter photograph. It is therefore not used as a DC–DC component photograph.
-- Manufacturer and supplier product photographs may be technically useful, but no reuse licence was established for the examples inspected. They are not embedded as photographs.
-- The inverter/motor/gearbox image is captioned as an assembly and is not misrepresented as a standalone inverter.
+### Thermal relationship concept map
+- **Asset:** `assets/thermal-management-concept.svg`
+- **Use:** Retained development source; not embedded in the current PDF proof.
+- **Content:** Abstract thermal-system relationship map.
+- **Purpose:** Supporting source artwork only.
+- **Limitations:** Not a vehicle layout or plumbing diagram.
 
-## Release checks
+## 3. Third-party photographs
 
-Before commercial release:
-1. Re-open each source page and confirm current author, licence and image file.
-2. Confirm required attribution and ShareAlike obligations are met.
-3. Record any resizing, cropping or other modifications.
-4. Confirm the hosted thumbnail remains accessible and is not blocked.
-5. Prefer locally hosted copies where permitted, preserving required attribution and licence notices.
-6. Add any new image only after its depicted subject and reuse rights are verified.
+**No third-party photographs are included in the revised technical-review proof.**
 
-## Verification record
+The previous proof contained Wikimedia Commons photographs of loose drive assemblies, battery assemblies, a charging inlet and a reduction gear. Those images have been removed from the customer-facing learning flow because several did not show the component installed in its vehicle context and therefore did not meet the required visual teaching standard. The source records are intentionally not carried forward as credits for images that are no longer used.
 
-- **Source pages checked:** 11 December 2026.
-- **Verified against Wikimedia Commons file pages:** creator/uploader, file description and licence statement for all five images.
-- **Browser verification:** all five images loaded in Chromium; all have non-empty alternative text. The browser test checks image dimensions and accessibility text, not legal status.
-- **Commercial-use note:** CC BY-SA images require appropriate credit, a link to the licence and indication of changes; adaptations must comply with ShareAlike. The CC0 image may be reused without copyright permission, but its source is still credited here as good practice.
-- **Important:** preserve licence terms and full attribution in every distributed PDF/offline package containing these images.
+## 4. Pre-publication image QA
+
+Before any future photograph or illustration is approved:
+
+1. Verify that the visible subject is the component named in the caption.
+2. Verify whether it is installed in a vehicle, shown as a removed component, or presented as a functional diagram.
+3. State that context accurately in the caption.
+4. Check the image at final PDF size for legibility and relevance.
+5. Confirm rights, licence, attribution and commercial reuse permission.
+6. Confirm that no labels or arrows imply an unsupported OEM-specific location or function.
+7. Check that the PDF and offline learning package contain the same approved asset.
+8. Record the asset filename, version, source, rights and date checked.
+
+**Release rule:** Any image that fails relevance, technical-caption or rights review must be removed rather than retained as decoration.

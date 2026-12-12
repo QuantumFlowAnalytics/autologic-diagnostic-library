@@ -417,9 +417,21 @@ jobs:
           cp website/virtual-workshop/index.html /tmp/deploy/virtual-workshop/index.html
           mkdir -p /tmp/deploy/electric-vehicle-diagnostics
            cp website/electric-vehicle-diagnostics/index.html /tmp/deploy/electric-vehicle-diagnostics/index.html
+          mkdir -p /tmp/deploy/learning-centre
+          cp website/learning-centre/index.html /tmp/deploy/learning-centre/index.html
+          mkdir -p /tmp/deploy/technical-procedures
+          cp website/technical-procedures/index.html /tmp/deploy/technical-procedures/index.html
+          mkdir -p /tmp/deploy/about
+          cp website/about/index.html /tmp/deploy/about/index.html
           mkdir -p /tmp/deploy/diagnostic-assistant
           cp website/diagnostic-assistant/index.html /tmp/deploy/diagnostic-assistant/index.html
           test -f /tmp/deploy/electric-vehicle-diagnostics/index.html
+          test -f /tmp/deploy/learning-centre/index.html
+          test -f /tmp/deploy/technical-procedures/index.html
+          test -f /tmp/deploy/about/index.html
+          grep -q 'Learning centre' /tmp/deploy/learning-centre/index.html
+          grep -q 'FUNCTIONAL OVERVIEW' /tmp/deploy/technical-procedures/index.html
+          grep -q '27 years' /tmp/deploy/about/index.html
           grep -q 'Publication status' /tmp/deploy/electric-vehicle-diagnostics/index.html
           grep -q 'HV battery and BMS diagnostics' /tmp/deploy/electric-vehicle-diagnostics/index.html
           test -f /tmp/deploy/diagnostic-assistant/index.html
@@ -449,6 +461,9 @@ jobs:
               'https://autologicacademy.co.uk/virtual-workshop/',
               'https://autologicacademy.co.uk/diagnostic-assistant/',
                'https://autologicacademy.co.uk/electric-vehicle-diagnostics/',
+              'https://autologicacademy.co.uk/learning-centre/',
+              'https://autologicacademy.co.uk/technical-procedures/',
+              'https://autologicacademy.co.uk/about/',
               'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
               'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
               'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',
@@ -462,11 +477,11 @@ jobs:
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 17:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 17 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 17 canonical URLs are present.')
+          if len(urls) != 20:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 20 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 20 canonical URLs are present.')
           PY
-          echo "Verified all eight guides and all seventeen sitemap URLs in final Pages artifact."
+          echo "Verified all eight guides and all twenty sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json

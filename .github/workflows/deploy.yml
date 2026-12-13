@@ -842,7 +842,7 @@ jobs:
               'website CTA event': 'website_cta_click',
               'Payhip toolkit destination': 'payhip.com/b/tiKwM',
               'CTA selector': '.btn, .button, .navbuy, .start-card, [data-analytics]',
-              'link classification': 'link_type: destination && destination.hostname !== window.location.hostname ? "external" : "internal"',
+              'link classification': 'link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal"',
               'GA4 navigation callback': 'params.event_callback',
               'bounded navigation fallback': 'setTimeout(finish, 1200)',
               'button CTA coverage': 'button[data-analytics]',

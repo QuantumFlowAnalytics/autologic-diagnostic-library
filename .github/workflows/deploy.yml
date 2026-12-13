@@ -705,11 +705,25 @@ jobs:
             }
             document.addEventListener("click", function (event) {
               const link = event.target && event.target.closest ? event.target.closest("a") : null;
-              if (!link || link.href.indexOf("payhip.com/b/tiKwM") === -1 || typeof window.gtag !== "function") return;
-              window.gtag("event", "toolkit_checkout_click", {
-                link_url: link.href,
-                link_text: (link.textContent || "").trim().slice(0, 100),
-                content_group: "Complete Automotive Diagnostic Toolkit"
+              if (!link || typeof window.gtag !== "function") return;
+              const isToolkit = link.href.indexOf("payhip.com/b/tiKwM") !== -1;
+              if (isToolkit) {
+                window.gtag("event", "toolkit_checkout_click", {
+                  link_url: link.href,
+                  link_text: (link.textContent || "").trim().slice(0, 100),
+                  content_group: "Complete Automotive Diagnostic Toolkit"
+                });
+              }
+              if (!link.matches(".btn, .button, .navbuy, .start-card, [data-analytics]")) return;
+              const destination = new URL(link.href, window.location.href);
+              const sameSite = destination.hostname === window.location.hostname;
+              window.gtag("event", "website_cta_click", {
+                link_url: destination.href,
+                link_text: (link.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 100),
+                link_classes: (link.className || "").toString().slice(0, 100),
+                link_type: sameSite ? "internal" : "external",
+                page_location: window.location.href,
+                page_path: window.location.pathname
               });
             });
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner, {once:true});

@@ -703,30 +703,34 @@ jobs:
               document.getElementById("al-consent-reject").addEventListener("click", function(){ saveChoice("rejected"); });
               document.getElementById("al-consent-accept").addEventListener("click", function(){ saveChoice("accepted"); });
             }
-            document.addEventListener("click", function (event) {
-              const link = event.target && event.target.closest ? event.target.closest("a") : null;
-              if (!link || typeof window.gtag !== "function") return;
-              const isToolkit = link.href.indexOf("payhip.com/b/tiKwM") !== -1;
-              if (isToolkit) {
-                window.gtag("event", "toolkit_checkout_click", {
-                  link_url: link.href,
-                  link_text: (link.textContent || "").trim().slice(0, 100),
-                  content_group: "Complete Automotive Diagnostic Toolkit"
-                });
-              }
-              if (!link.matches(".btn, .button, .navbuy, .start-card, [data-analytics]")) return;
-              const destination = new URL(link.href, window.location.href);
-              const sameSite = destination.hostname === window.location.hostname;
-              window.gtag("event", "website_cta_click", {
-                link_url: destination.href,
-                link_text: (link.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 100),
-                link_classes: (link.className || "").toString().slice(0, 100),
-                link_type: sameSite ? "internal" : "external",
-                page_location: window.location.href,
-                page_path: window.location.pathname
+            function sendTrackedEvents(events, navigate) {
+              if (!events.length || typeof window.gtag !== "function") return;
+              let finished = false;
+              const finish = function () { if (finished) return; finished = true; if (navigate) navigate(); };
+              const timer = setTimeout(finish, 1200);
+              events.forEach(function (item, index) {
+                const params = Object.assign({}, item.params);
+                if (index === events.length - 1) { params.event_callback = function () { clearTimeout(timer); finish(); }; params.event_timeout = 1000; }
+                window.gtag("event", item.name, params);
               });
+            }
+            document.addEventListener("click", function (event) {
+              const target = event.target && event.target.closest ? event.target.closest("a, button, [role='button']") : null;
+              if (!target || typeof window.gtag !== "function") return;
+              const isLink = target.tagName === "A";
+              const destination = isLink ? new URL(target.href, window.location.href) : null;
+              const isToolkit = !!(destination && destination.href.indexOf("payhip.com/b/tiKwM") !== -1);
+              const isCta = target.matches(".btn, .button, .navbuy, .start-card, [data-analytics], button[data-analytics], [role='button'][data-analytics]");
+              if (!isToolkit && !isCta) return;
+              const label = (target.textContent || target.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 100);
+              const events = [];
+              if (isToolkit) events.push({name:"toolkit_checkout_click",params:{link_url:destination.href,link_text:label,content_group:"Complete Automotive Diagnostic Toolkit"}});
+              if (isCta) events.push({name:"website_cta_click",params:{link_url:destination ? destination.href : "",link_text:label,link_classes:(target.className || "").toString().slice(0,100),link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal",cta_element:isLink ? "link" : "button",cta_action:(target.getAttribute("data-analytics") || "").slice(0,80),page_location:window.location.href,page_path:window.location.pathname}});
+              const defer = isLink && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && target.target !== "_blank" && !target.hasAttribute("download");
+              if (defer) { event.preventDefault(); sendTrackedEvents(events,function(){window.location.assign(destination.href);}); }
+              else sendTrackedEvents(events);
             });
-            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner, {once:true});
+                        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner, {once:true});
             else showBanner();
           })();
           JS

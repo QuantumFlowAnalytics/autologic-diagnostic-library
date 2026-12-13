@@ -822,6 +822,34 @@ jobs:
           PY
           echo "GA4 measurement ID configured with analytics disabled until explicit visitor consent."
           
+      - name: Validate generated GA4 consent and conversion tracking
+        run: |
+          node --check /tmp/deploy/analytics-consent.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          script = Path('/tmp/deploy/analytics-consent.js').read_text(encoding='utf-8')
+          required = {
+              'measurement ID': 'G-608R7QDFSR',
+              'consent storage key': 'autologic_analytics_consent_v1',
+              'explicit acceptance gate': 'choice === "accepted"',
+              'rejection gate': 'choice === "rejected"',
+              'toolkit click event': 'toolkit_checkout_click',
+              'website CTA event': 'website_cta_click',
+              'Payhip toolkit destination': 'payhip.com/b/tiKwM',
+              'CTA selector': '.btn, .button, .navbuy, .start-card, [data-analytics]',
+              'link classification': 'link_type: sameSite ? "internal" : "external"',
+          }
+          missing = [label for label, token in required.items() if token not in script]
+          if missing:
+              raise SystemExit('GA4 tracking validation failed; missing: ' + ', '.join(missing))
+          if 'if (choice === "rejected") return;' not in script:
+              raise SystemExit('GA4 tracking validation failed: rejected consent must prevent analytics startup.')
+          if 'if (choice === "accepted") startAnalytics();' not in script:
+              raise SystemExit('GA4 tracking validation failed: analytics must start only after acceptance.')
+          print('GA4 consent and CTA tracking checks passed: syntax, consent gates, toolkit event, CTA event and link metadata.')
+          PY
+
       - name: Block publication until privacy details are verified
         run: |
           python3 - <<'PY'

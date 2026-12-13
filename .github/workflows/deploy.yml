@@ -842,13 +842,19 @@ jobs:
               'website CTA event': 'website_cta_click',
               'Payhip toolkit destination': 'payhip.com/b/tiKwM',
               'CTA selector': '.btn, .button, .navbuy, .start-card, [data-analytics]',
-              'link classification': 'link_type: sameSite ? "internal" : "external"',
+              'link classification': 'link_type: destination && destination.hostname !== window.location.hostname ? "external" : "internal"',
+              'GA4 navigation callback': 'params.event_callback',
+              'bounded navigation fallback': 'setTimeout(finish, 1200)',
+              'button CTA coverage': 'button[data-analytics]',
+              'link/button attribution': 'cta_element:isLink ? "link" : "button"',
           }
           missing = [label for label, token in required.items() if token not in script]
           if missing:
               raise SystemExit('GA4 tracking validation failed; missing: ' + ', '.join(missing))
           if 'if (choice === "rejected") return;' not in script:
               raise SystemExit('GA4 tracking validation failed: rejected consent must prevent analytics startup.')
+          if 'params.event_callback' not in script or 'button[data-analytics]' not in script:
+              raise SystemExit('GA4 tracking validation failed: callback-based delivery or button CTA support missing.')
           if 'if (choice === "accepted") startAnalytics();' not in script:
               raise SystemExit('GA4 tracking validation failed: analytics must start only after acceptance.')
           print('GA4 consent and CTA tracking checks passed: syntax, consent gates, toolkit event, CTA event and link metadata.')

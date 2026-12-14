@@ -3,62 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111c">
+<meta name="theme-color" content="#050b13">
 <meta name="description" content="Search the free AutoLogic Academy generic OBD-II diagnostic code reference. Enter a fault code to open its reference record.">
 <link rel="canonical" href="https://autologicacademy.co.uk/code-reader/">
 <title>OBD-II Code Reader | AutoLogic Academy</title>
 <style>
-:root{color-scheme:dark;--bg:#050b12;--panel:#0b1724;--panel2:#0e2030;--line:#17384b;--cyan:#55e7f2;--blue:#159bd2;--text:#edfaff;--muted:#91a9b9;--glow:0 0 28px #1ac9e51c}
+:root{color-scheme:dark;--bg:#050b13;--panel:#0a1723;--panel2:#0d202e;--edge:#194254;--cyan:#5ceafa;--blue:#168fc5;--ice:#dffaff;--muted:#8ba8b8;--green:#54efbd;--amber:#f2c879}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#12324a 0,transparent 48%),linear-gradient(180deg,#07111c 0%,#050b12 72%);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column}
-main{width:min(760px,100%);margin:auto;padding:clamp(28px,8vh,76px) 20px 34px}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px;color:#b6dce8;font-size:12px;font-weight:800;letter-spacing:.2em}
-.mark{width:28px;height:28px;border:1px solid #3bcfe4;border-radius:8px;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 18px #20d4ed2b;font-size:15px}
-h1{text-align:center;font-size:clamp(31px,7vw,54px);line-height:1.04;letter-spacing:-.045em;margin:30px 0 12px}
-h1 span{color:var(--cyan);text-shadow:0 0 26px #32d9ee38}
-.intro{text-align:center;color:var(--muted);max-width:510px;margin:0 auto 34px;font-size:15px}
-.reader{background:linear-gradient(145deg,#0e2030,#091522);border:1px solid #1b4358;border-radius:20px;padding:clamp(18px,5vw,30px);box-shadow:var(--glow),0 24px 70px #0007;position:relative;overflow:hidden}
-.reader:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),#2788da,transparent);opacity:.8}
-.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:800;color:#8db7c8;margin-bottom:10px}
-label{display:block;font-size:14px;font-weight:650;margin-bottom:9px}
-input{display:block;width:100%;height:68px;border:1px solid #28536a;border-radius:12px;background:#050e17;color:#f2fdff;padding:0 18px;font:800 clamp(25px,7vw,34px)/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;outline:none;transition:border-color .15s,box-shadow .15s}
-input::placeholder{color:#456174;opacity:1}
-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #4de4f226,0 0 24px #29d8ed18}
-button{width:100%;min-height:58px;margin-top:14px;border:1px solid #6af0f5;border-radius:11px;background:linear-gradient(100deg,#087eaa,#0a9fc0);color:white;font:850 14px/1 system-ui,sans-serif;letter-spacing:.13em;cursor:pointer;box-shadow:0 7px 24px #0798bd36;transition:filter .15s,transform .15s}
-button:hover{filter:brightness(1.12)}button:active{transform:translateY(1px)}button:focus-visible,a:focus-visible{outline:3px solid #8cf5ff;outline-offset:3px}
-.hint{color:#87a4b5;font-size:12px;text-align:center;margin:13px 0 0}
-.error{min-height:22px;color:#ffb4a8;font-size:13px;text-align:center;margin-top:10px}
-.meta{display:flex;align-items:center;justify-content:center;gap:9px;margin:23px 0 0;color:#7895a8;font-size:11px;letter-spacing:.11em;text-transform:uppercase}
-.dot{width:6px;height:6px;background:#50e5bd;border-radius:50%;box-shadow:0 0 10px #50e5bd}
-.bottom{text-align:center;color:#7892a3;font-size:13px;margin:28px auto 0}
+body{margin:0;min-height:100vh;color:var(--ice);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#123b50 0,transparent 38%),radial-gradient(ellipse at 100% 65%,#082337 0,transparent 38%),linear-gradient(160deg,#07121d,#03080e 78%);display:flex;flex-direction:column;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#5be4f00b 1px,transparent 1px),linear-gradient(90deg,#5be4f00b 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+main{position:relative;width:min(760px,100%);margin:auto;padding:clamp(22px,6vh,54px) 18px 28px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 24px}
+.brand{display:flex;align-items:center;gap:10px;color:#d2f5fb;font-size:11px;font-weight:850;letter-spacing:.2em}
+.logo{width:34px;height:34px;border:1px solid #4bdcf0;border-radius:10px;display:grid;place-items:center;color:var(--cyan);font-size:18px;box-shadow:0 0 22px #27cbe933,inset 0 0 14px #27cbe91a}
+.status{display:flex;align-items:center;gap:7px;color:#8bb4c2;font-size:9px;font-weight:800;letter-spacing:.16em;white-space:nowrap}
+.status i,.live-dot{width:6px;height:6px;display:inline-block;border-radius:50%;background:var(--green);box-shadow:0 0 12px #54efbd}
+.hero{text-align:center;margin:0 auto 24px}
+.kicker{color:#6cbccc;font-size:10px;font-weight:850;letter-spacing:.25em;text-transform:uppercase}
+h1{font-size:clamp(33px,8vw,59px);line-height:.98;letter-spacing:-.055em;margin:12px 0 12px;font-weight:950}
+h1 span{color:var(--cyan);text-shadow:0 0 28px #36d7ee4a}
+.intro{max-width:510px;margin:0 auto;color:#a2bdc9;font-size:14px;line-height:1.65}
+.instrument{position:relative;overflow:hidden;border:1px solid #1d5268;border-radius:22px;background:linear-gradient(145deg,#0d2231ed,#07131ef5 68%);box-shadow:0 25px 75px #0008,0 0 38px #1ac7e51b,inset 0 1px #7beeff20;padding:18px}
+.instrument:before{content:"";position:absolute;inset:0 8% auto;height:1px;background:linear-gradient(90deg,transparent,#65f1ff,transparent);box-shadow:0 0 18px #5ceafa}
+.instrument:after{content:"";position:absolute;right:-80px;top:-100px;width:230px;height:230px;border-radius:50%;border:1px solid #45d9ed12;box-shadow:0 0 0 18px #45d9ed08,0 0 0 38px #45d9ed05;pointer-events:none}
+.instrument-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 2px 13px;border-bottom:1px solid #ffffff12}
+.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:900;color:#8db9c8}
+.module-id{font:700 9px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5e899a;letter-spacing:.12em}
+.visual{height:126px;position:relative;display:flex;align-items:center;justify-content:center;margin:9px 0 6px;overflow:hidden}
+.visual:before,.visual:after{content:"";position:absolute;border:1px solid #39bcd12b;border-radius:50%;width:104px;height:104px}
+.visual:after{width:140px;height:140px;border-style:dashed;opacity:.6}
+.orbit{position:absolute;width:164px;height:164px;border:1px solid #4edff018;border-radius:50%;animation:rotate 24s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);top:22px;left:25px}
+.orbit:after{top:auto;left:auto;right:16px;bottom:40px;width:3px;height:3px;background:#64a9ff}
+.core{position:relative;z-index:1;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#16445a,#071522 68%);border:1px solid #51dff0;box-shadow:0 0 24px #23c8e73c,inset 0 0 18px #24c8e72b;color:var(--cyan);font-size:27px}
+.core:after{content:"";position:absolute;inset:-7px;border:1px solid #58e7f044;border-radius:50%;animation:pulse 3.2s ease-out infinite}
+.visual-label{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:#668e9f;font:700 8px/1.4 ui-monospace,monospace;letter-spacing:.22em}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 17px}
+.metric{border:1px solid #1b3d4c;background:#06121d99;border-radius:9px;padding:8px 7px;text-align:center}
+.metric strong{display:block;color:#d8faff;font:800 12px/1.3 ui-monospace,monospace;letter-spacing:.04em}
+.metric span{display:block;margin-top:3px;color:#64899a;font-size:8px;font-weight:800;letter-spacing:.13em}
+.form-title{margin:0 0 9px;color:#b6dce7;font-size:12px;font-weight:800;letter-spacing:.04em}
+.input-wrap{position:relative}
+.input-wrap:before{content:"DTC";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#4b8195;font:800 10px ui-monospace,monospace;letter-spacing:.14em;pointer-events:none}
+input{display:block;width:100%;height:62px;border:1px solid #286078;border-radius:11px;background:linear-gradient(90deg,#040c14,#081724);color:#f2fdff;padding:0 15px 0 58px;font:850 clamp(25px,7vw,32px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;outline:none;transition:border-color .18s,box-shadow .18s}
+input::placeholder{color:#3b5c6d;opacity:1}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #4de4f222,0 0 26px #29d8ed20}
+button{position:relative;width:100%;min-height:58px;margin-top:12px;border:1px solid #7cf3ff;border-radius:10px;background:linear-gradient(105deg,#087ba7,#079fbd 55%,#087ca9);color:white;font:900 12px/1 system-ui,sans-serif;letter-spacing:.2em;cursor:pointer;box-shadow:0 8px 28px #0798bd36,inset 0 1px #ffffff38;transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.13)}button:active{transform:translateY(1px)}button:focus-visible,a:focus-visible{outline:3px solid #8cf5ff;outline-offset:3px}
+button span{font-size:19px;vertical-align:-2px;margin-left:8px}
+.hint{color:#7d9eae;font-size:10px;text-align:center;margin:12px 0 0;letter-spacing:.025em}
+.error{min-height:20px;color:#ffb4a8;font-size:12px;text-align:center;margin-top:9px}
+.family{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.family div{border:1px solid #1b3948;border-radius:7px;padding:7px 3px;text-align:center;background:#07131d}
+.family b{display:block;color:#65ddeb;font:900 11px ui-monospace,monospace}
+.family span{display:block;color:#66899a;font-size:8px;letter-spacing:.06em;margin-top:2px}
+.footer-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 2px 0;color:#7898a8;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.free{display:flex;align-items:center;gap:8px}
+.record-count{color:#8cb4c3;text-align:right}
+.bottom{text-align:center;color:#91a9b7;font-size:12px;margin:23px auto 0}
 a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-.boundary{max-width:590px;margin:20px auto 0;color:#718999;font-size:11px;line-height:1.6;text-align:center}
-footer{text-align:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom));font-size:11px;color:#526d7e}
-@media(max-width:480px){main{padding-top:42px}.intro{margin-bottom:26px}.reader{border-radius:16px}.meta{font-size:10px;letter-spacing:.07em}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.boundary{max-width:600px;margin:17px auto 0;color:#6d8795;font-size:10px;line-height:1.65;text-align:center}
+footer{text-align:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom));font-size:10px;color:#526f7e;letter-spacing:.08em}
+@keyframes rotate{to{transform:rotate(360deg)}}@keyframes pulse{0%{transform:scale(.94);opacity:.7}75%,100%{transform:scale(1.18);opacity:0}}
+@media(max-width:480px){main{padding:18px 14px 22px}.topline{margin-bottom:20px}.hero{margin-bottom:20px}.intro{font-size:13px}.instrument{padding:15px;border-radius:18px}.visual{height:110px}.visual:before{width:92px;height:92px}.visual:after{width:124px;height:124px}.orbit{width:148px;height:148px}.core{width:68px;height:68px}.metrics{margin-bottom:14px}.footer-meta{font-size:8px;letter-spacing:.08em}.bottom{margin-top:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <div class="brand"><span class="mark" aria-hidden="true">⌁</span> AUTOLOGIC ACADEMY</div>
-  <h1>OBD-II <span>CODE READER</span></h1>
-  <p class="intro">Enter a diagnostic trouble code. Open its reference record in the AutoLogic diagnostic library.</p>
-  <section class="reader" aria-labelledby="reader-label">
-    <div class="eyebrow">DIAGNOSTIC SEARCH INTERFACE</div>
+  <header class="topline">
+    <div class="brand"><span class="logo" aria-hidden="true">⌁</span><span>AUTOLOGIC ACADEMY</span></div>
+    <div class="status"><i aria-hidden="true"></i> REFERENCE SYSTEM ONLINE</div>
+  </header>
+  <section class="hero">
+    <div class="kicker">NEXT-GENERATION DIAGNOSTIC INTERFACE</div>
+    <h1>OBD-II <span>CODE READER</span></h1>
+    <p class="intro">Enter a diagnostic trouble code and open its reference record in the AutoLogic diagnostic library.</p>
+  </section>
+  <section class="instrument" aria-labelledby="instrument-title">
+    <div class="instrument-head">
+      <div class="eyebrow" id="instrument-title">DIAGNOSTIC CONSOLE / 01</div>
+      <div class="module-id">ALC&nbsp;·&nbsp;DTC&nbsp;SEARCH</div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="core">⌁</div>
+      <div class="visual-label">SYSTEM READY&nbsp; / &nbsp;AWAITING CODE INPUT</div>
+    </div>
+    <div class="metrics" aria-label="Reference library information">
+      <div class="metric"><strong>9,533</strong><span>DTC RECORDS</span></div>
+      <div class="metric"><strong>04</strong><span>CODE FAMILIES</span></div>
+      <div class="metric"><strong>FREE</strong><span>OPEN ACCESS</span></div>
+    </div>
     <form id="code-form" novalidate>
-      <label id="reader-label" for="code">Enter your 5-character fault code</label>
-      <input id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="e.g. P0300" aria-describedby="code-hint code-error" required>
-      <button type="submit">ANALYSE CODE <span aria-hidden="true">→</span></button>
-      <div class="hint" id="code-hint">P = Powertrain&nbsp; · &nbsp;B = Body&nbsp; · &nbsp;C = Chassis&nbsp; · &nbsp;U = Network</div>
+      <label class="form-title" for="code">ENTER YOUR FIVE-CHARACTER FAULT CODE</label>
+      <div class="input-wrap"><input id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="P0300" aria-describedby="code-hint code-error" required></div>
+      <button type="submit">ANALYSE CODE <span aria-hidden="true">⟶</span></button>
+      <div class="hint" id="code-hint">Example: P0300 · U0100 · B1000 · C0035</div>
       <div class="error" id="code-error" role="alert" aria-live="polite"></div>
     </form>
+    <div class="family" aria-label="OBD-II code families">
+      <div><b>P</b><span>POWERTRAIN</span></div>
+      <div><b>B</b><span>BODY</span></div>
+      <div><b>C</b><span>CHASSIS</span></div>
+      <div><b>U</b><span>NETWORK</span></div>
+    </div>
   </section>
-  <div class="meta"><span class="dot" aria-hidden="true"></span> FREE DIAGNOSTIC REFERENCE <span aria-hidden="true">·</span> 9,533 GENERIC DTC RECORDS</div>
+  <div class="footer-meta"><div class="free"><span class="live-dot" aria-hidden="true"></span> FREE DIAGNOSTIC REFERENCE</div><div class="record-count">9,533 GENERIC DTC RECORDS</div></div>
   <p class="bottom">No account. No subscription. <a href="/app/">Open the full diagnostic library</a>.</p>
-  <p class="boundary">This is a generic OBD-II reference, not a live vehicle scan or an OEM repair procedure. A fault code is a diagnostic clue, not proof that a component has failed. Confirm the definition and test procedure for the exact vehicle and control module.</p>
+  <p class="boundary">Generic OBD-II reference only — not a live vehicle scan or OEM repair procedure. A fault code is a diagnostic clue, not proof of component failure. Confirm the definition and test procedure for the exact vehicle and control module.</p>
 </main>
-<footer>AutoLogic Academy · STOP GUESSING. START DIAGNOSING.</footer>
+<footer>STOP GUESSING. START DIAGNOSING. &nbsp;·&nbsp; AUTOLOGIC ACADEMY</footer>
 <script>
 (function(){
   "use strict";
@@ -78,7 +134,7 @@ footer{text-align:center;padding:18px 16px calc(18px + env(safe-area-inset-botto
   });
   input.addEventListener("input",function(){error.textContent="";});
   const preset=new URLSearchParams(window.location.search).get("code");
-  if(preset){input.value=preset.toUpperCase().slice(0,7); }
+  if(preset){input.value=preset.toUpperCase().slice(0,7);}
 })();
 </script>
 </body>

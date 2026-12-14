@@ -139,3 +139,102 @@ jobs:
               raise SystemExit("Privacy URL is not explicitly removed from the XML sitemap.")
           print("Verified controller identity, exact GA4 retention settings, fail-closed privacy checks and sitemap exclusion.")
           PY
+
+      - name: Validate AutoLogic 0.4.1 code reader and preserved DTC dataset
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s releases/0.4.1/app.js
+          test -s releases/0.4.1/index.html
+          node --check releases/0.4.1/app.js
+          grep -q 'src="app.js"' releases/0.4.1/index.html
+          grep -q 'vehicleMake' releases/0.4.1/index.html
+          grep -q 'vehicleModel' releases/0.4.1/index.html
+          grep -q 'vehicleYear' releases/0.4.1/index.html
+          grep -q 'vehicleEngine' releases/0.4.1/index.html
+          grep -q 'AUTOLOGIC_041' releases/0.4.1/app.js
+          grep -q 'familyByPrefix' releases/0.4.1/app.js
+          grep -q 'www.ebay.co.uk' releases/0.4.1/app.js
+          grep -q 'www.amazon.co.uk' releases/0.4.1/app.js
+          grep -q 'tbm=shop' releases/0.4.1/app.js
+          grep -q 'A DTC does not prove' releases/0.4.1/app.js
+          grep -q 'not confirmed failed parts' releases/0.4.1/app.js
+          if grep -Eqi 'Checkatrade|hourly labour rate|estimated labour hours' releases/0.4.1/app.js; then
+            echo "Unexpected generic labour quote found in application source."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          archive = Path("AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip")
+          with zipfile.ZipFile(archive) as z:
+              matches = [n for n in z.namelist() if n.endswith("data/generic.min.json")]
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected one original DTC dataset, found {len(matches)}")
+              records = json.loads(z.read(matches[0]))
+          if len(records) != 9533:
+              raise SystemExit(f"Expected 9533 DTC records, found {len(records)}")
+          codes = [str(r.get("code", "")).upper() for r in records]
+          if len(set(codes)) != 9533:
+              raise SystemExit("DTC codes are not unique")
+          for code in ("P0300", "P0171"):
+              if code not in codes:
+                  raise SystemExit(f"Required regression code missing: {code}")
+          print("Verified 9,533 unique original DTC records and P0300/P0171 regression records.")
+          PY
+          echo "AutoLogic 0.4.1 source, supplier-search boundaries and original dataset checks passed."
+
+      - name: Run real browser acceptance tests for the 0.4.1 diagnostic app
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/autologic-041
+          mkdir -p /tmp/autologic-041
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile("AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip") as z:
+              z.extractall("/tmp/autologic-041")
+          PY
+          APP_ROOT="$(find /tmp/autologic-041 -type f -name index.html -print -quit | xargs dirname)"
+          test -n "$APP_ROOT"
+          cp releases/0.4.1/index.html "$APP_ROOT/index.html"
+          cp releases/0.4.1/app.js "$APP_ROOT/app.js"
+          python3 -m http.server 4174 --directory "$APP_ROOT" >/tmp/autologic-041.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl --silent --fail http://127.0.0.1:4174/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,serviceWorkers:'block'});
+            const page = await context.newPage();
+            const errors=[];
+            page.on('pageerror', e => errors.push(e.message));
+            await page.goto('http://127.0.0.1:4174/?code=P0300', {waitUntil:'networkidle'});
+            await page.locator('#status').waitFor();
+            await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('9,533 matching codes') || document.querySelector('#status')?.textContent.includes('1 matching codes'), null, {timeout:15000});
+            if (!(await page.locator('#status').innerText()).includes('matching codes')) throw new Error('Dataset did not load');
+            if (!(await page.locator('#q').inputValue()).includes('P0300')) throw new Error('Direct code URL was not applied');
+            await page.locator('#detail h2').waitFor({timeout:10000});
+            if (!(await page.locator('#detail').innerText()).includes('P0300')) throw new Error('P0300 detail did not render');
+            const diagnosticText = await page.locator('.notice').innerText();
+            if (!diagnosticText.includes('not proof that a named component has failed')) throw new Error('Diagnostic boundary disclosure missing from the visible page notice');
+            await page.locator('#vehicleMake').fill('Ford');
+            await page.locator('#vehicleModel').fill('Focus');
+            await page.locator('#vehicleYear').fill('2018');
+            await page.locator('#vehicleEngine').fill('1.5 TDCi');
+            await page.locator('#q').fill('P0171');
+            await page.locator('#results .result').first().waitFor({state:'visible',timeout:10000});
+            await page.locator('#results .result').first().click();
+            await page.locator('#detail h2').waitFor({state:'visible',timeout:10000});
+            if (errors.length) throw new Error('Browser JavaScript errors: '+errors.join('; '));
+            const mobileWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+            if (mobileWidth.scroll>mobileWidth.client) throw new Error('Mobile horizontal overflow: '+JSON.stringify(mobileWidth));
+            console.log('0.4.1 mobile browser acceptance passed: dataset load, direct P0300 deep link, diagnostic detail, vehicle inputs, P0171 search, no JS errors and no horizontal overflow.');
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS

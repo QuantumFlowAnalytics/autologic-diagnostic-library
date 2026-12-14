@@ -211,7 +211,7 @@ jobs:
           (async () => {
             const browser = await chromium.launch({headless:true});
             const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,serviceWorkers:'block'});
-  const page = await context.newPage();
+            const page = await context.newPage();
             const errors=[];
             page.on('pageerror', e => errors.push(e.message));
             await page.goto('http://127.0.0.1:4174/?code=P0300', {waitUntil:'networkidle'});
@@ -221,8 +221,8 @@ jobs:
             if (!(await page.locator('#q').inputValue()).includes('P0300')) throw new Error('Direct code URL was not applied');
             await page.locator('#detail h2').waitFor({timeout:10000});
             if (!(await page.locator('#detail').innerText()).includes('P0300')) throw new Error('P0300 detail did not render');
-            const diagnosticText = await page.locator('body').innerText();
-            if (!diagnosticText.includes('A DTC does not prove a component has failed')) throw new Error('Diagnostic boundary disclosure missing from rendered page');
+            const diagnosticText = await page.locator('.notice').innerText();
+            if (!diagnosticText.includes('not proof that a named component has failed')) throw new Error('Diagnostic boundary disclosure missing from the visible page notice');
             await page.locator('#vehicleMake').fill('Ford');
             await page.locator('#vehicleModel').fill('Focus');
             await page.locator('#vehicleYear').fill('2018');

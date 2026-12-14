@@ -557,6 +557,15 @@ jobs:
           print(f'BRANDED ICON VALIDATION PASSED: homepage and manifest use /apple-touch-icon-v2.png; PNG signature valid; dimensions {width}x{height}.')
           PY
 
+      - name: Publish Code Reader artwork at the public domain root
+        run: |
+          mkdir -p /tmp/deploy/code-reader
+          cp website/code-reader/index.html /tmp/deploy/code-reader/index.html
+          cp website/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png /tmp/deploy/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          test -s /tmp/deploy/code-reader/index.html
+          test -s /tmp/deploy/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          echo "Verified public root /code-reader/ page and artwork after /app assembly."
+
       - name: Finalise service worker after final /app assembly
         env:
           CACHE_VERSION: autologic-shell-${{ github.run_id }}-${{ github.run_attempt }}

@@ -281,6 +281,8 @@ jobs:
           mkdir -p /tmp/deploy/code-reader
           cp -a website/code-reader/. /tmp/deploy/code-reader/
           test -s website/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          cp website/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png /tmp/deploy/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          test -s /tmp/deploy/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
           mkdir -p /tmp/deploy/assets
           cp -a website/assets/. /tmp/deploy/assets/
           test -s /tmp/deploy/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png

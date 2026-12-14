@@ -45,7 +45,7 @@ main{width:min(100%,900px);margin:0 auto;padding:0}
   const error=document.getElementById("code-error");
   form.addEventListener("submit",function(event){
     event.preventDefault();
-    const code=input.value.toUpperCase().replace(/\\s+/g,"");
+    const code=input.value.toUpperCase().replace(/\s+/g,"");
     if(!/^[PBCU][0-9A-F]{4}$/.test(code)){
       error.textContent="Enter a valid five-character OBD-II code, for example P0300 or U0100.";
       input.focus();

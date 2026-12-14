@@ -245,6 +245,21 @@ jobs:
           html_path.write_text(html, encoding='utf-8')
           print('Empty detail panel hidden; mobile search results placed first; selected details shown beneath results.')
           PY
+      - name: Enable direct code-reader searches in the existing app
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/app.js')
+          js = p.read_text(encoding='utf-8')
+          old = 'records=data;apply();}).catch(e=>'
+          new = 'records=data;const requestedCode=new URLSearchParams(window.location.search).get("code");if(requestedCode){$("q").value=requestedCode.toUpperCase().replace(/\\s+/g,"");}apply();if(requestedCode&&filtered.length){renderDetail(filtered[0]);render();}}).catch(e=>'
+          if old not in js:
+              raise SystemExit('Expected existing dataset initialisation not found; refusing deployment.')
+          js = js.replace(old, new, 1)
+          p.write_text(js, encoding='utf-8')
+          print('Existing app now accepts ?code=P0300, runs its normal search and opens the matching record.')
+          PY
+
       - name: Add public product discovery and crawler files
         run: |
           cp obd2-code-reference.html /tmp/deploy/obd2-code-reference.html

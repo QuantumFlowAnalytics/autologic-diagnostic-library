@@ -220,7 +220,8 @@ jobs:
             if (!(await page.locator('#q').inputValue()).includes('P0300')) throw new Error('Direct code URL was not applied');
             await page.locator('#detail h2').waitFor({timeout:10000});
             if (!(await page.locator('#detail').innerText()).includes('P0300')) throw new Error('P0300 detail did not render');
-            if (!(await page.locator('#detail').innerText()).includes('does not prove')) throw new Error('Diagnostic boundary disclosure missing');
+            const diagnosticText = await page.locator('body').innerText();
+            if (!diagnosticText.includes('A DTC does not prove a component has failed')) throw new Error('Diagnostic boundary disclosure missing from rendered page');
             await page.locator('#vehicleMake').fill('Ford');
             await page.locator('#vehicleModel').fill('Focus');
             await page.locator('#vehicleYear').fill('2018');

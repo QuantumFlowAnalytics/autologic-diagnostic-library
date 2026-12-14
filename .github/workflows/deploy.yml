@@ -277,12 +277,16 @@ jobs:
           cp website/autologic-share-preview.webp /tmp/deploy/website/autologic-share-preview.webp
           echo "Added landing page, root sitemap, robots.txt, and /website/ page plus its sitemap."
 
-      - name: Publish the mobile OBD-II code reader page
+      - name: Publish the mobile OBD-II code reader page and its artwork
         run: |
           test -s website/code-reader/index.html
           mkdir -p /tmp/deploy/code-reader
           cp -a website/code-reader/. /tmp/deploy/code-reader/
-          echo "Published the mobile OBD-II code reader at /code-reader/."
+          test -s website/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          mkdir -p /tmp/deploy/assets
+          cp -a website/assets/. /tmp/deploy/assets/
+          test -s /tmp/deploy/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          echo "Published the mobile OBD-II code reader at /code-reader/ and its artwork at /assets/."
 
       - name: Add Google Search Console verification to main app
         run: |

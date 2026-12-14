@@ -195,9 +195,11 @@ jobs:
           with zipfile.ZipFile("AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip") as z:
               z.extractall("/tmp/autologic-041")
           PY
-          cp releases/0.4.1/index.html /tmp/autologic-041/index.html
-          cp releases/0.4.1/app.js /tmp/autologic-041/app.js
-          python3 -m http.server 4174 --directory /tmp/autologic-041 >/tmp/autologic-041.log 2>&1 &
+          APP_ROOT="$(find /tmp/autologic-041 -type f -name index.html -print -quit | xargs dirname)"
+          test -n "$APP_ROOT"
+          cp releases/0.4.1/index.html "$APP_ROOT/index.html"
+          cp releases/0.4.1/app.js "$APP_ROOT/app.js"
+          python3 -m http.server 4174 --directory "$APP_ROOT" >/tmp/autologic-041.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for attempt in {1..20}; do

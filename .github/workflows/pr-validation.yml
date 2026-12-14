@@ -139,3 +139,47 @@ jobs:
               raise SystemExit("Privacy URL is not explicitly removed from the XML sitemap.")
           print("Verified controller identity, exact GA4 retention settings, fail-closed privacy checks and sitemap exclusion.")
           PY
+
+      - name: Validate AutoLogic 0.4.1 code reader and preserved DTC dataset
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s releases/0.4.1/app.js
+          test -s releases/0.4.1/index.html
+          node --check releases/0.4.1/app.js
+          grep -q 'src="app.js"' releases/0.4.1/index.html
+          grep -q 'vehicleMake' releases/0.4.1/index.html
+          grep -q 'vehicleModel' releases/0.4.1/index.html
+          grep -q 'vehicleYear' releases/0.4.1/index.html
+          grep -q 'vehicleEngine' releases/0.4.1/index.html
+          grep -q 'AUTOLOGIC_041' releases/0.4.1/app.js
+          grep -q 'familyByPrefix' releases/0.4.1/app.js
+          grep -q 'www.ebay.co.uk' releases/0.4.1/app.js
+          grep -q 'www.amazon.co.uk' releases/0.4.1/app.js
+          grep -q 'tbm=shop' releases/0.4.1/app.js
+          grep -q 'A DTC does not prove' releases/0.4.1/app.js
+          grep -q 'not confirmed failed parts' releases/0.4.1/app.js
+          if grep -Eqi 'Checkatrade|hourly labour rate|estimated labour hours' releases/0.4.1/app.js; then
+            echo "Unexpected generic labour quote found in application source."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          archive = Path("AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip")
+          with zipfile.ZipFile(archive) as z:
+              matches = [n for n in z.namelist() if n.endswith("data/generic.min.json")]
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected one original DTC dataset, found {len(matches)}")
+              records = json.loads(z.read(matches[0]))
+          if len(records) != 9533:
+              raise SystemExit(f"Expected 9533 DTC records, found {len(records)}")
+          codes = [str(r.get("code", "")).upper() for r in records]
+          if len(set(codes)) != 9533:
+              raise SystemExit("DTC codes are not unique")
+          for code in ("P0300", "P0171"):
+              if code not in codes:
+                  raise SystemExit(f"Required regression code missing: {code}")
+          print("Verified 9,533 unique original DTC records and P0300/P0171 regression records.")
+          PY
+          echo "AutoLogic 0.4.1 source, supplier-search boundaries and original dataset checks passed."

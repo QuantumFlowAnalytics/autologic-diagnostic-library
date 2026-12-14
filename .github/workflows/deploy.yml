@@ -151,9 +151,9 @@ jobs:
            if(repair.difficulty)rows.push(["Difficulty",humanise(repair.difficulty)]);
            if(typeof repair.diy_possible==="boolean")rows.push(["DIY suitability",repair.diy_possible?"May be suitable for competent DIY repair":"Professional diagnosis or repair may be required"]);
            if(Array.isArray(repair.estimated_hours)&&repair.estimated_hours.length===2)rows.push(["Indicative labour time",`${repair.estimated_hours[0]}–${repair.estimated_hours[1]} hours`]);
-           if(Array.isArray(repair.estimated_cost_eur)&&repair.estimated_cost_eur.length===2)rows.push(["Dataset cost estimate",`€${repair.estimated_cost_eur[0]}–€${repair.estimated_cost_eur[1]} (EUR; not a UK quote)`]);
            if(!rows.length)return "";
-           return `<section class="detail-section"><h3>Repair information</h3><dl class="detail-facts">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="meta">Indicative dataset information only. Actual labour and parts costs vary by vehicle and location.</p></section>`;
+           rows.push(["UK garage labour benchmark","£40–£80 per hour (average £60); labour only, parts and materials extra. VAT treatment is not specified by the source."]);
+           return `<section class="detail-section"><h3>Repair information</h3><dl class="detail-facts">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="meta">UK labour benchmark from Checkatrade, updated March 2026. This is a general guide rate, not the price of this repair. The source does not state VAT treatment. Dataset euro repair-cost estimates are withheld because they are not verified UK prices. Actual parts, labour time and total cost depend on the vehicle and confirmed fault.</p><p class="meta">Source: <a href="https://www.checkatrade.com/blog/cost-guides/mechanic-hourly-rate-uk/" target="_blank" rel="noopener noreferrer">Checkatrade — Mechanic hourly rate: cost breakdown 2026</a>.</p></section>`;
           }
           function flagsSection(flags){
            if(!flags||typeof flags!=="object")return listSection("Record notes",flags);

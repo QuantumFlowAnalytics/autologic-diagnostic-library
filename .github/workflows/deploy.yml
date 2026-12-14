@@ -470,6 +470,9 @@ jobs:
           grep -q 'Publication status' /tmp/deploy/electric-vehicle-diagnostics/index.html
           grep -q 'HV battery and BMS diagnostics' /tmp/deploy/electric-vehicle-diagnostics/index.html
           test -f /tmp/deploy/diagnostic-assistant/index.html
+          mkdir -p /tmp/deploy/code-reader
+          cp -a website/code-reader/. /tmp/deploy/code-reader/
+          test -f /tmp/deploy/code-reader/index.html
           test -f /tmp/deploy/virtual-workshop/index.html
           test -f /tmp/deploy/winter-diagnostic-challenge/index.html
           test -f /tmp/deploy/guides/how-to-use-obd2-scanner/index.html
@@ -491,6 +494,7 @@ jobs:
           required = {
               'https://autologicacademy.co.uk/',
               'https://autologicacademy.co.uk/app/',
+              'https://autologicacademy.co.uk/code-reader/',
               'https://autologicacademy.co.uk/guides/',
               'https://autologicacademy.co.uk/winter-diagnostic-challenge/',
               'https://autologicacademy.co.uk/virtual-workshop/',
@@ -512,11 +516,11 @@ jobs:
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 20:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 20 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 20 canonical URLs are present.')
+          if len(urls) != 21:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 21 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 21 canonical URLs are present.')
           PY
-          echo "Verified all eight guides and all twenty sitemap URLs in final Pages artifact."
+          echo "Verified all eight guides and all twenty-one sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json

@@ -228,8 +228,9 @@ jobs:
             await page.locator('#vehicleYear').fill('2018');
             await page.locator('#vehicleEngine').fill('1.5 TDCi');
             await page.locator('#q').fill('P0171');
-            await page.locator('#detail h2').waitFor({timeout:10000});
+            await page.locator('#results .result').first().waitFor({state:'visible',timeout:10000});
             await page.locator('#results .result').first().click();
+            await page.locator('#detail h2').waitFor({state:'visible',timeout:10000});
             if (errors.length) throw new Error('Browser JavaScript errors: '+errors.join('; '));
             const mobileWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
             if (mobileWidth.scroll>mobileWidth.client) throw new Error('Mobile horizontal overflow: '+JSON.stringify(mobileWidth));

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#020b14">
-<meta name="description" content="Free AutoLogic Academy OBD-II code reader. Search 9,533 generic diagnostic trouble-code records.">
+<meta name="description" content="Use the free AutoLogic OBD-II fault code reader to look up P, B, C and U codes in 9,533 generic records. Understand what a code means and what to check next.">
 <link rel="canonical" href="https://autologicacademy.co.uk/code-reader/">
-<title>OBD-II Code Reader | AutoLogic Academy</title>
+<title>Free OBD-II Code Reader & Fault Code Lookup | AutoLogic Academy</title>\n<meta name="robots" content="index,follow,max-image-preview:large">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="AutoLogic Academy">\n<meta property="og:title" content="Free OBD-II Code Reader | AutoLogic Academy">\n<meta property="og:description" content="Look up generic OBD-II fault codes in the free AutoLogic reference library. Understand what the code indicates and what to investigate next.">\n<meta property="og:url" content="https://autologicacademy.co.uk/code-reader/">\n<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"WebPage","name":"Free OBD-II Code Reader","url":"https://autologicacademy.co.uk/code-reader/","description":"Free online generic OBD-II code lookup and educational reference."}</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#020912}
@@ -36,7 +36,7 @@ main{width:min(100%,900px);margin:0 auto;padding:0}
       <div class="error" id="code-error" role="alert" aria-live="polite"></div>
     </form>
   </section>
-</main>
+  <section class="reader-info" aria-labelledby="reader-title"><p class="eyebrow">Free automotive diagnostic reference</p><h1 id="reader-title">Free OBD-II fault code reader</h1><p>Enter a five-character generic OBD-II diagnostic trouble code, such as P0300, P0420, P0171 or U0100. AutoLogic will take you to the matching entry in its searchable reference library of approximately 9,533 generic code records.</p><h2>How to use the Code Reader</h2><ol><li>Read the code from your vehicle using a compatible OBD-II diagnostic scanner.</li><li>Enter the complete five-character code above.</li><li>Select Analyse code to open the matching reference entry.</li><li>Confirm the correct test procedure for your exact vehicle.</li></ol><h2>What this free tool does — and does not do</h2><p>This is an online code lookup and educational reference. It does not connect to your vehicle, communicate with an ECU, retrieve fault codes, display live sensor data, clear warning lights, run active tests or programme control modules. You need a separate compatible diagnostic scanner to obtain a code from the vehicle.</p><p>A diagnostic trouble code identifies a condition or circuit detected by a control module. It does not, by itself, prove that a named component has failed. Vehicle details can affect the correct interpretation.</p><h2>Continue your diagnosis</h2><ul><li><a href="/app/">Open the searchable generic OBD-II reference library</a>.</li><li><a href="/guides/obd2-fault-code-guide/">Read: OBD-II fault codes explained</a>.</li><li><a href="/guides/how-to-use-obd2-scanner/">Read: how to use an OBD-II scanner</a>.</li><li><a href="/car-help/">Find guidance by vehicle symptom</a>.</li></ul><p class="reader-disclaimer">Safety: do not continue driving if a warning indicates an immediate risk, particularly involving brakes, steering or overheating. Follow the vehicle manufacturer’s instructions and seek qualified assistance where necessary.</p></section>\n</main>
 <script>
 (function(){
   "use strict";
@@ -52,6 +52,7 @@ main{width:min(100%,900px);margin:0 auto;padding:0}
       return;
     }
     error.textContent="";
+    if(typeof window.gtag==="function"){window.gtag("event","code_reader_search",{event_category:"diagnostic_tool",event_label:code,code_family:code.charAt(0),tool_name:"free_obd2_code_reader"});}
     window.location.assign("/app/?code="+encodeURIComponent(code));
   });
   input.addEventListener("input",function(){error.textContent="";input.value=input.value.toUpperCase();});

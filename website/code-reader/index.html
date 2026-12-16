@@ -52,7 +52,8 @@ main{width:min(100%,900px);margin:0 auto;padding:0}
       return;
     }
     error.textContent="";
-    if(typeof window.gtag==="function"){window.gtag("event","code_reader_search",{event_category:"diagnostic_tool",event_label:code,code_family:code.charAt(0),tool_name:"free_obd2_code_reader"});}\n    window.location.assign("/app/?code="+encodeURIComponent(code));
+    if(typeof window.gtag==="function"){window.gtag("event","code_reader_search",{event_category:"diagnostic_tool",event_label:code,code_family:code.charAt(0),tool_name:"free_obd2_code_reader"});}
+    window.location.assign("/app/?code="+encodeURIComponent(code));
   });
   input.addEventListener("input",function(){error.textContent="";input.value=input.value.toUpperCase();});
   const preset=new URLSearchParams(window.location.search).get("code");

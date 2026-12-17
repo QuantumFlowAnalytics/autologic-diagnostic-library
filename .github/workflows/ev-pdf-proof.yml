@@ -1,0 +1,48 @@
+name: Build EV Diagnostics PDF review proof — illustrated isolated development artifact
+on:
+  workflow_dispatch:
+  push:
+    branches: [ev-diagnostics-foundation]
+    paths:
+      - 'ev-diagnostics/**'
+      - 'scripts/build_ev_diagnostics_pdf.py'
+      - '.github/workflows/ev-pdf-proof.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ev-diagnostics-foundation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF and Mermaid renderers
+        run: |
+          python -m pip install --upgrade pip reportlab svglib
+          npm install --global @mermaid-js/mermaid-cli puppeteer
+          npx --yes puppeteer browsers install chrome
+      - name: Build technical review proof
+        run: python scripts/build_ev_diagnostics_pdf.py
+      - name: Check PDF structure
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('dist/AutoLogic_Academy_BEV_Diagnostics_Technical_Review_Proof.pdf')
+          b=p.read_bytes()
+          assert b.startswith(b'%PDF-'), 'PDF signature missing'
+          assert len(b)>50000, f'Unexpectedly small PDF: {len(b)} bytes'
+          print(f'Validated PDF container: {len(b)} bytes')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoLogic-BEV-Diagnostics-Technical-Review-Proof
+          path: dist/AutoLogic_Academy_BEV_Diagnostics_Technical_Review_Proof.pdf
+          if-no-files-found: error
+          retention-days: 30

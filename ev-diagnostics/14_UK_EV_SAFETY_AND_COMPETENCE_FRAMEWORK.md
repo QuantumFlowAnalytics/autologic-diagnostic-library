@@ -87,6 +87,21 @@ A synthetic training case must never imply that a real vehicle should be operate
 - **S6 — IMI NOS IMIEV02b, Manage unstable high-voltage systems in an electric vehicle.** Separate competence for an unstable or potentially unstable HV-damaged vehicle. https://www.ukstandards.org.uk/en/nos-finder/IMIEV02b/manage-unstable-high-voltage-systems-in-an-electric-vehicle
 - **S7 — HSE, Electric and hybrid vehicles.** UK workplace guidance on EV hazards, vehicle-specific information and work controls. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 
+## 7. How the six standards relate to this BEV learning programme
+
+This is a curriculum relevance map, not an equivalence claim. The modules do not award, replace or assess the occupational competence described by the NOS.
+
+| UK NOS | Relevant learning content | Exact limit of the mapping |
+|---|---|---|
+| IMIEV01 | Safety and vehicle-identification boundaries repeated across Modules 01–03 and 07–15; explained explicitly in Module 14. | Hazard-awareness support only. It does not turn any module into HV work training or confer competence to maintain, service or repair HV systems. |
+| IMIEV04 | Module 14 explains isolation/re-energisation as a separate competence and requires OEM procedures, risk controls and appropriate authorisation. | No generic isolation or re-energisation procedure is taught. The programme does not assess or certify IMIEV04 competence. |
+| IMIEV05 | System-level powertrain and ancillary diagnostic reasoning in Modules 01–03 and 05–08, 10–13 and 15. | Educational architecture and evidence interpretation only. The standard's actual performance criteria, OEM-specific tests and workplace competence assessment are not delivered by these modules. HV battery diagnosis is excluded from IMIEV05 and treated separately. |
+| IMIEV10 | Module 04 covers BMS concepts, battery data interpretation, SoC/SoH limitations, cell/group evidence and competing diagnostic hypotheses; selected synthetic battery scenarios appear in Module 09. | This is not HV battery practical training, pack opening, internal testing, repair instruction or an assessment of IMIEV10 competence. |
+| IMIEV02a | Module 14 identifies the distinct first-response role and its escalation/handover boundary. | The BEV programme is not a first-responder or vehicle-recovery course. It does not teach a complete incident response, vehicle movement or recovery procedure. |
+| IMIEV02b | Module 14 identifies unstable HV-damaged vehicles as a distinct emergency-management boundary. | The BEV programme is not an unstable-HV incident-management course. It does not teach thermal-runaway intervention, hot-zone selection, emergency control measures or unstable-pack recovery. |
+
+**Scope conclusion:** the six NOS entries cover electrically propelled vehicles more broadly than this programme's first-release BEV learning scope. Their inclusion provides UK competence context; it does not make the course a complete HEV, PHEV, FCEV or emergency-response programme.
+
 ## 7. QA and release status
 
 **Checks performed during drafting**

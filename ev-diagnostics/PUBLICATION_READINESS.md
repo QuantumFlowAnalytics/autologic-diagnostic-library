@@ -345,3 +345,46 @@ The seven-commit comparison from the validated code/document baseline to the cur
 **Current validation state: previous baseline passed; latest Markdown-only editorial commits await a fresh automated run.** Do not describe the current head as newly CI-validated.
 
 The controlled PR remains draft and unmerged. No production deployment or customer release has occurred. The publication decision remains **NOT APPROVED FOR CUSTOMER PUBLICATION**.
+
+
+## Six UK EV NOS verification and current integration validation — 17 December 2026, 00:56 GMT
+
+### Official occupational standards verified
+The six linked IMI National Occupational Standards entries were reopened on the official UK NOS Finder. Their displayed approval date, version, validity and indicative review date were checked:
+- IMIEV01 — Version 4; approved 2024; current; indicative review 2027.
+- IMIEV04 — Version 4; approved 2024; current; indicative review 2027.
+- IMIEV05 — Version 3; approved 2024; current; indicative review 2027.
+- IMIEV10 — Version 1; approved 2024; current; indicative review 2027.
+- IMIEV02a — Version 4; approved 2024; current; indicative review 2027.
+- IMIEV02b — Version 1; approved 2024; current; indicative review 2027.
+
+Module 14 now records these versions and includes a curriculum relevance map. The map distinguishes:
+- non-HV awareness (IMIEV01);
+- isolation/re-energisation competence (IMIEV04);
+- powertrain and ancillary diagnosis excluding the HV battery (IMIEV05);
+- separate HV battery diagnosis (IMIEV10);
+- first response to damaged EVs (IMIEV02a);
+- emergency management of unstable HV-damaged vehicles (IMIEV02b).
+
+The map explicitly states that module relevance is not qualification equivalence and that this BEV programme does not teach or assess complete first-responder or unstable-HV incident-management competence. The BEV learning scope remains distinct from the broader EV scope of the NOS entries.
+
+The IMIEV04 summary was checked against the published performance criteria. An unsupported implication that record-keeping was one of those specific criteria was removed; the summary now describes vehicle information, dynamic risk assessment, HV component identification, PPE, work-area controls and following manufacturer isolation/re-energisation procedures.
+
+### Exact-head automated validation
+Current integration head at this review: `d2094545b0ea1920b7c323860613c285d0ba7717`.
+
+All three GitHub Actions workflows completed successfully on this exact commit:
+- EV Preview Static and Browser QA — [run 49945779758](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49945779758): static validation, Playwright setup, Chromium installation and browser interaction checks all passed.
+- EV technical-review PDF proof — [run 49945779740](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49945779740): proof generated, PDF structure check passed and artifact upload succeeded.
+- Website PR validation — [run 49945779764](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49945779764): changed HTML/JavaScript validation, desktop/mobile browser and accessibility smoke checks, privacy disclosure and sitemap checks, Code Reader 0.4.1 regression checks, preserved 9,533-record DTC dataset checks and real-browser acceptance checks all passed.
+
+These are automated checks only. They do not establish independent engineering approval, specialist UK HV-safety approval, comprehensive assistive-technology accessibility, physical-device acceptance or final customer-publication approval.
+
+### Repository and release state at this check
+- PR #17 remains open and draft; it has not been merged.
+- Branch comparison: 25 commits ahead and 0 behind `main`.
+- PR change set: 38 files.
+- No production website page, production deployment workflow, customer product or Payhip listing is included in this change set.
+- No deployment or customer publication has occurred.
+
+**Release decision remains: NOT APPROVED FOR CUSTOMER PUBLICATION.** Independent EV engineering review, independent UK HV-safety review, physical-device and assistive-technology testing, controlled final PDF/offline-package inspection and explicit editorial approval remain outstanding.

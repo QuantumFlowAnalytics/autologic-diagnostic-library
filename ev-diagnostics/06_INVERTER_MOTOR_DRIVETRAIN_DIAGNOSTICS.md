@@ -154,7 +154,7 @@ Only appropriately trained and authorised personnel should undertake HV tasks us
 **Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**
 
 
-## 10. Synthetic torque-limit trace — locating the controlling constraint
+## 11. Synthetic torque-limit trace — locating the controlling constraint
 
 **Training exercise only:** all values and signals are invented. They are not OEM scaling, torque limits, performance specifications or pass/fail thresholds.
 

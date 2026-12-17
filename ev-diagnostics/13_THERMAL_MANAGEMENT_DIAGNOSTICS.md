@@ -74,7 +74,7 @@ Correlate:
 
 ### C. Cabin heating or cooling complaint
 
-Establish whether the vehicle uses a heat pump, resistive heater or another configuration. Compare the customer's description with the selected operating mode, ambient conditions, HVAC requests, actuator states and available temperature/pressure data. Refrigerant diagnosis and servicing require appropriate training, equipment and manufacturer procedures. HSE guidance addresses refrigerant hazards and safe handling. [S3]
+Establish whether the vehicle uses a heat pump, resistive heater or another configuration. Compare the customer's description with the selected operating mode, ambient conditions, HVAC requests, actuator states and available temperature/pressure data. Refrigerant diagnosis and servicing require appropriate training, equipment and manufacturer procedures. HSE INDG349 addresses risks associated with R12 and R134a and notes that alternative refrigerants may require additional precautions; it must not be treated as a complete, current procedure for every refrigerant or vehicle. Confirm the refrigerant type and current applicable requirements from authoritative, vehicle-specific information. [S3]
 
 ### D. Thermal warning or unusual temperature divergence
 
@@ -108,7 +108,11 @@ Before physical work:
 - **S3 — HSE, Safe working with vehicle air-conditioning systems (INDG349):** refrigerant hazards, training and approved equipment. https://www.hse.gov.uk/pubns/indg349.pdf
 - **S4 — US Department of Energy, Integrated Vehicle Thermal Management — Combining Fluid Loops in Electric Drive Vehicles:** illustrative integrated-loop operating modes; not a universal design. https://www.energy.gov/sites/prod/files/2014/03/f13/ape052_rugh_2013_o.pdf
 
-## 8. QA and release status
+## 8. Linked learning exercise
+
+Use the **Module 07, Section 10 synthetic thermal trend exercise** alongside the **Thermal trend** panel in the EV Diagnostic Data Visualiser. The exercise presents a four-point sensor-divergence trace with a rising controller cooling request and reported pump feedback; the visualiser provides separate uniform, lagging-sensor and divergent-sensor scenarios. Both datasets are invented for learning and do not define OEM thresholds or sensor tolerances. Ask the learner to distinguish observation from inference, identify competing explanations and state what OEM-defined evidence is still required. The two resources are complementary examples, not one shared dataset.
+
+## 9. QA and release status
 
 **Checks performed during drafting**
 - The diagram is explicitly labelled conceptual and not a vehicle plumbing schematic.
@@ -119,7 +123,7 @@ Before physical work:
 
 **Outstanding before customer publication**
 - Verify technical claims and diagram labels against selected, permitted OEM service information.
-- Add a synthetic thermal data exercise linked to the data visualiser.
+- Verify the Module 07 exercise and visualiser cross-reference during final package QA.
 - Confirm source details, edition/date and image provenance in the master source register.
 - Independent technical and safety review.
 

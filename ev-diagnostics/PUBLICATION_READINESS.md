@@ -266,3 +266,36 @@ The latest vehicle-context revision was validated on branch head `91113ebe32e155
 The revised PDF is a 99-page, approximately 33,500-word development proof. It uses original vehicle-context vector illustrations and functional system diagrams; it contains no third-party component photographs. The visual assets are generic and approximate, not OEM parts-location or service instructions.
 
 **Final status remains NOT READY FOR CUSTOMER PUBLICATION.** Passing automated checks does not replace independent engineering review, specialist UK HV-safety review, physical-device testing or final editorial approval.
+
+
+## Review update — 17 December 2026
+
+### Official-source recheck and corrections
+- Reopened the current HSE Electric and hybrid vehicles guidance and the UK NOS Finder entries for IMIEV01, IMIEV04, IMIEV05, IMIEV10, IMIEV02a and IMIEV02b. The educational framework retains the distinctions between non-HV work, isolation/re-energisation, powertrain diagnosis, HV battery diagnosis, first response and unstable-HV response.
+- Corrected the network module's DoIP source attribution. ISO 13400-2:2025 is now cited for DoIP transport/network-layer services; ISO 13400-4:2016 is cited only for Ethernet-based diagnostic connector requirements. The latter must not be used as the general DoIP protocol reference.
+- Updated the standards register to record that ISO 13400-2:2025 is published but marked by ISO as “to be revised”, with a replacement project under development; ISO 13400-4:2016 was reviewed and confirmed by ISO in October 2026.
+- Updated the RESS reference to record ISO 6469-1:2019 and Amendment 1:2022, together with ISO's current “to be revised” lifecycle status and the ISO/DIS 6469-1 Edition 4 project under development.
+- Recorded ISO 15118-20 Amendment 1:2026 and reinforced the boundary between EV-to-EVSE communication and internal vehicle networks.
+- These are checks of official public pages/catalogue records and the stated scope, not a full review of paywalled standards text.
+
+### Case-study and interactive learning corrections
+- All six synthetic case studies now state a learning objective, evidence supplied, evidence limitations, required vehicle-specific source, competence boundary and stop/escalate condition.
+- The interactive Case Lab now contains six scenarios, including battery-temperature-channel plausibility and DC–DC wake/enable-state reasoning. Each scenario displays its own learning objective, required source, competence boundary and stop/escalate condition.
+- The static QA script now checks those six case-study blocks and six interactive scenarios.
+- The Chromium browser test now exercises all six scenarios, checks the visible safety/evidence fields, verifies incorrect-answer feedback, checks a 5/6 sample score and confirms reset behaviour.
+
+### Automated validation evidence
+- Static and Chromium validation passed on commit `7288c3e13c2d45fdef2bf208d5bcaafdbff98c5f`, GitHub Actions run [49939604212](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49939604212).
+- The illustrated technical-review PDF proof build and PDF-structure check passed on commit `c8f7d377e911a35c6cadc7a4f0ff1662e14235d3`, run [49939443833](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49939443833). This is a review proof, not a final customer PDF or publication approval.
+
+### Release decision remains unchanged
+**NOT APPROVED FOR CUSTOMER PUBLICATION.**
+
+Still required:
+1. Independent EV engineering review of the complete technical content and case reasoning.
+2. Independent UK HV-safety specialist review.
+3. Controlled rendered preview and physical-device testing, including iPhone Safari and Android Chrome.
+4. Accessibility review with keyboard and assistive technology, including colour contrast and touch targets.
+5. Final PDF visual review, offline package integrity checks and explicit editorial/release approval.
+
+No merge to `main`, production deployment, Payhip change or customer publication has been made by this review.

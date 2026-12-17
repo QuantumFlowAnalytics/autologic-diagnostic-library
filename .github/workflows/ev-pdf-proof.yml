@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - ev-diagnostics-foundation
-      - ev-integration-review-clean-2026-12-17
     paths:
       - 'ev-diagnostics/**'
       - 'scripts/build_ev_diagnostics_pdf.py'

@@ -47,13 +47,12 @@ Source: https://www.hse.gov.uk/MVR/topics/electric-hybrid.htm
 ### 2.3 International standards — scope discipline
 
 - **UNECE Regulation No. 100 (UN R100):** vehicle approval requirements relating to electric power trains and rechargeable electrical energy storage systems. Use for regulatory/vehicle safety context, not as a workshop diagnostic procedure.
-- **ISO 6469-1:2019:** safety specifications for rechargeable energy storage systems (RESS). ISO notes that it does not provide comprehensive safety information for manufacturing, maintenance and repair personnel. Do not cite it as a technician repair manual.
-  Source: https://www.iso.org/standard/68665.html
+- **ISO 6469-1:2019:** safety requirements for rechargeable energy storage systems (RESS). The published edition includes Amendment 1:2022. The ISO catalogue now marks the 2019 edition “to be revised” and lists ISO/DIS 6469-1 Edition 4 under development. The published standard explicitly does not provide comprehensive safety information for manufacturing, maintenance and repair personnel; do not cite it as a technician repair manual.
+  Sources: https://www.iso.org/standard/68665.html and https://www.iso.org/standard/88540.html
 - **ISO 14229-1:2026 (UDS):** diagnostic communication services between a diagnostic tester and vehicle ECUs, including reading vehicle identification and real-time data, reading/clearing diagnostic information, actuator control and routines. It defines diagnostic services, not universal EV DTC meanings, OEM data identifiers, security access or physical test procedures.
   Source: https://www.iso.org/standard/87962.html
-- **ISO 15118 series:** communication between an EV communication controller and EV supply equipment communication controller for charging/energy transfer use cases. It does not specify general internal communication between the traction battery and all vehicle ECUs. Keep charging-station communication distinct from internal vehicle CAN/LIN/Ethernet diagnostics.
-  Source: https://www.iso.org/standard/69113.html
-  ISO 15118-20: https://www.iso.org/standard/77845.html
+- **ISO 15118-1:2019 and ISO 15118-20:2022:** EV-to-EVSE high-level communication and energy-transfer use cases. The ISO 15118 series does not specify general internal communication between the traction battery and all vehicle ECUs. Keep charging-station communication distinct from internal vehicle CAN/LIN/Ethernet diagnostics. ISO lists Amendment 1:2026 for ISO 15118-20; verify the amendment's scope before making detailed claims.
+  Sources: https://www.iso.org/standard/69113.html and https://www.iso.org/standard/77845.html
 
 ## 3. Product architecture and content modules
 

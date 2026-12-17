@@ -139,7 +139,7 @@ HSE guidance notes the high energy stored in EV batteries, design variation and 
 **Outstanding before customer publication**
 
 - Add original architecture diagrams for separate-loop and integrated-loop examples, explicitly labelled as generic.
-- Add a synthetic thermal trend exercise with no universal thresholds.
+- Verify the existing Section 10 synthetic thermal trend exercise, its interpretation limits and its cross-reference to the Module 13 learning route and visualiser.
 - Verify selected vehicle-specific examples against permitted OEM documentation.
 - Technical review of all thermal safety statements and scope boundaries.
 

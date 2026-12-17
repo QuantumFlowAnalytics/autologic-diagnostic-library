@@ -299,3 +299,18 @@ Still required:
 5. Final PDF visual review, offline package integrity checks and explicit editorial/release approval.
 
 No merge to `main`, production deployment, Payhip change or customer publication has been made by this review.
+
+
+## Repository integration and independent-review gate — 17 December 2026
+
+A fresh GitHub comparison of `ev-diagnostics-foundation` against `main` reports a **diverged** history: the EV branch is **202 commits ahead and 64 commits behind** `main`. This is a material integration risk, not a routine fast-forward. Before any merge is considered, reconcile the branch against the current `main` history in a separate controlled integration branch, inspect overlapping workflow and application changes, rerun the complete test suite, and review the resulting diff. Do not force-push, merge, or deploy as a shortcut.
+
+The PR currently has **no submitted review records and no inline review threads** in the connected GitHub review endpoints. Automated checks are not independent engineering approval. The following remain external/manual release gates: independent EV engineering review; independent UK high-voltage safety review; physical-device testing; accessibility/assistive-technology review; controlled rendered preview; and final PDF/offline-package/editorial approval.
+
+### Automated evidence verified 17 December 2026
+
+- EV Preview Static and Browser QA: GitHub Actions run [49939978385](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49939978385) — completed successfully on commit `b00c1a67e378b328eab8effaf3a95d6822702865`.
+- Illustrated technical-review PDF proof build and structure check: run [49939978384](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49939978384) — completed successfully on the same commit.
+- The verified commit records the interactive Case Lab evidence-limit display correction. These results establish only that the configured automated checks passed; they do not establish physical-device, accessibility, independent technical or HV-safety approval.
+
+**Release decision remains: NOT APPROVED FOR CUSTOMER PUBLICATION. No merge to `main`, production deployment or Payhip change is authorised by this review.**

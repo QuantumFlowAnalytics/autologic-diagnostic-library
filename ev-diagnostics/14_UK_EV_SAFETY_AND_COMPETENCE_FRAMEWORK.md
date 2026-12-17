@@ -9,12 +9,12 @@
 “Working on an EV” is not one competence level. The task, vehicle condition, system voltage, exposed components, stored energy and manufacturer procedure determine the hazards and competence required.
 
 The UK National Occupational Standards (NOS) separate several activities:
-- **IMIEV01:** non-HV operations on, near or with an EV. The standard explicitly states that it does not deem a person competent to maintain, service or repair HV systems or components. [S1]
-- **IMIEV04:** isolate and re-energise HV systems. This is a distinct competence with vehicle assessment, risk assessment, PPE, work-area control, manufacturer procedure, test equipment and records. [S2]
-- **IMIEV05:** diagnose and rectify faults in EV powertrain and ancillary systems, excluding the HV battery, which is covered separately. [S3]
-- **IMIEV10:** diagnose, test and rectify faults in EV HV batteries, including determining battery condition. [S4]
-- **IMIEV02a:** provide a first response to a broken-down or accident-damaged EV where HV and/or LV systems may be damaged. This is a distinct first-response competence; the standard does not confer competence to maintain, service or repair HV systems. [S5]
-- **IMIEV02b:** manage unstable HV systems. This is a separate competence for vehicles with HV damage that are showing signs of instability or potential instability; the standard does not confer competence to maintain, service or repair HV systems, and this is not ordinary diagnostic work. [S6]
+- **IMIEV01 (Version 4; current listing; indicative review 2027):** non-HV operations on, near or with an EV. Approved 2024. The standard explicitly states that it does not deem a person competent to maintain, service or repair HV systems or components. [S1]
+- **IMIEV04 (Version 4; current listing; indicative review 2027):** isolate and re-energise HV systems. Approved 2024. This is a distinct competence with vehicle assessment, risk assessment, PPE, work-area control, manufacturer procedure, test equipment and records. [S2]
+- **IMIEV05 (Version 3; current listing; indicative review 2027):** diagnose and rectify faults in EV powertrain and ancillary systems, excluding the HV battery, which is covered separately. Approved 2024. [S3]
+- **IMIEV10 (Version 1; current listing; indicative review 2027):** diagnose, test and rectify faults in EV HV batteries, including determining battery condition. Approved 2024. [S4]
+- **IMIEV02a (Version 4; current listing; indicative review 2027):** provide a first response to a broken-down or accident-damaged EV where HV and/or LV systems may be damaged. Approved 2024. This is a distinct first-response competence; the standard does not confer competence to maintain, service or repair HV systems. [S5]
+- **IMIEV02b (Version 1; current listing; indicative review 2027):** manage unstable HV systems. Approved 2024. This is a separate competence for vehicles with HV damage that are showing signs of instability or potential instability; the standard does not confer competence to maintain, service or repair HV systems, and this is not ordinary diagnostic work. [S6]
 
 The standards are task-specific. One must not infer that holding one competence automatically authorises all other EV/HV tasks.
 

@@ -330,3 +330,18 @@ The controlled integration branch `ev-integration-review-clean-2026-12-17` was c
 These are automated results for the stated commit and configured checks only. They do **not** establish independent EV engineering approval, specialist UK HV-safety approval, comprehensive assistive-technology accessibility, physical-device acceptance or final editorial approval.
 
 **Release decision remains: NOT APPROVED FOR CUSTOMER PUBLICATION.** Keep PR #17 draft; do not merge, deploy or alter Payhip until the remaining independent/manual gates are closed.
+
+## Module editorial audit and current validation boundary — 17 December 2026
+
+A further editorial pass identified that the charging and inverter/drivetrain modules placed their QA/release-status blocks before their appended synthetic learning exercises. Their section order has been corrected so the synthetic exercise precedes the final QA/release gate. The QA records were also reconciled with the content now present: both modules already contain explicitly synthetic worked examples, so these are no longer listed as missing work. The remaining interactive-exercise work is still outstanding.
+
+Commits after the successful automated run on `e35e9a94acf5f65b34805fc42e4dc744810b8ce0` modify only these Markdown documents:
+- `ev-diagnostics/PUBLICATION_READINESS.md`
+- `ev-diagnostics/05_CHARGING_SYSTEMS_AND_DIAGNOSTICS.md`
+- `ev-diagnostics/06_INVERTER_MOTOR_DRIVETRAIN_DIAGNOSTICS.md`
+
+The seven-commit comparison from the validated code/document baseline to the current module-review head reports changes only in those three Markdown files; no application code, workflow definitions, PDF builder or browser-test scripts changed. However, GitHub reports no new workflow runs attached to the latest head after these editorial commits. Therefore the successful static/browser/PDF/website runs recorded above remain valid evidence for commit `e35e9a94acf5f65b34805fc42e4dc744810b8ce0`, not a fresh pass on the latest head.
+
+**Current validation state: previous baseline passed; latest Markdown-only editorial commits await a fresh automated run.** Do not describe the current head as newly CI-validated.
+
+The controlled PR remains draft and unmerged. No production deployment or customer release has occurred. The publication decision remains **NOT APPROVED FOR CUSTOMER PUBLICATION**.

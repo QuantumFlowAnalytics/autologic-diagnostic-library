@@ -141,7 +141,7 @@ Classify every row as supported, limited, unavailable or unverified. Identify th
 **Teaching point:** report what the tool actually demonstrated, not what its marketing description implies.
 
 
-## 9. QA and release status
+## 10. QA and release status
 
 **Checks performed during drafting**
 - Tool coverage is separated from protocol capability.

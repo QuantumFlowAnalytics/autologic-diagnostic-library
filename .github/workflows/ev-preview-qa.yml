@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - ev-diagnostics-foundation
+      - ev-integration-review-clean-2026-12-17
+    paths:
+      - "ev-diagnostics/**"
+      - "scripts/ev-preview-qa.mjs"
+      - "scripts/ev-browser-qa.mjs"
+      - ".github/workflows/ev-preview-qa.yml"
+  pull_request:
+    branches:
+      - main
     paths:
       - "ev-diagnostics/**"
       - "scripts/ev-preview-qa.mjs"

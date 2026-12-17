@@ -95,9 +95,10 @@ Do not run active tests or routines merely because a scan tool exposes a button.
 ## 8. Source register
 
 - **S1 — ISO 14229-1:2026, Road vehicles — Unified diagnostic services (UDS):** diagnostic application services; does not define every OEM DID, scaling rule, routine or security policy. https://www.iso.org/standard/87962.html
-- **S2 — ISO 13400 series, Road vehicles — Diagnostic communication over Internet Protocol (DoIP):** IP-based diagnostic communication; implementation and vehicle support are specific. https://www.iso.org/standard/57317.html
-- **S3 — UK NOS IMIEV05:** powertrain and ancillary diagnosis; reinforces the need for competence and vehicle-specific technical information. https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems
-- **S4 — HSE, Electric and hybrid vehicles:** manufacturer-specific information and safe work controls. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
+- **S2 — ISO 13400-2:2025, Road vehicles — Diagnostic communication over Internet Protocol (DoIP) — Part 2: Transport protocol and network layer services:** DoIP transport/network-layer requirements, including IP, TCP/UDP, vehicle discovery and gateway routing. ISO lists the 2025 edition as published and “to be revised”, with ISO/CD 13400-2 Edition 4 under development; recheck at release. https://www.iso.org/standard/13400-2
+- **S3 — ISO 13400-4:2016, DoIP — Part 4: Ethernet-based high-speed data link connector:** connector contact allocation and electrical requirements only; ISO records the edition as reviewed and confirmed in October 2026. It is not the DoIP transport/network-layer protocol. https://www.iso.org/standard/57317.html
+- **S4 — UK NOS IMIEV05:** powertrain and ancillary diagnosis; reinforces the need for competence and vehicle-specific technical information. https://www.ukstandards.org.uk/en/nos-finder/IMIEV05/diagnose-and-rectify-faults-in-an-electric-vehicle-powertrain-and-ancillary-systems
+- **S5 — HSE, Electric and hybrid vehicles:** manufacturer-specific information and safe work controls. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 
 
 ## 9. Synthetic tool-coverage assessment — communication is not capability

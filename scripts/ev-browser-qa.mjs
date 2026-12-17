@@ -70,6 +70,7 @@ try {
       if(i===0 && !(await page.locator("#feedback").innerText()).includes("Review the evidence")) throw new Error("Incorrect-answer feedback missing");
       if(i<answers.length-1) await page.locator("#next").click();
     }
+    await page.locator("#next").click();
     if(!(await page.locator("body").innerText()).includes("Your result: 5 / 6")) throw new Error("Expected 5/6 score");
     await page.locator("#again").click();
     if(!(await page.locator("body").innerText()).includes("SCENARIO 1 OF 6")) throw new Error("Reset failed");

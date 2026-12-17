@@ -280,7 +280,7 @@ The revised PDF is a 99-page, approximately 33,500-word development proof. It us
 
 ### Case-study and interactive learning corrections
 - All six synthetic case studies now state a learning objective, evidence supplied, evidence limitations, required vehicle-specific source, competence boundary and stop/escalate condition.
-- The interactive Case Lab now contains six scenarios, including battery-temperature-channel plausibility and DC–DC wake/enable-state reasoning. Each scenario displays its own learning objective, required source, competence boundary and stop/escalate condition.
+- The interactive Case Lab now contains six scenarios, including battery-temperature-channel plausibility and DC–DC wake/enable-state reasoning. Each scenario displays its own learning objective, supplied evidence, evidence limitations, required source, competence boundary and stop/escalate condition.
 - The static QA script now checks those six case-study blocks and six interactive scenarios.
 - The Chromium browser test now exercises all six scenarios, checks the visible safety/evidence fields, verifies incorrect-answer feedback, checks a 5/6 sample score and confirms reset behaviour.
 

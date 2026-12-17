@@ -133,7 +133,7 @@ Only appropriately trained and authorised personnel should undertake HV tasks us
 - **S5 — HSE: Electric and hybrid vehicles:** UK workplace safety and HV work boundaries. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 - **S6 — ISO 14229-1:2026:** diagnostic communication services for reading vehicle identification, real-time data and diagnostic information, among other functions; it does not define every OEM implementation. https://www.iso.org/standard/87962.html
 
-## 10. QA and release status
+## 12. QA and release status
 
 **Checks performed during drafting**
 

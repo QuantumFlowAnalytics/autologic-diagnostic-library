@@ -199,7 +199,7 @@ Keep “not tested”, “not attempted”, “no response”, “rejected” an
 **Outstanding before customer publication**
 
 - Add a reviewed network-layer visual with CAN/CAN FD/Ethernet/UDS/DoIP boundaries.
-- Add synthetic scan examples showing primary versus secondary communication DTCs.
+- Verify the existing Section 10 synthetic scan example and Section 11 layer map against the evidence-classification rules in Section 12A.
 - Verify vehicle-specific network examples against permitted OEM service information.
 - Technical review of security and diagnostic-access wording.
 

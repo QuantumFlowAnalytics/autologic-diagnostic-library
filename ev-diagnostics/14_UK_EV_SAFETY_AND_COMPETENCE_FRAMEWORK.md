@@ -102,7 +102,7 @@ This is a curriculum relevance map, not an equivalence claim. The modules do not
 
 **Scope conclusion:** the six NOS entries cover electrically propelled vehicles more broadly than this programme's first-release BEV learning scope. Their inclusion provides UK competence context; it does not make the course a complete HEV, PHEV, FCEV or emergency-response programme.
 
-## 7. QA and release status
+## 8. QA and release status
 
 **Checks performed during drafting**
 - Six distinct UK NOS activity areas are separated, including IMIEV02a first response and IMIEV02b unstable-HV management.

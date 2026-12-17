@@ -133,27 +133,6 @@ Only appropriately trained and authorised personnel should undertake HV tasks us
 - **S5 — HSE: Electric and hybrid vehicles:** UK workplace safety and HV work boundaries. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 - **S6 — ISO 14229-1:2026:** diagnostic communication services for reading vehicle identification, real-time data and diagnostic information, among other functions; it does not define every OEM implementation. https://www.iso.org/standard/87962.html
 
-## 12. QA and release status
-
-**Checks performed during drafting**
-
-- Inverter, motor and reduction-drive functions are distinguished.
-- Regenerative braking limits are treated as multi-system dependencies.
-- Motor topology and position feedback are not assumed universal.
-- Diagnostic evidence separates battery limits, inverter state, motor feedback, thermal conditions and mechanical noise.
-- No generic HV test, inverter opening, capacitor discharge or motor phase test is supplied.
-- ISO 14229 is treated as diagnostic communication services, not a complete OEM diagnostic database.
-
-**Outstanding before customer publication**
-
-- Add selected OEM architecture examples with traceable, permitted service information.
-- Add an interactive torque-limit diagnostic exercise using explicitly synthetic data.
-- Add original, labelled inverter/motor/EDU cutaway illustrations with careful identification of integrated assemblies.
-- Independently review any detailed test instructions against exact OEM procedures.
-
-**Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**
-
-
 ## 11. Synthetic torque-limit trace — locating the controlling constraint
 
 **Training exercise only:** all values and signals are invented. They are not OEM scaling, torque limits, performance specifications or pass/fail thresholds.
@@ -180,3 +159,23 @@ Only appropriately trained and authorised personnel should undertake HV tasks us
 State what is observed, what is inferred and what remains unproven. Then list the BMS and vehicle-context channels required to investigate the origin of the power limit.
 
 **Teaching point:** trace the torque request through vehicle permission to inverter-reported delivery. Do not jump directly from reduced acceleration to an inverter verdict.
+
+## 12. QA and release status
+
+**Checks performed during drafting**
+
+- Inverter, motor and reduction-drive functions are distinguished.
+- Regenerative braking limits are treated as multi-system dependencies.
+- Motor topology and position feedback are not assumed universal.
+- Diagnostic evidence separates battery limits, inverter state, motor feedback, thermal conditions and mechanical noise.
+- No generic HV test, inverter opening, capacitor discharge or motor phase test is supplied.
+- ISO 14229 is treated as diagnostic communication services, not a complete OEM diagnostic database.
+
+**Outstanding before customer publication**
+
+- Add selected OEM architecture examples with traceable, permitted service information.
+- Add an interactive torque-limit diagnostic exercise using explicitly synthetic data.
+- Add original, labelled inverter/motor/EDU cutaway illustrations with careful identification of integrated assemblies.
+- Independently review any detailed test instructions against exact OEM procedures.
+
+**Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**

@@ -212,12 +212,12 @@ Identify the next three data items needed to explain the DC permitted-power valu
 - Diagnostic branches begin with vehicle and EVSE evidence, not premature component replacement.
 - Battery limits, SoC, temperature, session logs and charge power are included as context.
 - EU regulatory dates are not represented as UK legal requirements.
+- The AC/DC comparison is explicitly labelled as synthetic training data, not an OEM limit or expected charging-rate reference.
 - No generic live charging, HV isolation, probing or repair sequence is supplied.
 
 **Outstanding before customer publication**
 
 - Verify charging-system test details against OEM procedures for selected vehicle examples.
-- Add a clearly labelled synthetic AC/DC session data exercise with plausible but non-OEM-specific data.
 - Add an interactive fault-path selector that asks for AC/DC, symptom and session stage without implying a component verdict.
 - Independently review all charging safety and regulatory statements before release.
 

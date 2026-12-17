@@ -2,7 +2,7 @@
 
 **Project:** AutoLogic Academy BEV Diagnostics  
 **Register status:** Consolidated development register — verify all entries again at release.  
-**Last checked:** 11 December 2026  
+**Last checked:** 17 December 2026 (targeted official-source recheck; see verification record below)  
 **Important:** A source is only authority for its stated scope. A research paper or generic standard does not replace exact OEM service information.
 
 ## A. UK safety and occupational competence

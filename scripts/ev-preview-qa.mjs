@@ -79,7 +79,19 @@ for (const asset of required.filter(p => p.endsWith(".svg"))) {
 }
 const cases = fs.readFileSync(path.join(root, "09_DIAGNOSTIC_CASE_STUDIES.md"), "utf8");
 const caseCount = (cases.match(/^## Case [1-6] —/gm) || []).length;
-if (caseCount < 6) failures.push("Expected at least six numbered synthetic case studies; found " + caseCount);
+if (caseCount !== 6) failures.push("Expected exactly six numbered synthetic case studies; found " + caseCount);
+const boundaryCount = (cases.match(/^### Exercise boundary and evidence requirements$/gm) || []).length;
+if (boundaryCount !== 6) failures.push("Every case must have an exercise-boundary block; found " + boundaryCount);
+for (const field of ["**Learning objective:**", "**Evidence supplied:**", "**Evidence limitations:**", "**Required source:**", "**Competence boundary:**", "**Stop/escalate condition:**"]) {
+  const fieldCount = cases.split(field).length - 1;
+  if (fieldCount !== 6) failures.push("Expected six case-study fields for " + field + "; found " + fieldCount);
+}
+const caseLab = fs.readFileSync(path.join(root, "case-lab.html"), "utf8");
+const interactiveCaseCount = (caseLab.match(/\{title:"Case [1-6]/g) || []).length;
+if (interactiveCaseCount !== 6) failures.push("Interactive case lab must contain six scenarios; found " + interactiveCaseCount);
+for (const label of ["Learning objective:", "Required source:", "Competence boundary:", "Stop / escalate:"]) {
+  if (!caseLab.includes(label)) failures.push("Interactive case lab is missing displayed field: " + label);
+}
 if (!cases.includes("All six cases are deliberately synthetic")) failures.push("Case-study source/data integrity statement missing");
 const safety = fs.readFileSync(path.join(root, "14_UK_EV_SAFETY_AND_COMPETENCE_FRAMEWORK.md"), "utf8");
 const sourceRegister = fs.readFileSync(path.join(root, "SOURCE_REGISTER.md"), "utf8");

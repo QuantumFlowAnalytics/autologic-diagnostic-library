@@ -89,7 +89,7 @@ for (const field of ["**Learning objective:**", "**Evidence supplied:**", "**Evi
 const caseLab = fs.readFileSync(path.join(root, "case-lab.html"), "utf8");
 const interactiveCaseCount = (caseLab.match(/\{title:"Case [1-6]/g) || []).length;
 if (interactiveCaseCount !== 6) failures.push("Interactive case lab must contain six scenarios; found " + interactiveCaseCount);
-for (const label of ["Learning objective:", "Required source:", "Competence boundary:", "Stop / escalate:"]) {
+for (const label of ["Learning objective:", "Evidence supplied:", "Evidence limitations:", "Required source:", "Competence boundary:", "Stop / escalate:"]) {
   if (!caseLab.includes(label)) failures.push("Interactive case lab is missing displayed field: " + label);
 }
 if (!cases.includes("All six cases are deliberately synthetic")) failures.push("Case-study source/data integrity statement missing");

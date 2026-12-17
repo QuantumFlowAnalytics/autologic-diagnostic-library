@@ -172,29 +172,6 @@ For vehicle-side HV work, use the exact OEM service information, approved equipm
 - **S4 — HSE: Electric and hybrid vehicles:** UK workplace safety guidance. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 - **S5 — APC UK: Power electronics onboard electric vehicles:** OBC, inverter and DC-DC roles. https://www.apcuk.co.uk/wp-content/uploads/2023/02/Power-Electronics-Value-Chain-Insight-report.pdf
 
-## 12. QA and release status
-
-**Checks performed during drafting**
-
-- AC and DC energy-conversion paths are distinguished.
-- OBC role is not incorrectly assigned to the DC rapid charger path.
-- EV-to-EVSE communication is distinguished from internal vehicle networking.
-- The session stages are clearly marked conceptual.
-- Diagnostic branches begin with vehicle and EVSE evidence, not premature component replacement.
-- Battery limits, SoC, temperature, session logs and charge power are included as context.
-- EU regulatory dates are not represented as UK legal requirements.
-- No generic live charging, HV isolation, probing or repair sequence is supplied.
-
-**Outstanding before customer publication**
-
-- Verify charging-system test details against OEM procedures for selected vehicle examples.
-- Add a clearly labelled synthetic AC/DC session data exercise with plausible but non-OEM-specific data.
-- Add an interactive fault-path selector that asks for AC/DC, symptom and session stage without implying a component verdict.
-- Independently review all charging safety and regulatory statements before release.
-
-**Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**
-
-
 ## 11. Synthetic session comparison — AC versus DC
 
 **Training exercise only:** the vehicle, EVSE records and values below are invented. They are not specifications, expected charging rates or diagnostic limits for any production vehicle.
@@ -223,3 +200,25 @@ For vehicle-side HV work, use the exact OEM service information, approved equipm
 Identify the next three data items needed to explain the DC permitted-power value. A strong answer would seek the exact vehicle's BMS charge limit definition, temperature-conditioning state and the relevant OEM charging curve/conditions. Do not invent a universal temperature or SoC threshold.
 
 **Teaching point:** session power is the result of interacting EVSE, vehicle, battery and environmental constraints. A low value is a symptom to explain, not a component diagnosis.
+
+## 12. QA and release status
+
+**Checks performed during drafting**
+
+- AC and DC energy-conversion paths are distinguished.
+- OBC role is not incorrectly assigned to the DC rapid charger path.
+- EV-to-EVSE communication is distinguished from internal vehicle networking.
+- The session stages are clearly marked conceptual.
+- Diagnostic branches begin with vehicle and EVSE evidence, not premature component replacement.
+- Battery limits, SoC, temperature, session logs and charge power are included as context.
+- EU regulatory dates are not represented as UK legal requirements.
+- No generic live charging, HV isolation, probing or repair sequence is supplied.
+
+**Outstanding before customer publication**
+
+- Verify charging-system test details against OEM procedures for selected vehicle examples.
+- Add a clearly labelled synthetic AC/DC session data exercise with plausible but non-OEM-specific data.
+- Add an interactive fault-path selector that asks for AC/DC, symptom and session stage without implying a component verdict.
+- Independently review all charging safety and regulatory statements before release.
+
+**Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**

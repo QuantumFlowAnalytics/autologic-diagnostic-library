@@ -13,8 +13,8 @@ The UK National Occupational Standards (NOS) separate several activities:
 - **IMIEV04:** isolate and re-energise HV systems. This is a distinct competence with vehicle assessment, risk assessment, PPE, work-area control, manufacturer procedure, test equipment and records. [S2]
 - **IMIEV05:** diagnose and rectify faults in EV powertrain and ancillary systems, excluding the HV battery, which is covered separately. [S3]
 - **IMIEV10:** diagnose, test and rectify faults in EV HV batteries, including determining battery condition. [S4]
-- **IMIEV02a:** provide a first response to a broken-down or accident-damaged EV where HV and/or LV systems may be damaged. This is a distinct first-response competence. [S5]
-- **IMIEV02b:** manage unstable HV systems. This is a separate competence for vehicles with HV damage that are showing signs of instability or potential instability; it is not ordinary diagnostic work. [S6]
+- **IMIEV02a:** provide a first response to a broken-down or accident-damaged EV where HV and/or LV systems may be damaged. This is a distinct first-response competence; the standard does not confer competence to maintain, service or repair HV systems. [S5]
+- **IMIEV02b:** manage unstable HV systems. This is a separate competence for vehicles with HV damage that are showing signs of instability or potential instability; the standard does not confer competence to maintain, service or repair HV systems, and this is not ordinary diagnostic work. [S6]
 
 The standards are task-specific. One must not infer that holding one competence automatically authorises all other EV/HV tasks.
 
@@ -26,8 +26,8 @@ The standards are task-specific. One must not infer that holding one competence 
 | HV isolation / re-energisation | IMIEV04 | Why isolation is a distinct competence; importance of OEM instructions, risk assessment, equipment and records | A generic isolation sequence or proof that a vehicle is safe |
 | Powertrain and HV ancillary diagnosis/rectification | IMIEV05 | System architecture, evidence interpretation, fault hypotheses and diagnostic principles | Automatic authority to work on every HV component |
 | HV battery diagnosis, testing and rectification | IMIEV10 | Battery system concepts, diagnostic evidence and limits of generic data | Authority to open, test, repair or handle an HV pack |
-| First response to broken-down / accident-damaged EV | IMIEV02a | Recognition of a distinct first-response risk-assessment and escalation role | A generic recovery, movement, isolation or repair procedure |
-| Unstable HV system management | IMIEV02b | Recognition that an unstable HV-damaged vehicle requires a distinct emergency response and escalation | A generic battery-fire, damaged-pack or rescue procedure |
+| First response to broken-down / accident-damaged EV | IMIEV02a | Recognition of a distinct first-response risk-assessment and escalation role | HV repair authority or a generic recovery, movement, isolation or repair procedure |
+| Unstable HV system management | IMIEV02b | Recognition that an unstable HV-damaged vehicle requires a distinct emergency response and escalation | HV repair authority or a generic battery-fire, damaged-pack or rescue procedure |
 
 This matrix is an educational orientation aid, not a legal determination of an individual's competence. Employers must assess the actual task, training, experience, authorisation, equipment and working environment.
 

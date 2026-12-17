@@ -47,7 +47,7 @@ The OBC's AC conversion stage is not the principal conversion path during DC cha
 
 ISO 15118 is not a general standard for internal ECU-to-ECU communication throughout the vehicle. It concerns EV-to-EVSE communication. The existence of a standard does not mean every vehicle/charger pair implements every optional feature or protocol generation.
 
-**Current regulatory context:** EU Delegated Regulation 2025/656 sets interoperability references for publicly accessible charging points installed or renovated from specified dates, including ISO 15118 editions. This is EU regulatory context; do not present it as a blanket statement of UK law or as proof that a particular UK charger/vehicle supports every function.
+**Current regulatory context (checked 17 December 2026):** Commission Delegated Regulation (EU) 2025/656 amends the EU Alternative Fuels Infrastructure Regulation. For publicly accessible AC/DC recharging points, the listed EN ISO 15118-1 to -5 requirements apply to points installed or renovated from 8 January 2026; EN ISO 15118-20:2022 is specified for points installed or renovated from 1 January 2027. The Regulation also specifies requirements for certain private Mode 2, Mode 3 and Mode 4 recharging points from 1 January 2027. These are EU interoperability provisions with defined scope and transition dates. They are not a blanket statement of UK law, do not make every existing charger ISO 15118-20 capable, and do not prove that a particular vehicle/EVSE pair supports every optional feature. Check the applicable legal text and jurisdiction before making a compliance claim.
 
 ## 4. Charging session stages — conceptual only
 

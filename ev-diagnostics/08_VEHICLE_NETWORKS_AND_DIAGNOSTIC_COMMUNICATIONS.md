@@ -172,6 +172,19 @@ The following conceptual sequence is a diagnostic reasoning aid, not a physical 
 
 A successful result at one layer does not prove the next layer is available. For example, an ECU may respond to identification while a requested DID is unsupported or access-restricted.
 
+
+## 12A. Evidence classification for communication results
+
+Record the observed layer and outcome separately. For example:
+- **Physical/network path not established:** the tester did not demonstrate a working route to the target ECU. This does not, by itself, identify the cause.
+- **ECU identified:** the ECU responded sufficiently for identification; this does not prove that all diagnostic services or data are available.
+- **Service unavailable/rejected:** the requested diagnostic service was not completed. Check ECU support, session, addressing, timing, prerequisites and authorisation before assigning cause.
+- **Data item unavailable:** the requested DID or parameter was not returned; its definition and support must be checked for the exact ECU/software.
+- **Access restricted:** the ECU/tool reported an access or authorisation restriction. Do not describe this as a physical network fault.
+- **Confirmed unsupported:** use only when applicable OEM or tool-provider documentation establishes non-support for the exact configuration.
+
+Keep “not tested”, “not attempted”, “no response”, “rejected” and “confirmed unsupported” distinct in reports. They describe different evidence states.
+
 ## 12. QA and release status
 
 **Checks performed during drafting**

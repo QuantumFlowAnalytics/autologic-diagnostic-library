@@ -50,7 +50,7 @@ A scan tool may therefore support the UDS protocol but still lack:
 
 ## 4. DoIP — diagnostics over IP
 
-ISO 13400 defines diagnostic communication over Internet Protocol (DoIP). It enables diagnostic messages to be transported over IP/Ethernet in supported vehicle architectures. It is not a synonym for all automotive Ethernet traffic and does not mean all vehicle communications use IP.
+ISO 13400 defines diagnostic communication over Internet Protocol (DoIP), but the individual parts have different scopes. ISO 13400-2:2025 specifies DoIP transport and network-layer services, including secured and unsecured IP communication using TCP/UDP, vehicle discovery and routing through the vehicle gateway. ISO 13400-4:2016 specifies the Ethernet-based high-speed diagnostic connector and its electrical/contact requirements; it is not the DoIP transport protocol. Neither standard means that all vehicle communications use IP, nor proves that a particular vehicle supports DoIP. ISO lists Part 2:2025 as published but to be revised, with a replacement project under development; recheck the edition at publication.
 
 DoIP availability depends on the vehicle, gateway, connector, network and diagnostic tool. The existence of an Ethernet connector or an Ethernet-capable VCI does not prove that a particular ECU supports the required DoIP route.
 
@@ -114,7 +114,8 @@ This module does not provide security bypasses, seed/key algorithms, credential 
 
 - **S1 — ISO 11898-1:2024:** CAN data-link layer and physical coding sublayer; frame-format options. https://www.iso.org/standard/86384.html
 - **S2 — ISO 14229-1:2026:** UDS diagnostic communication services and application-layer scope. https://www.iso.org/standard/87962.html
-- **S3 — ISO 13400-4:2016:** Ethernet-based high-speed diagnostic data-link connector; confirmed current following 2026 review. https://www.iso.org/standard/57317.html
+- **S3 — ISO 13400-2:2025:** DoIP transport protocol and network-layer services; published June 2025. ISO currently marks it as to be revised and lists a replacement project under development. https://www.iso.org/standard/13400-2
+- **S4 — ISO 13400-4:2016:** Ethernet-based high-speed diagnostic connector requirements only; reviewed and confirmed by ISO in October 2026. https://www.iso.org/standard/57317.html
 - **S4 — ITU-T X.1381 (2023):** security guidance for Ethernet-based in-vehicle networks; describes UDS over DoIP/IP transport. https://www.itu.int/rec/T-REC-X.1381-202303-I
 - **S5 — CAN in Automation, CAN Dictionary v1.3 (2026):** CAN, CAN FD, CAN XL and higher-layer protocol context. https://www.can-cia.org/fileadmin/cia/documents/brochures/can_dictionary_v13_2026.pdf
 

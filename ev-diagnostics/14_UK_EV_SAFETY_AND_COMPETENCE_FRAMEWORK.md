@@ -10,7 +10,7 @@
 
 The UK National Occupational Standards (NOS) separate several activities:
 - **IMIEV01 (Version 4; current listing; indicative review 2027):** non-HV operations on, near or with an EV. Approved 2024. The standard explicitly states that it does not deem a person competent to maintain, service or repair HV systems or components. [S1]
-- **IMIEV04 (Version 4; current listing; indicative review 2027):** isolate and re-energise HV systems. Approved 2024. This is a distinct competence with vehicle assessment, risk assessment, PPE, work-area control, manufacturer procedure, test equipment and records. [S2]
+- **IMIEV04 (Version 4; current listing; indicative review 2027):** isolate and re-energise HV systems. Approved 2024. This is a distinct competence involving vehicle information, dynamic risk assessment, identification of HV components, appropriate PPE, work-area controls and following the manufacturer's isolation and re-energisation procedures. [S2]
 - **IMIEV05 (Version 3; current listing; indicative review 2027):** diagnose and rectify faults in EV powertrain and ancillary systems, excluding the HV battery, which is covered separately. Approved 2024. [S3]
 - **IMIEV10 (Version 1; current listing; indicative review 2027):** diagnose, test and rectify faults in EV HV batteries, including determining battery condition. Approved 2024. [S4]
 - **IMIEV02a (Version 4; current listing; indicative review 2027):** provide a first response to a broken-down or accident-damaged EV where HV and/or LV systems may be damaged. Approved 2024. This is a distinct first-response competence; the standard does not confer competence to maintain, service or repair HV systems. [S5]
@@ -23,7 +23,7 @@ The standards are task-specific. One must not infer that holding one competence 
 | Activity | Relevant UK NOS reference | What this resource may teach | What it must not imply |
 |---|---|---|---|
 | Non-HV work around an EV | IMIEV01 | Hazard awareness, vehicle identification, escalation and protection against damaging HV components | Authority to maintain, service or repair HV systems |
-| HV isolation / re-energisation | IMIEV04 | Why isolation is a distinct competence; importance of OEM instructions, risk assessment, equipment and records | A generic isolation sequence or proof that a vehicle is safe |
+| HV isolation / re-energisation | IMIEV04 | Why isolation is a distinct competence; importance of OEM instructions, dynamic risk assessment, appropriate PPE, work-area controls and suitable equipment | A generic isolation sequence or proof that a vehicle is safe |
 | Powertrain and HV ancillary diagnosis/rectification | IMIEV05 | System architecture, evidence interpretation, fault hypotheses and diagnostic principles | Automatic authority to work on every HV component |
 | HV battery diagnosis, testing and rectification | IMIEV10 | Battery system concepts, diagnostic evidence and limits of generic data | Authority to open, test, repair or handle an HV pack |
 | First response to broken-down / accident-damaged EV | IMIEV02a | Recognition of a distinct first-response risk-assessment and escalation role | HV repair authority or a generic recovery, movement, isolation or repair procedure |

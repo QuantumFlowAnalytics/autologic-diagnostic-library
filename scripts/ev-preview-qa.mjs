@@ -97,14 +97,14 @@ const safety = fs.readFileSync(path.join(root, "14_UK_EV_SAFETY_AND_COMPETENCE_F
 const sourceRegister = fs.readFileSync(path.join(root, "SOURCE_REGISTER.md"), "utf8");
 // Source traceability gate: local source identifiers must be unique within each module,
 // and master-register identifiers must be unique across the consolidated register.
-const moduleFiles = fs.readdirSync(root).filter(name => /^\\d{2}_.*\\.md$/.test(name));
+const moduleFiles = fs.readdirSync(root).filter(name => /^\d{2}_.*\.md$/.test(name));
 for (const file of moduleFiles) {
   const content = fs.readFileSync(path.join(root, file), "utf8");
-  const sourceIds = [...content.matchAll(/^\\s*-\\s*\\*\\*([A-Z][A-Z0-9-]*\\d+[a-z]?)\\s+—/gm)].map(m => m[1]);
+  const sourceIds = [...content.matchAll(/^\s*-\s*\*\*([A-Z][A-Z0-9-]*\d+[a-z]?)\s+—/gm)].map(m => m[1]);
   const duplicates = sourceIds.filter((id, i) => sourceIds.indexOf(id) !== i);
   if (duplicates.length) failures.push(file + ": duplicate source identifiers: " + [...new Set(duplicates)].join(", "));
 }
-const masterIds = [...sourceRegister.matchAll(/^\\|\\s*([A-Z]{2,4}-\\d+[a-z]?)\\s*\\|/gm)].map(m => m[1]);
+const masterIds = [...sourceRegister.matchAll(/^\|\s*([A-Z]{2,4}-\d+[a-z]?)\s*\|/gm)].map(m => m[1]);
 const duplicateMasterIds = masterIds.filter((id, i) => masterIds.indexOf(id) !== i);
 if (duplicateMasterIds.length) failures.push("SOURCE_REGISTER.md: duplicate master identifiers: " + [...new Set(duplicateMasterIds)].join(", "));
 for (const source of ["ISO 11898-1:2024", "ITU-T Recommendation X.1381", "RES-04", "RES-05"]) {

@@ -62,7 +62,7 @@ try {
     const answers=[0,1,1,1,2,1];
     for(let i=0;i<answers.length;i++){
       const boundary=await page.locator("#case .warning").innerText();
-      for(const label of ["Learning objective:","Required source:","Competence boundary:","Stop / escalate:"]) if(!boundary.includes(label)) throw new Error("Scenario "+(i+1)+" missing "+label);
+      for(const label of ["Learning objective:","Evidence supplied:","Evidence limitations:","Required source:","Competence boundary:","Stop / escalate:"]) if(!boundary.includes(label)) throw new Error("Scenario "+(i+1)+" missing "+label);
       if(i===0 && !(await page.locator("#case").innerText()).includes("Case 1")) throw new Error("Case 1 did not render");
       if(i===4 && !(await page.locator("#case").innerText()).includes("Case 5")) throw new Error("Case 5 did not render");
       if(i===5 && !(await page.locator("#case").innerText()).includes("Case 6")) throw new Error("Case 6 did not render");

@@ -2,7 +2,15 @@ name: Build EV Diagnostics PDF review proof — illustrated isolated development
 on:
   workflow_dispatch:
   push:
-    branches: [ev-diagnostics-foundation]
+    branches:
+      - ev-diagnostics-foundation
+      - ev-integration-review-clean-2026-12-17
+    paths:
+      - 'ev-diagnostics/**'
+      - 'scripts/build_ev_diagnostics_pdf.py'
+      - '.github/workflows/ev-pdf-proof.yml'
+  pull_request:
+    branches: [main]
     paths:
       - 'ev-diagnostics/**'
       - 'scripts/build_ev_diagnostics_pdf.py'
@@ -15,8 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ev-diagnostics-foundation
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

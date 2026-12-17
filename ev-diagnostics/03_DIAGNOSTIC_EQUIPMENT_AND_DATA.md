@@ -45,6 +45,18 @@ Before using a tool, record:
 
 A tool coverage claim should be verified against the tool manufacturer's current coverage list and, where possible, the exact vehicle/ECU. Do not generalise from a different model year or a visually similar vehicle.
 
+
+## 3A. Report capability using evidence-based terms
+
+When documenting tool results, distinguish:
+- **Demonstrated:** the exact function returned the expected result on the identified vehicle/ECU in the recorded session.
+- **Partial:** some data or operations were available, but the required function was incomplete.
+- **Unavailable in this session:** the function could not be obtained under the tested conditions; this is not proof of permanent product-level non-support.
+- **Unsupported — confirmed:** the tool manufacturer explicitly excludes that exact vehicle/ECU/function combination for the stated version and licence.
+- **Unverified:** no adequate evidence has been obtained.
+
+A missing menu item, timeout, rejected request or security restriction must not automatically be reported as “not supported”. Record the observed behaviour, conditions and source. This terminology is expanded in Module 15.
+
 ## 4. Data interpretation discipline
 
 ### DTCs

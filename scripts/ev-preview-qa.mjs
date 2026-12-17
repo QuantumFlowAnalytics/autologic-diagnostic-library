@@ -97,14 +97,24 @@ const safety = fs.readFileSync(path.join(root, "14_UK_EV_SAFETY_AND_COMPETENCE_F
 const sourceRegister = fs.readFileSync(path.join(root, "SOURCE_REGISTER.md"), "utf8");
 // Source traceability gate: local source identifiers must be unique within each module,
 // and master-register identifiers must be unique across the consolidated register.
-const moduleFiles = fs.readdirSync(root).filter(name => /^\d{2}_.*\.md$/.test(name));
+const moduleFilePattern = /^\d{2}_.*\.md$/;
+const sourceLinePattern = /^\s*-\s*\*\*([A-Z][A-Z0-9-]*\d+[a-z]?)\s+—/;
+for (const [sample, expected] of [["- **S1 — Example**", "S1"], ["- **UK-01 — Example**", "UK-01"], ["- **STD-02a — Example**", "STD-02a"], ["- **RES-05 — Example**", "RES-05"]]) {
+  if (sample.match(sourceLinePattern)?.[1] !== expected) failures.push("Source-line identifier parser regression: " + expected);
+}
+const moduleFiles = fs.readdirSync(root).filter(name => moduleFilePattern.test(name));
 for (const file of moduleFiles) {
   const content = fs.readFileSync(path.join(root, file), "utf8");
-  const sourceIds = [...content.matchAll(/^\s*-\s*\*\*([A-Z][A-Z0-9-]*\d+[a-z]?)\s+—/gm)].map(m => m[1]);
+  const sourceIds = [...content.matchAll(new RegExp(sourceLinePattern.source, "gm"))].map(m => m[1]);
   const duplicates = sourceIds.filter((id, i) => sourceIds.indexOf(id) !== i);
   if (duplicates.length) failures.push(file + ": duplicate source identifiers: " + [...new Set(duplicates)].join(", "));
 }
-const masterIds = [...sourceRegister.matchAll(/^\|\s*([A-Z]{2,4}-\d+[a-z]?)\s*\|/gm)].map(m => m[1]);
+const masterIdPattern = /^\|\s*([A-Z]{2,4}-\d+[a-z]?)\s*\|/;
+for (const [sample, expected] of [["| UK-01 |", "UK-01"], ["| STD-06 |", "STD-06"], ["| STD-02a |", "STD-02a"], ["| RES-05 |", "RES-05"]]) {
+  if (sample.match(masterIdPattern)?.[1] !== expected) failures.push("Master-register identifier parser regression: " + expected);
+}
+const masterIds = [...sourceRegister.matchAll(new RegExp(masterIdPattern.source, "gm"))].map(m => m[1]);
+if (!masterIds.length) failures.push("SOURCE_REGISTER.md: no master identifiers were parsed");
 const duplicateMasterIds = masterIds.filter((id, i) => masterIds.indexOf(id) !== i);
 if (duplicateMasterIds.length) failures.push("SOURCE_REGISTER.md: duplicate master identifiers: " + [...new Set(duplicateMasterIds)].join(", "));
 for (const source of ["ISO 11898-1:2024", "ITU-T Recommendation X.1381", "RES-04", "RES-05"]) {

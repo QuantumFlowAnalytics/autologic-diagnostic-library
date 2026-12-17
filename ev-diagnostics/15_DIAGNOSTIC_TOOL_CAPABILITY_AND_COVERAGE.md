@@ -49,6 +49,21 @@ Use this matrix before selecting equipment for a specific job. It is intentional
 | OEM protected functions | Approved authorisation route and subscription | Supported / limited / not supported / unverified |
 | Data export | Raw values, units, timestamps, DTC status and report format | Supported / limited / not supported / unverified |
 
+
+## 3A. Classification rules — do not overstate a test result
+
+Use these terms consistently in the matrix and in customer-facing reports:
+
+| Classification | Meaning | Evidence required |
+|---|---|---|
+| **Supported — demonstrated** | The exact function worked on the identified vehicle/ECU during the recorded session. | Session record showing vehicle/ECU identity, tool/software/VCI versions, function and returned result. |
+| **Limited — partial** | Some part of the function worked, but required data, definition, status or operation was missing or incomplete. | Exact successful and missing elements recorded separately. |
+| **Unavailable in this session** | The function or data was not exposed or could not be obtained in the tested session. | Record the observed menu, response or access limitation and test conditions. This does not prove the tool can never support it. |
+| **Unsupported — confirmed** | The tool provider explicitly excludes the exact vehicle/ECU/function combination for the stated software and licence configuration. | Current manufacturer coverage document or written technical-support confirmation, with date and version. |
+| **Unverified** | There is insufficient evidence to classify capability. | State what has not been checked; do not infer support or non-support. |
+
+**Important distinction:** a function absent from a menu, a failed request, a timeout or a security restriction normally establishes only that it was unavailable in that session. It does not establish confirmed product-level non-support. Likewise, a successful ECU identification demonstrates communication and identification only; it does not prove access to every DTC, DID, routine or protected service.
+
 ## 4. Evidence hierarchy for tool claims
 
 Prioritise evidence in this order:

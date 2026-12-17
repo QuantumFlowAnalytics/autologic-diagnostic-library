@@ -46,6 +46,14 @@
 ### Next evidence to obtain
 Compare temperature channels and thermal-management command/feedback over time using the OEM diagnostic plan. Review the exact vehicle's charging curve and battery conditioning strategy. Do not use the invented 62 kW value as a real-world threshold.
 
+### Exercise boundary and evidence requirements
+- **Learning objective:** Interpret the relationship between EVSE capability, the vehicle-reported BMS charge-power limit and actual session power without declaring a failed component.
+- **Evidence supplied:** Synthetic EVSE available power, vehicle-reported charge limit, actual session power, battery temperature range, BMS status and EVSE event log.
+- **Evidence limitations:** The values are invented; the BMS parameter definitions, sensor mapping, OEM charging curve and thermal-control response are not supplied.
+- **Required source:** Exact-variant OEM charging strategy and BMS parameter definitions, plus the EVSE session record and EVSE provider's relevant status definitions.
+- **Competence boundary:** HV-aware interpretation only. No physical intervention on the battery, charge inlet, HV system or thermal circuit is authorised by this exercise.
+- **Stop/escalate condition:** If a real vehicle shows battery damage, abnormal heating, smoke, venting, instability or coolant loss affecting HV equipment, stop routine diagnosis and follow the OEM and workplace emergency/escalation arrangements. Do not reproduce the event for training.
+
 ### Training conclusion
 **Most supported interpretation:** charging power is being constrained by the vehicle's reported battery temperature limit.  
 **Confidence:** moderate within the synthetic scenario.  
@@ -91,6 +99,14 @@ Compare temperature channels and thermal-management command/feedback over time u
 - OEM guided test for the AC charging system.
 - Comparison with a verified compatible AC supply where permitted.
 
+### Exercise boundary and evidence requirements
+- **Learning objective:** Localise an AC-only charging symptom without treating successful DC charging or a historic OBC DTC as proof of component condition.
+- **Evidence supplied:** Synthetic AC and DC session outcomes, EVSE self-test status, inlet/lock state, OBC communication and historic DTC, BMS charge permission and session logs.
+- **Evidence limitations:** No OEM DTC definition, connector/pin data, AC supply measurements, EVSE compatibility record or guided-test result is supplied.
+- **Required source:** Exact-variant OEM AC charging functional description, wiring information and guided diagnostic procedure; the EVSE manufacturer's compatibility and event information; exact DTC status/definition.
+- **Competence boundary:** Evidence interpretation and external record review only. No exposed AC/HV testing, connector dismantling or OBC intervention is authorised by this exercise.
+- **Stop/escalate condition:** If a real inlet, cable or EVSE shows heat damage, arcing, water ingress, burning odour or physical damage, do not continue charging or testing; follow the OEM, EVSE and workplace safety procedures and refer to appropriately competent personnel.
+
 ### Training conclusion
 **Most supported interpretation:** investigate the AC-specific charging path first.  
 **Confidence:** moderate for the diagnostic direction; low for any component verdict.  
@@ -135,6 +151,14 @@ Compare temperature channels and thermal-management command/feedback over time u
 - Confirmation that no primary communication or system DTC returns.
 - Check for abnormal parasitic drain if the battery becomes discharged again.
 
+### Exercise boundary and evidence requirements
+- **Learning objective:** Assess whether correlated undervoltage and communication events support a shared LV supply hypothesis while keeping network and ECU faults open.
+- **Evidence supplied:** Synthetic historic DTC timing, one undervoltage event, a weak 12 V battery test result and a single successful wake after approved LV support.
+- **Evidence limitations:** No exact battery test method/result, OEM LV acceptance criteria, voltage-drop evidence, network topology or repeated sleep/wake data is supplied.
+- **Required source:** Exact-variant OEM LV battery test criteria, supply/ground test procedure, sleep/wake sequence and network topology; battery tester instructions and complete scan records.
+- **Competence boundary:** LV/non-HV evidence review only where the exact OEM information confirms the circuit and task are outside the hazardous-voltage domain. No HV access or network probing near HV components is authorised by this exercise.
+- **Stop/escalate condition:** If damaged HV cabling/components, collision or water-ingress damage, unexpected vehicle movement or other HV hazards are suspected, stop and refer under workplace/OEM procedures. Do not treat LV support as proof that the vehicle is safe.
+
 ### Training conclusion
 **Most supported interpretation:** low-voltage supply instability is a plausible common contributor to the multiple secondary communication events.  
 **Confidence:** moderate within the synthetic scenario.  
@@ -164,6 +188,14 @@ The mismatch between requested and delivered torque is consistent with the vehic
 
 ### Next evidence to obtain
 Review the exact vehicle's cold-temperature operating strategy, battery conditioning status, BMS limits and OEM reference data. Repeat comparison only under controlled, documented conditions.
+
+### Exercise boundary and evidence requirements
+- **Learning objective:** Distinguish a reported BMS discharge-power constraint from a confirmed battery, inverter or motor defect.
+- **Evidence supplied:** Synthetic BMS discharge limit, battery temperature context, inverter status, motor feedback, torque request and permitted/actual torque relationship.
+- **Evidence limitations:** No OEM signal definitions, scaling, temperature strategy, cell-level data, event history or vehicle-specific torque-limit logic is supplied.
+- **Required source:** Exact-variant OEM BMS/VCU/inverter data definitions, cold-temperature operating strategy, torque-limit logic and relevant guided diagnostic information.
+- **Competence boundary:** HV-aware data interpretation only. No battery pack testing, exposed HV measurement, inverter/motor disconnection or physical intervention is authorised by this exercise.
+- **Stop/escalate condition:** If a real vehicle presents an HV/battery warning, physical damage, abnormal heating, smoke, venting or instability, stop routine diagnosis and follow OEM/workplace escalation. Do not reproduce a potentially unsafe operating condition.
 
 ### Training conclusion
 **Most supported interpretation:** battery discharge-power limitation is controlling available torque in this scenario.  
@@ -204,6 +236,14 @@ Review the exact vehicle's cold-temperature operating strategy, battery conditio
 ### Next evidence to obtain
 Review the OEM sensor-location map, parameter definitions, event data and prescribed plausibility test. Establish whether the reported temperature is consistent with adjacent sensors and other independent evidence using only approved procedures.
 
+### Exercise boundary and evidence requirements
+- **Learning objective:** Distinguish a sensor-plausibility hypothesis from a genuine local thermal condition and avoid dismissing a battery warning.
+- **Evidence supplied:** Synthetic relative temperature-channel behaviour, ambient/soak context, BMS limitation, thermal request, reported pump feedback and a plausibility DTC.
+- **Evidence limitations:** Sensor positions, parameter scaling, thermal gradients, actual coolant flow and OEM warning thresholds are not supplied.
+- **Required source:** Exact-variant OEM battery sensor-location map, BMS parameter/DTC definitions, thermal circuit description, control strategy and prescribed diagnostic path.
+- **Competence boundary:** HV-aware interpretation only. No pack access, live-HV testing, coolant-circuit opening or battery thermal-system intervention is authorised by this exercise.
+- **Stop/escalate condition:** For a real warning, do not reproduce the event or dismiss the highest reported temperature. If smoke, venting, abnormal heating, physical damage or instability is present, stop routine work and follow OEM/workplace emergency arrangements.
+
 ### Training conclusion
 **Most supported interpretation:** a temperature-channel plausibility issue is a leading hypothesis, but a genuine local thermal condition remains possible.  
 **Confidence:** moderate for the hypothesis; low for any component verdict.  
@@ -242,6 +282,14 @@ Review the OEM sensor-location map, parameter definitions, event data and prescr
 
 ### Next evidence to obtain
 Use the exact OEM sleep/wake and DC–DC diagnostic strategy. Record the vehicle state, LV battery test, converter request/enable/feedback and related ECU data across the specified operating sequence. Do not infer a failed converter from a single inactive status.
+
+### Exercise boundary and evidence requirements
+- **Learning objective:** Determine why a DC–DC converter status cannot be judged without confirming the vehicle's wake/enable prerequisites and LV condition.
+- **Evidence supplied:** Synthetic low 12 V state-of-charge result, converter not-enabled status during one failed READY request, an unmet wake prerequisite and one successful wake after approved LV support.
+- **Evidence limitations:** No exact OEM enable state machine, battery condition result, converter feedback definition, supply/ground measurements or repeatability data is supplied.
+- **Required source:** Exact-variant OEM DC–DC enable/wake logic, LV battery and supply criteria, wiring/power-distribution information and diagnostic data definitions.
+- **Competence boundary:** LV/non-HV data interpretation only where the OEM information confirms the task is outside the hazardous-voltage domain. No access to or probing of the converter's HV input/output is authorised by this exercise.
+- **Stop/escalate condition:** If HV damage, abnormal heating, smoke, venting, coolant loss affecting HV equipment or vehicle instability is suspected, stop routine diagnosis and follow OEM/workplace escalation. A single successful wake does not establish a safe or permanent repair.
 
 ### Training conclusion
 **Most supported interpretation:** LV supply and wake/enable conditions are the first evidence path; converter failure is not established.  

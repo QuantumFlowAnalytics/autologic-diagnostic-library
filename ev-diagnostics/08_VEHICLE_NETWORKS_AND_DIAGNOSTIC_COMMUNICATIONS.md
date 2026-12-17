@@ -116,8 +116,8 @@ This module does not provide security bypasses, seed/key algorithms, credential 
 - **S2 — ISO 14229-1:2026:** UDS diagnostic communication services and application-layer scope. https://www.iso.org/standard/87962.html
 - **S3 — ISO 13400-2:2025:** DoIP transport protocol and network-layer services; published June 2025. ISO currently marks it as to be revised and lists a replacement project under development. https://www.iso.org/standard/13400-2
 - **S4 — ISO 13400-4:2016:** Ethernet-based high-speed diagnostic connector requirements only; reviewed and confirmed by ISO in October 2026. https://www.iso.org/standard/57317.html
-- **S4 — ITU-T X.1381 (2023):** security guidance for Ethernet-based in-vehicle networks; describes UDS over DoIP/IP transport. https://www.itu.int/rec/T-REC-X.1381-202303-I
-- **S5 — CAN in Automation, CAN Dictionary v1.3 (2026):** CAN, CAN FD, CAN XL and higher-layer protocol context. https://www.can-cia.org/fileadmin/cia/documents/brochures/can_dictionary_v13_2026.pdf
+- **S5 — ITU-T X.1381 (03/2023):** security guidance for Ethernet-based in-vehicle networks; describes UDS over DoIP/IP transport. https://www.itu.int/rec/T-REC-X.1381-202303-I
+- **S6 — CAN in Automation, CAN Dictionary v1.3 (2026):** CAN, CAN FD, CAN XL and higher-layer protocol context. https://www.can-cia.org/fileadmin/cia/documents/brochures/can_dictionary_v13_2026.pdf
 
 
 ## 10. Synthetic network case — primary supply event or network fault?

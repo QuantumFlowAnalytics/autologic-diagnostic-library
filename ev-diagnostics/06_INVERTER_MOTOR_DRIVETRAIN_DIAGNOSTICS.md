@@ -170,11 +170,12 @@ State what is observed, what is inferred and what remains unproven. Then list th
 - Diagnostic evidence separates battery limits, inverter state, motor feedback, thermal conditions and mechanical noise.
 - No generic HV test, inverter opening, capacitor discharge or motor phase test is supplied.
 - ISO 14229 is treated as diagnostic communication services, not a complete OEM diagnostic database.
+- The torque-limit trace is explicitly labelled as synthetic, dimensionless training data rather than OEM scaling or a pass/fail threshold.
 
 **Outstanding before customer publication**
 
 - Add selected OEM architecture examples with traceable, permitted service information.
-- Add an interactive torque-limit diagnostic exercise using explicitly synthetic data.
+- Convert the reviewed synthetic torque-limit trace into an interactive diagnostic exercise.
 - Add original, labelled inverter/motor/EDU cutaway illustrations with careful identification of integrated assemblies.
 - Independently review any detailed test instructions against exact OEM procedures.
 

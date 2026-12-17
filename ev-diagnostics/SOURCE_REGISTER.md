@@ -23,10 +23,11 @@
 | ID | Source | Use in this programme | Authority / limitation |
 |---|---|---|---|
 | STD-01 | ISO 14229-1:2026 — Road vehicles — Unified diagnostic services (UDS) — Part 1: Application layer: https://www.iso.org/standard/87962.html | Diagnostic application-service concepts. | Published June 2026, Edition 4. Does not define every OEM DID, scaling rule, routine or security policy; does not specify implementation requirements. |
-| STD-02 | ISO 13400 series — Road vehicles — Diagnostic communication over Internet Protocol (DoIP): https://www.iso.org/standard/57317.html | IP-based diagnostic communication concepts. | Do not infer vehicle support or full diagnostic capability from the presence of Ethernet hardware. Confirm exact edition and part at release. |
-| STD-03 | ISO 15118 series — Road vehicles — Vehicle to grid communication interface: https://www.iso.org/committee/54766/x/catalogue/ | EV-to-EVSE communication and charging-system context. | Not a general internal ECU communication standard. Confirm the exact part/edition used for any detailed claim. |
+| STD-02 | ISO 13400-2:2025 — Road vehicles — Diagnostic communication over Internet Protocol (DoIP) — Part 2: Transport protocol and network layer services: https://www.iso.org/standard/13400-2 | DoIP transport/network-layer behaviour, including IP/TCP/UDP communication, vehicle discovery and gateway routing. | Edition 3, published June 2025. ISO catalogue marks it “to be revised” (October 2026) and lists a replacement project under development; recheck at release. It does not establish that a particular vehicle implements DoIP or expose its OEM diagnostic coverage. |
+| STD-02a | ISO 13400-4:2016 — DoIP — Part 4: Ethernet-based high-speed data link connector: https://www.iso.org/standard/57317.html | Connector contact allocation and electrical requirements for the vehicle and external test-equipment connector. | Edition 1, published March 2016; reviewed and confirmed October 2026. This is a connector specification, not the DoIP transport/network-layer protocol. |
+| STD-03 | ISO 15118-1:2019 — Vehicle to grid communication interface — Part 1: General information and use-case definition: https://www.iso.org/standard/69113.html; ISO 15118-20:2022 — Part 20: 2nd generation network layer and application layer requirements: https://www.iso.org/standard/77845.html | EV-to-EVSE high-level communication and energy-transfer use cases. | Keep each part and amendment distinct. ISO 15118-1 describes the series framework and EVCC/SECC use cases; it does not specify general internal communication between the traction battery and all vehicle ECUs. ISO 15118-20 Amendment 1:2026 is listed by ISO; check exact amendment scope for detailed claims. |
 | STD-04 | UNECE Regulation No. 100 — Uniform provisions concerning the approval of vehicles with regard to specific requirements for the electric power train: https://unece.org/transport/vehicle-regulations-wp29/standards/addenda-1958-agreement-regulations-101-120 | Vehicle approval and electric powertrain/REESS safety context. | Approval regulation; not a workshop repair or diagnostic test procedure. |
-| STD-05 | ISO 6469-1:2019 — Electrically propelled road vehicles — Safety specifications — Part 1: Rechargeable energy storage system (RESS): https://www.iso.org/standard/68665.html | RESS safety concepts. | Not a complete maintenance or repair-personnel safety manual. |
+| STD-05 | ISO 6469-1:2019 — Electrically propelled road vehicles — Safety specifications — Part 1: Rechargeable energy storage system (RESS): https://www.iso.org/standard/68665.html | RESS vehicle-safety requirements. | Edition 3, published April 2019, with Amendment 1:2022. ISO catalogue now marks the 2019 publication “to be revised” and lists ISO/DIS 6469-1 Edition 4 under development. It explicitly does not provide comprehensive safety information for manufacturing, maintenance or repair personnel; do not cite it as a technician repair manual. |
 
 ## C. Technical research and institutional sources
 
@@ -68,5 +69,19 @@ For diagnostic-tool coverage claims, record the tool maker, product, software ve
 On 11 December 2026, official UK NOS Finder entries were checked for IMIEV01, IMIEV04, IMIEV05, IMIEV10, IMIEV02a and IMIEV02b; HSE EV guidance and ISO 14229-1:2026 were also checked. The NREL/SAE thermal-management paper was checked for its title, publication identity and stated example architecture.
 
 This is a source-register check, not a complete independent technical audit of all modules. All entries must be revalidated before publication.
+
+### Targeted official-source recheck — 17 December 2026
+
+The following official pages were reopened and their published scope/status checked:
+- HSE, Electric and hybrid vehicles: https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm — confirms design variation, vehicle-specific information, stored energy, residual voltage after switch-off/isolation, and the need for isolation and prove-dead controls before HV work.
+- UK NOS Finder: IMIEV01, IMIEV04, IMIEV05, IMIEV10, IMIEV02a and IMIEV02b — the current official entries were checked for scope and competence boundaries. In particular, IMIEV01 and IMIEV02b explicitly do not confer competence to maintain, service or repair HV systems; IMIEV05 excludes HV battery work covered separately by IMIEV10.
+- ISO 13400-2:2025: https://www.iso.org/standard/13400-2 — current published DoIP transport/network-layer reference; the ISO catalogue records it as to be revised, with a replacement project under development.
+- ISO 13400-4:2016: https://www.iso.org/standard/57317.html — connector requirements only; ISO records the edition as reviewed and confirmed in October 2026.
+- ISO 14229-1:2026: https://www.iso.org/standard/87962.html — Edition 4, published June 2026; diagnostic application services, with no implementation requirements specified.
+- ISO 11898-1:2024: https://www.iso.org/standard/86384.html — Edition 3, published May 2024; CAN data-link layer and physical coding sublayer.
+- ISO 6469-1:2019: https://www.iso.org/standard/68665.html — Edition 3 plus Amendment 1:2022; ISO now lists it as to be revised and identifies ISO/DIS 6469-1 Edition 4 as under development.
+- ISO 15118-1:2019 and ISO 15118-20:2022: https://www.iso.org/standard/69113.html and https://www.iso.org/standard/77845.html — EV/EVSE communication scope checked; ISO lists Amendment 1:2026 for ISO 15118-20.
+
+These are catalogue/official-page checks, not review of the complete paywalled standards text. The revised DoIP references and lifecycle notes must be reflected in affected learning modules before release.
 
 **Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**

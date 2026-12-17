@@ -195,7 +195,7 @@ For vehicle-side HV work, use the exact OEM service information, approved equipm
 **Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**
 
 
-## 9. Synthetic session comparison — AC versus DC
+## 11. Synthetic session comparison — AC versus DC
 
 **Training exercise only:** the vehicle, EVSE records and values below are invented. They are not specifications, expected charging rates or diagnostic limits for any production vehicle.
 

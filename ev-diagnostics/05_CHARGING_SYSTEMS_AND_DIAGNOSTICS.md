@@ -172,7 +172,7 @@ For vehicle-side HV work, use the exact OEM service information, approved equipm
 - **S4 — HSE: Electric and hybrid vehicles:** UK workplace safety guidance. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 - **S5 — APC UK: Power electronics onboard electric vehicles:** OBC, inverter and DC-DC roles. https://www.apcuk.co.uk/wp-content/uploads/2023/02/Power-Electronics-Value-Chain-Insight-report.pdf
 
-## 10. QA and release status
+## 12. QA and release status
 
 **Checks performed during drafting**
 

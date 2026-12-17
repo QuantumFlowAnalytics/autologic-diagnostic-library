@@ -56,15 +56,23 @@ try {
     await page.locator("#t-charge").click(); await page.locator("#chargeMode").selectOption("evse");
     if(!(await page.locator("#chargeSummary").innerText()).includes("external EVSE")) throw new Error("EVSE scenario missing");
   });
-  await check("Case lab feedback, score and reset", async () => {
+  await check("Six-case lab evidence boundaries, feedback, score and reset", async () => {
     await page.goto("http://127.0.0.1:4173/ev-diagnostics/case-lab.html");
-    await page.locator('[data-choice="0"]').click();
-    if(!(await page.locator("#feedback").innerText()).includes("Review the evidence")) throw new Error("Incorrect-answer feedback missing");
-    await page.locator("#next").click();
-    for(let i=1;i<4;i++){await page.locator('[data-choice="1"]').click();await page.locator("#next").click();}
-    if(!(await page.locator("body").innerText()).includes("Your result: 3 / 4")) throw new Error("Expected 3/4 score");
+    if(!(await page.locator("body").innerText()).includes("SCENARIO 1 OF 6")) throw new Error("Expected six scenarios");
+    const answers=[0,1,1,1,2,1];
+    for(let i=0;i<answers.length;i++){
+      const boundary=await page.locator(".warning").innerText();
+      for(const label of ["Learning objective:","Required source:","Competence boundary:","Stop / escalate:"]) if(!boundary.includes(label)) throw new Error("Scenario "+(i+1)+" missing "+label);
+      if(i===0 && !(await page.locator("#case").innerText()).includes("Case 1")) throw new Error("Case 1 did not render");
+      if(i===4 && !(await page.locator("#case").innerText()).includes("Case 5")) throw new Error("Case 5 did not render");
+      if(i===5 && !(await page.locator("#case").innerText()).includes("Case 6")) throw new Error("Case 6 did not render");
+      await page.locator('[data-choice="'+answers[i]+'"]').click();
+      if(i===0 && !(await page.locator("#feedback").innerText()).includes("Review the evidence")) throw new Error("Incorrect-answer feedback missing");
+      if(i<answers.length-1) await page.locator("#next").click();
+    }
+    if(!(await page.locator("body").innerText()).includes("Your result: 5 / 6")) throw new Error("Expected 5/6 score");
     await page.locator("#again").click();
-    if(!(await page.locator("body").innerText()).includes("SCENARIO 1 OF 4")) throw new Error("Reset failed");
+    if(!(await page.locator("body").innerText()).includes("SCENARIO 1 OF 6")) throw new Error("Reset failed");
   });
   await check("Accessible tab keyboard navigation and focus", async () => {
     await page.goto("http://127.0.0.1:4173/ev-diagnostics/index.html");

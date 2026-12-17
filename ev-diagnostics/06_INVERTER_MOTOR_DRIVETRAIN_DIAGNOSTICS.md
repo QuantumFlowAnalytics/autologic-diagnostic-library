@@ -132,8 +132,9 @@ Only appropriately trained and authorised personnel should undertake HV tasks us
 - **S4 — US DOE: Vehicle-Grid Integration Assessment Report (January 2025):** inverter, motor, regenerative braking and thermal-system context. https://www.energy.gov/sites/default/files/2025-01/Vehicle_Grid_Integration_Asseessment_Report_01162025.pdf
 - **S5 — HSE: Electric and hybrid vehicles:** UK workplace safety and HV work boundaries. https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm
 - **S6 — ISO 14229-1:2026:** diagnostic communication services for reading vehicle identification, real-time data and diagnostic information, among other functions; it does not define every OEM implementation. https://www.iso.org/standard/87962.html
+- **S7 — Feida Chen et al., “Power-Dense Integrated Motor Drive Using a WBG-Enabled Current-Source Inverter for EV Traction Applications”, *IEEE Transactions on Transportation Electrification*, 12(1), 542–555 (2026), DOI: 10.1109/TTE.2025.3617908:** peer-reviewed research on one integrated motor-drive/current-source-inverter design, including power switches, passive components, control and cooling, evaluated using simulation and experimental results. It is a particular research architecture and must not be treated as a description of all production EV inverters or as a service procedure. https://doi.org/10.1109/TTE.2025.3617908
 
-## 11. Synthetic torque-limit trace — locating the controlling constraint
+## 10. Synthetic torque-limit trace — locating the controlling constraint
 
 **Training exercise only:** all values and signals are invented. They are not OEM scaling, torque limits, performance specifications or pass/fail thresholds.
 
@@ -160,7 +161,7 @@ State what is observed, what is inferred and what remains unproven. Then list th
 
 **Teaching point:** trace the torque request through vehicle permission to inverter-reported delivery. Do not jump directly from reduced acceleration to an inverter verdict.
 
-## 12. QA and release status
+## 11. QA and release status
 
 **Checks performed during drafting**
 

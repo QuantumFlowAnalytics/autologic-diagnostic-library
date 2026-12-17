@@ -23,7 +23,7 @@ A scan tool reporting “no communication” does not, by itself, prove that an 
 
 CAN is a serial vehicle-network technology. ISO 11898-1:2024 specifies the CAN data-link layer and physical coding sublayer. The standard includes Classic CAN, CAN FD and CAN XL frame-format options; the presence of this standard does not mean a particular vehicle implements every option.
 
-CAN FD supports a higher data-phase bit rate and longer payloads than Classical CAN, subject to controller, transceiver, network and vehicle implementation.
+CAN FD supports a higher data-phase bit rate and longer payloads than Classical CAN, subject to controller, transceiver, network and vehicle implementation. **Do not confuse CAN FD with CAN XL:** ISO 11898-1:2024 treats Classic CAN, CAN FD and CAN XL as distinct frame-format implementation options. Its extended data field of up to 2048 bytes applies to CAN XL, not to CAN FD. A vehicle or VCI supporting CAN FD must not therefore be assumed to support CAN XL.
 
 ### Automotive Ethernet
 

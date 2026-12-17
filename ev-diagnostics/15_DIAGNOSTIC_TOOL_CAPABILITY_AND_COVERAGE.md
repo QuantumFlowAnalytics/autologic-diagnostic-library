@@ -168,7 +168,7 @@ Classify every row as supported, limited, unavailable or unverified. Identify th
 **Outstanding before customer publication**
 - Add a tool-neutral capability worksheet with print/export layout.
 - Verify standards references and current editions at final release.
-- Add a synthetic example of a partially supported diagnostic session.
+- Verify the existing Section 9 synthetic partial-coverage example and its classifications against the evidence rules in Section 3A.
 - Independent review by an EV diagnostic-tool specialist.
 
 **Release decision: NOT APPROVED FOR CUSTOMER PUBLICATION YET.**

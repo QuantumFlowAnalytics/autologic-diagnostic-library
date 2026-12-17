@@ -3,7 +3,8 @@
 **Workstream:** EV Diagnostics (separate from the released generic OBD-II toolkit)  
 **Status:** Research foundation — not a customer release  
 **Revision:** 0.1  
-**Evidence cut-off:** 11 December 2026
+**Evidence baseline:** 11 December 2026  
+**Targeted standards update:** 17 December 2026 (official catalogue and UK NOS page checks; see `SOURCE_REGISTER.md`; not a full module revalidation)
 
 ---
 

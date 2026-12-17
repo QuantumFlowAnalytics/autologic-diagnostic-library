@@ -314,3 +314,19 @@ The PR currently has **no submitted review records and no inline review threads*
 - The verified commit records the interactive Case Lab evidence-limit display correction. These results establish only that the configured automated checks passed; they do not establish physical-device, accessibility, independent technical or HV-safety approval.
 
 **Release decision remains: NOT APPROVED FOR CUSTOMER PUBLICATION. No merge to `main`, production deployment or Payhip change is authorised by this review.**
+
+## Latest clean-integration validation — 17 December 2026, 00:37 GMT
+
+The controlled integration branch `ev-integration-review-clean-2026-12-17` was checked against `main` after the latest review edits.
+
+- PR #17 remains **open and draft**; GitHub reports it mergeable. It has not been merged.
+- Branch comparison: **13 commits ahead, 0 behind** `main`; 38 changed files in the current comparison.
+- Validated head commit: `e35e9a94acf5f65b34805fc42e4dc744810b8ce0`.
+- EV Preview Static and Browser QA: [run 49942969078](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49942969078) — completed successfully. Both static validation and all configured Chromium interaction checks passed.
+- EV technical-review PDF proof: [run 49942969102](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49942969102) — PDF generated, structural validation passed and review artifact uploaded.
+- Website pull-request validation: [run 49942969091](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/runs/49942969091) — completed successfully, including changed HTML/JavaScript validation, desktop/mobile browser and accessibility smoke checks, privacy/sitemap validation, and the preserved Code Reader acceptance checks.
+- The PDF review artifact is `AutoLogic-BEV-Diagnostics-Technical-Review-Proof`, SHA-256 `950537b6ed9b764ce9d64e9ce20d085512c68e27ffd49c55a86352b308c904cf`; GitHub reports expiry on 16 January 2027.
+
+These are automated results for the stated commit and configured checks only. They do **not** establish independent EV engineering approval, specialist UK HV-safety approval, comprehensive assistive-technology accessibility, physical-device acceptance or final editorial approval.
+
+**Release decision remains: NOT APPROVED FOR CUSTOMER PUBLICATION.** Keep PR #17 draft; do not merge, deploy or alter Payhip until the remaining independent/manual gates are closed.

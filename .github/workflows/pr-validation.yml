@@ -148,10 +148,10 @@ jobs:
           test -s releases/0.4.1/index.html
           node --check releases/0.4.1/app.js
           grep -q 'src="app.js"' releases/0.4.1/index.html
-          grep -q 'vehicleMake' releases/0.4.1/index.html
-          grep -q 'vehicleModel' releases/0.4.1/index.html
-          grep -q 'vehicleYear' releases/0.4.1/index.html
-          grep -q 'vehicleEngine' releases/0.4.1/index.html
+          # Vehicle identity is supplied by the shared session context when embedded in the website;
+          # the standalone 0.4.1 release must not require duplicate vehicle-entry fields.
+          grep -Fq 'window.AutoLogicVehicleContext?.get()' releases/0.4.1/app.js
+          grep -Fq 'updateDiagnostic' releases/0.4.1/app.js
           grep -q 'AUTOLOGIC_041' releases/0.4.1/app.js
           grep -q 'familyByPrefix' releases/0.4.1/app.js
           grep -q 'www.ebay.co.uk' releases/0.4.1/app.js
@@ -214,6 +214,13 @@ jobs:
             const page = await context.newPage();
             const errors=[];
             page.on('pageerror', e => errors.push(e.message));
+            // Mirror the website's shared vehicle context without adding duplicate fields to the standalone release.
+            await page.addInitScript(() => {
+              window.AutoLogicVehicleContext = {
+                get: () => ({identity:{make:'Ford',model:'Focus',year:'2018',engine:'1.5 TDCi'},diagnostic_session:{fault_codes:[]}}),
+                updateDiagnostic: () => {}
+              };
+            });
             await page.goto('http://127.0.0.1:4174/?code=P0300', {waitUntil:'networkidle'});
             await page.locator('#status').waitFor();
             await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('9,533 matching codes') || document.querySelector('#status')?.textContent.includes('1 matching codes'), null, {timeout:15000});
@@ -223,10 +230,6 @@ jobs:
             if (!(await page.locator('#detail').innerText()).includes('P0300')) throw new Error('P0300 detail did not render');
             const diagnosticText = await page.locator('.notice').innerText();
             if (!diagnosticText.includes('not proof that a named component has failed')) throw new Error('Diagnostic boundary disclosure missing from the visible page notice');
-            await page.locator('#vehicleMake').fill('Ford');
-            await page.locator('#vehicleModel').fill('Focus');
-            await page.locator('#vehicleYear').fill('2018');
-            await page.locator('#vehicleEngine').fill('1.5 TDCi');
             await page.locator('#q').fill('P0171');
             await page.locator('#results .result').first().waitFor({state:'visible',timeout:10000});
             await page.locator('#results .result').first().click();
@@ -234,7 +237,7 @@ jobs:
             if (errors.length) throw new Error('Browser JavaScript errors: '+errors.join('; '));
             const mobileWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
             if (mobileWidth.scroll>mobileWidth.client) throw new Error('Mobile horizontal overflow: '+JSON.stringify(mobileWidth));
-            console.log('0.4.1 mobile browser acceptance passed: dataset load, direct P0300 deep link, diagnostic detail, vehicle inputs, P0171 search, no JS errors and no horizontal overflow.');
+            console.log('0.4.1 mobile browser acceptance passed: dataset load, direct P0300 deep link, diagnostic detail, shared vehicle-context compatibility, P0171 search, no JS errors and no horizontal overflow.');
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS

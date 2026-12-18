@@ -99,7 +99,12 @@
       if (!response.ok) throw new Error(result?.error || "Vehicle lookup failed. Please try again.");
       const v = result?.vehicle;
       if (!v || !v.make) throw new Error("The service returned no usable vehicle details.");
-      dvlaLookup = { source: "dvla-ves", environment: result.environment || "unknown", retrieved_at: new Date().toISOString() };
+      dvlaLookup = {
+        source: "dvla-ves",
+        environment: result.environment || "unknown",
+        retrieved_at: new Date().toISOString(),
+        registration_number: registrationNumber
+      };
       set("al-reg", v.registrationNumber || registrationNumber);
       set("al-make", v.make || "");
       set("al-year", v.yearOfManufacture || "");
@@ -112,6 +117,14 @@
       field("al-vstatus").textContent = error.message || "Vehicle lookup failed. You can enter details manually.";
     } finally {
       button.disabled = false;
+    }
+  });
+
+  field("al-reg").addEventListener("input", () => {
+    const entered = clean(field("al-reg").value).toUpperCase().replace(/\\s+/g, "");
+    if (dvlaLookup && entered !== dvlaLookup.registration_number) {
+      dvlaLookup = null;
+      field("al-vstatus").textContent = "Registration changed. Previous DVLA data is no longer verified; perform a new lookup before attributing details to DVLA.";
     }
   });
 
@@ -136,11 +149,14 @@
       transmission: next.identity?.transmission || "",
       drivetrain: next.identity?.drivetrain || ""
     };
+    const lookupMatchesRegistration = Boolean(
+      dvlaLookup && dvlaLookup.registration_number === registration
+    );
     next.verification = {
-      source: dvlaLookup ? "dvla-ves" : "customer-entered",
+      source: lookupMatchesRegistration ? "dvla-ves" : "customer-entered",
       status: "customer-confirmed-details",
       confirmed_by_customer: true,
-      ...(dvlaLookup || {})
+      ...(lookupMatchesRegistration ? dvlaLookup : {})
     };
     if (!write(next)) { field("al-vstatus").textContent = "Could not save in this browser session."; return; }
     field("al-vstatus").textContent = "Vehicle record saved for this browser session. DVLA provenance is retained where a lookup was completed.";

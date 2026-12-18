@@ -51,6 +51,10 @@
   const set = (id, value) => { const el = panel.querySelector("#" + id); if (el) el.value = value || ""; };
   set("al-reg", identity.registration); set("al-vin", identity.vin); set("al-make", identity.make);
   set("al-model", identity.model); set("al-year", identity.year); set("al-engine", identity.engine); set("al-fuel", identity.fuel_type);
+  // Reuse the shared vehicle record in the symptom checker rather than asking twice.
+  [["make", identity.make], ["model", identity.model], ["year", identity.year], ["fuel", identity.fuel_type]].forEach(([id, value]) => {
+    const field = document.getElementById(id); if (field && value && !field.value) field.value = value;
+  });
   panel.querySelector("#al-save").addEventListener("click", () => {
     const registration = clean(panel.querySelector("#al-reg").value).toUpperCase();
     const vin = clean(panel.querySelector("#al-vin").value).toUpperCase();
@@ -58,10 +62,11 @@
     if (registration && !validUkReg(registration)) { panel.querySelector("#al-vstatus").textContent = "Check the UK registration format, or enter the VIN instead."; return; }
     if (vin && !validVin(vin)) { panel.querySelector("#al-vstatus").textContent = "A VIN should contain 17 characters (excluding I, O and Q)."; return; }
     const next = read() || current;
+    const assistantValues = id => document.getElementById(id)?.value || "";
     next.identity = {
-      registration, vin, make: clean(panel.querySelector("#al-make").value), model: clean(panel.querySelector("#al-model").value),
-      year: clean(panel.querySelector("#al-year").value), engine: clean(panel.querySelector("#al-engine").value),
-      engine_code: next.identity?.engine_code || "", fuel_type: clean(panel.querySelector("#al-fuel").value),
+      registration, vin, make: clean(panel.querySelector("#al-make").value || assistantValues("make")), model: clean(panel.querySelector("#al-model").value || assistantValues("model")),
+      year: clean(panel.querySelector("#al-year").value || assistantValues("year")), engine: clean(panel.querySelector("#al-engine").value),
+      engine_code: next.identity?.engine_code || "", fuel_type: clean(panel.querySelector("#al-fuel").value || assistantValues("fuel")),
       transmission: next.identity?.transmission || "", drivetrain: next.identity?.drivetrain || ""
     };
     next.verification = { source: "customer-entered", status: "customer-confirmed-details", confirmed_by_customer: true };

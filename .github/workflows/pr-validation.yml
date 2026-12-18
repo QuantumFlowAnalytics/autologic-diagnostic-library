@@ -32,6 +32,7 @@ jobs:
           grep -Fq 'limit = 5, period = 60' dvla-worker/wrangler.toml
           grep -Fq 'fails closed' dvla-worker/README.md
           echo "DVLA Worker syntax, mandatory edge rate limiter and deployment documentation checks passed."
+          node dvla-worker/test.mjs
 
       - name: Validate changed website HTML and inline JavaScript
         shell: bash

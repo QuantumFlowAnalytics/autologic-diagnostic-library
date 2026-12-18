@@ -99,18 +99,23 @@
       if (!response.ok) throw new Error(result?.error || "Vehicle lookup failed. Please try again.");
       const v = result?.vehicle;
       if (!v || !v.make) throw new Error("The service returned no usable vehicle details.");
-      dvlaLookup = {
-        source: "dvla-ves",
-        environment: result.environment || "unknown",
-        retrieved_at: new Date().toISOString(),
-        registration_number: registrationNumber
-      };
       set("al-reg", v.registrationNumber || registrationNumber);
       set("al-make", v.make || "");
       set("al-year", v.yearOfManufacture || "");
       set("al-fuel", v.fuelType ? String(v.fuelType).toLowerCase().replace(/^./, c => c.toUpperCase()) : "");
       set("al-capacity", v.engineCapacity || "");
       set("al-colour", v.colour || "");
+      // Preserve provenance only while every DVLA-returned field remains unchanged.
+      dvlaLookup = {
+        source: "dvla-ves",
+        environment: result.environment || "unknown",
+        retrieved_at: new Date().toISOString(),
+        registration_number: registrationNumber,
+        returned_values: Object.fromEntries(
+          ["al-reg", "al-make", "al-year", "al-fuel", "al-capacity", "al-colour"]
+            .map(id => [id, clean(field(id).value).toUpperCase()])
+        )
+      };
       field("al-vstatus").textContent = "DVLA data received. Check it against the vehicle, then select Save and confirm vehicle. Model and engine code remain unverified.";
     } catch (error) {
       dvlaLookup = null;
@@ -120,12 +125,23 @@
     }
   });
 
-  field("al-reg").addEventListener("input", () => {
-    const entered = clean(field("al-reg").value).toUpperCase().replace(/\\s+/g, "");
-    if (dvlaLookup && entered !== dvlaLookup.registration_number) {
-      dvlaLookup = null;
-      field("al-vstatus").textContent = "Registration changed. Previous DVLA data is no longer verified; perform a new lookup before attributing details to DVLA.";
-    }
+  ["al-reg", "al-make", "al-year", "al-fuel", "al-capacity", "al-colour"].forEach(id => {
+    field(id).addEventListener("input", () => {
+      if (!dvlaLookup) return;
+      const currentValue = clean(field(id).value).toUpperCase();
+      if (currentValue !== dvlaLookup.returned_values[id]) {
+        dvlaLookup = null;
+        field("al-vstatus").textContent = "A DVLA-returned field was changed. The record will be treated as customer-entered unless you perform a fresh lookup.";
+      }
+    });
+    field(id).addEventListener("change", () => {
+      if (!dvlaLookup) return;
+      const currentValue = clean(field(id).value).toUpperCase();
+      if (currentValue !== dvlaLookup.returned_values[id]) {
+        dvlaLookup = null;
+        field("al-vstatus").textContent = "A DVLA-returned field was changed. The record will be treated as customer-entered unless you perform a fresh lookup.";
+      }
+    });
   });
 
   field("al-save").addEventListener("click", () => {
@@ -150,7 +166,10 @@
       drivetrain: next.identity?.drivetrain || ""
     };
     const lookupMatchesRegistration = Boolean(
-      dvlaLookup && dvlaLookup.registration_number === registration
+      dvlaLookup &&
+      dvlaLookup.registration_number === registration &&
+      ["al-reg", "al-make", "al-year", "al-fuel", "al-capacity", "al-colour"]
+        .every(id => clean(field(id).value).toUpperCase() === dvlaLookup.returned_values[id])
     );
     next.verification = {
       source: lookupMatchesRegistration ? "dvla-ves" : "customer-entered",

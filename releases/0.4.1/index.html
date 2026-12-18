@@ -34,12 +34,13 @@ a{color:#075b99;overflow-wrap:anywhere}.empty{padding:22px;color:var(--muted);te
 </div>
 <div class="status"><span id="status">Loading diagnostic records…</span><span>English reference · Source links retained</span></div>
 </section>
-<section class="panel vehicle-panel" style="margin-top:12px;padding:14px 16px"><h2 style="font-size:17px;margin:0 0 8px">Vehicle details (optional, improves parts searches)</h2><div class="controls" style="padding:0;grid-template-columns:repeat(4,minmax(0,1fr))"><div><label for="vehicleMake">Make</label><input id="vehicleMake" placeholder="e.g. Ford"></div><div><label for="vehicleModel">Model</label><input id="vehicleModel" placeholder="e.g. Focus"></div><div><label for="vehicleYear">Year</label><input id="vehicleYear" inputmode="numeric" placeholder="e.g. 2018"></div><div><label for="vehicleEngine">Engine / variant</label><input id="vehicleEngine" placeholder="e.g. 1.5 TDCi"></div></div><p class="meta">Vehicle details are used locally to build external search links; they are not sent to AutoLogic.</p></section>
+
 <div class="layout">
 <section><div id="results" class="results" aria-live="polite"></div><div id="more" style="text-align:center;margin-top:12px"></div></section>
 <aside id="detail" class="detail" aria-live="polite"><p>Select a code to inspect its reference information.</p></aside>
 </div>
 <div class="footer">Data source: OBDeX generic DTC dataset, CC0-1.0 as stated by the source repository. Suggested credit: <a href="https://github.com/foerbsnavi/obdex" target="_blank" rel="noopener">OBDeX on GitHub</a>. AutoLogic has not independently verified every imported record. Manufacturer-specific definitions and procedures may differ.</div>
 </main>
+<script src="/assets/vehicle-context.js" defer></script>
 <script src="app.js" defer></script>
 </body></html>

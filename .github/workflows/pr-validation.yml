@@ -21,6 +21,18 @@ jobs:
         with:
           node-version: 22
 
+      - name: Validate DVLA Worker security configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check dvla-worker/src/index.js
+          grep -Fq 'env.RATE_LIMITER.limit({ key: clientIp })' dvla-worker/src/index.js
+          grep -Fq 'if (!/^\\d+$/.test(declaredLength))' dvla-worker/src/index.js
+          grep -Fq 'name = "RATE_LIMITER"' dvla-worker/wrangler.toml
+          grep -Fq 'limit = 5, period = 60' dvla-worker/wrangler.toml
+          grep -Fq 'fail closed' dvla-worker/README.md
+          echo "DVLA Worker syntax, mandatory edge rate limiter and deployment documentation checks passed."
+
       - name: Validate changed website HTML and inline JavaScript
         shell: bash
         run: |

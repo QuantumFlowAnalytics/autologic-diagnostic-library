@@ -27,7 +27,7 @@ function json(data, status, origin) {
 async function readJsonLimited(request) {
   const declaredLength = request.headers.get("Content-Length");
   if (declaredLength !== null) {
-    if (!/^\\d+$/.test(declaredLength)) throw new Error("invalid-length");
+    if (!/^\d+$/.test(declaredLength)) throw new Error("invalid-length");
     if (Number(declaredLength) > MAX_BODY_BYTES) throw new Error("too-large");
   }
   if (!request.body) throw new Error("invalid-json");
@@ -108,6 +108,20 @@ export default {
     }
     if (!env.DVLA_VES_API_KEY) {
       return json({ error: "Vehicle lookup is not configured yet." }, 503, allowedOrigin);
+    }
+
+    // Cloudflare Rate Limiting binding is required; fail closed if it is missing or unavailable.
+    const clientIp = request.headers.get("CF-Connecting-IP");
+    if (!env.RATE_LIMITER || !clientIp) {
+      return json({ error: "Vehicle lookup is temporarily unavailable." }, 503, allowedOrigin);
+    }
+    try {
+      const decision = await env.RATE_LIMITER.limit({ key: clientIp });
+      if (!decision.success) {
+        return json({ error: "Too many lookup attempts. Please wait before trying again." }, 429, allowedOrigin);
+      }
+    } catch (_) {
+      return json({ error: "Vehicle lookup is temporarily unavailable." }, 503, allowedOrigin);
     }
 
     const contentType = request.headers.get("Content-Type") || "";

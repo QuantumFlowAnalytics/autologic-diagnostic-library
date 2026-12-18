@@ -24,6 +24,43 @@ function json(data, status, origin) {
   return new Response(JSON.stringify(data), { status, headers });
 }
 
+async function readJsonLimited(request) {
+  const declaredLength = request.headers.get("Content-Length");
+  if (declaredLength !== null) {
+    if (!/^\\d+$/.test(declaredLength)) throw new Error("invalid-length");
+    if (Number(declaredLength) > MAX_BODY_BYTES) throw new Error("too-large");
+  }
+  if (!request.body) throw new Error("invalid-json");
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        throw new Error("too-large");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch (_) {
+    throw new Error("invalid-json");
+  }
+}
+
 function safeVehicle(data) {
   const fields = [
     "registrationNumber", "make", "colour", "yearOfManufacture",
@@ -78,16 +115,20 @@ export default {
       return json({ error: "Content-Type must be application/json." }, 415, allowedOrigin);
     }
 
-    const length = Number(request.headers.get("Content-Length") || 0);
-    if (length > MAX_BODY_BYTES) {
-      return json({ error: "Request is too large." }, 413, allowedOrigin);
-    }
-
     let body;
     try {
-      body = await request.json();
-    } catch (_) {
+      body = await readJsonLimited(request);
+    } catch (error) {
+      if (error.message === "too-large") {
+        return json({ error: "Request is too large." }, 413, allowedOrigin);
+      }
+      if (error.message === "invalid-length") {
+        return json({ error: "Invalid Content-Length header." }, 400, allowedOrigin);
+      }
       return json({ error: "Invalid JSON request." }, 400, allowedOrigin);
+    }
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return json({ error: "A JSON object is required." }, 400, allowedOrigin);
     }
 
     const registrationNumber = String(body?.registrationNumber || "")

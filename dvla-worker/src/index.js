@@ -152,6 +152,9 @@ export default {
     }
 
     const environment = String(env.DVLA_VES_ENV || "uat").toLowerCase();
+    if (environment !== "uat" && environment !== "production") {
+      return json({ error: "Vehicle lookup environment is not configured correctly." }, 503, allowedOrigin);
+    }
     const base = environment === "production"
       ? "https://driver-vehicle-licensing.api.gov.uk"
       : "https://uat.driver-vehicle-licensing.api.gov.uk";

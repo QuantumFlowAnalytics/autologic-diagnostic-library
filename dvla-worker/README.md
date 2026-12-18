@@ -10,6 +10,8 @@ Browser vehicle record -> HTTPS POST to this Worker -> DVLA VES -> filtered resp
 
 The Worker:
 - accepts POST requests only at `/api/vehicle-enquiry`;
+- requires a Cloudflare Rate Limiting binding and fails closed if it is missing or unavailable;
+- applies an initial edge limit of 5 requests per client IP per 60 seconds (configurable in `wrangler.toml`; confirm against DVLA's approved allowance before production);
 - permits the configured AutoLogic Academy website origin;
 - accepts a registration number in the JSON request body, not in a URL;
 - sends the DVLA key only from a server-side Worker secret;
@@ -32,7 +34,7 @@ The Worker:
 
 ## Abuse controls required before public production use
 
-CORS origin checks protect browser cross-origin access but are not authentication and do not stop direct scripted requests. Before enabling public production lookup, configure an effective edge rate limit and abuse controls for this Worker, aligned with DVLA's approved request rate. The Worker currently passes upstream throttling responses back as a controlled error; it does not implement a distributed per-IP rate limiter itself. Keep the service in UAT until this control is in place and tested.
+CORS origin checks protect browser cross-origin access but are not authentication and do not stop direct scripted requests. The Worker now requires a Cloudflare Rate Limiting binding (`RATE_LIMITER`) and returns a controlled 429 when its configured per-IP limit is exceeded. The initial Wrangler configuration is 5 requests per IP per 60 seconds. Cloudflare's rate-limiting counters are edge-local and approximate rather than a globally exact quota; this control is one layer, not authentication. Before production, confirm the limit against DVLA's approved request allowance and add any additional Cloudflare abuse controls required by the service terms. Keep the service in UAT until the binding is deployed and tested.
 
 ## Important data boundaries
 

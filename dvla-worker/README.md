@@ -30,6 +30,10 @@ The Worker:
 8. Set the Worker URL in `website/assets/dvla-config.js` as `window.AUTOLOGIC_DVLA_ENDPOINT`, ending in `/api/vehicle-enquiry`.
 9. Test the live service with an authorised registration and confirm that the returned data is displayed as DVLA-sourced and awaits customer confirmation.
 
+## Abuse controls required before public production use
+
+CORS origin checks protect browser cross-origin access but are not authentication and do not stop direct scripted requests. Before enabling public production lookup, configure an effective edge rate limit and abuse controls for this Worker, aligned with DVLA's approved request rate. The Worker currently passes upstream throttling responses back as a controlled error; it does not implement a distributed per-IP rate limiter itself. Keep the service in UAT until this control is in place and tested.
+
 ## Important data boundaries
 
 The VES API searches by vehicle registration number. The documented response includes fields such as make, colour, year of manufacture, month of first registration, fuel type and engine capacity. It does not establish the exact model, engine code, ECU configuration, transmission, drivetrain, wiring, or replacement-part compatibility. Those fields must remain unknown or be supplied and independently confirmed by the user.

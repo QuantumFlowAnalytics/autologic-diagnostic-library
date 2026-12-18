@@ -46,6 +46,13 @@ test("returns 429 when the edge rate limiter denies a request", async () => {
   assert.equal(response.status, 429);
 });
 
+test("fails closed on an unsupported DVLA environment", async () => {
+  const env = { ...baseEnv, DVLA_VES_ENV: "prodution" };
+  const response = await worker.fetch(request(), env);
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /environment is not configured correctly/i);
+});
+
 test("rejects non-JSON requests before contacting DVLA", async () => {
   const response = await worker.fetch(request({ headers: { "Content-Type": "text/plain" } }), baseEnv);
   assert.equal(response.status, 415);

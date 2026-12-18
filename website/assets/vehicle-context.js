@@ -1,6 +1,6 @@
-/* AutoLogic Academy shared vehicle context — session-only MVP.
- * No registration/VIN lookup is claimed or performed by this module.
- * Automated UK registration lookup requires an authorised DVLA data service.
+/* AutoLogic Academy shared vehicle context.
+ * Vehicle data remains browser-session only in this release.
+ * DVLA lookup is enabled only when a tested server-side proxy endpoint is configured.
  */
 (() => {
   "use strict";
@@ -9,15 +9,17 @@
   const write = value => { try { sessionStorage.setItem(KEY, JSON.stringify(value)); return true; } catch (_) { return false; } };
   const clean = value => String(value || "").trim().slice(0, 80);
   const validVin = value => /^[A-HJ-NPR-Z0-9]{17}$/i.test(value);
-  const validUkReg = value => /^[A-Z]{2}[0-9]{2}\s?[A-Z]{3}$/i.test(value) || /^[A-Z][0-9]{1,3}\s?[A-Z]{3}$/i.test(value) || /^[A-Z]{3}\s?[0-9]{1,3}[A-Z]$/i.test(value);
+  const validUkReg = value => /^[A-Z0-9]{1,8}$/i.test(String(value || "").replace(/\s+/g, ""));
+  const makeId = prefix => (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") ? crypto.randomUUID() : prefix + Date.now();
   const current = read() || {
-    schema_version: 1, vehicle_id: (crypto.randomUUID ? crypto.randomUUID() : "veh-" + Date.now()),
-    identity: { registration: "", vin: "", make: "", model: "", year: "", engine: "", engine_code: "", fuel_type: "", transmission: "", drivetrain: "" },
+    schema_version: 1, vehicle_id: makeId("veh-"),
+    identity: { registration: "", vin: "", make: "", model: "", year: "", engine: "", engine_code: "", fuel_type: "", transmission: "", drivetrain: "", engine_capacity_cc: "", colour: "" },
     verification: { source: "customer-entered", status: "unverified", confirmed_by_customer: false },
-    diagnostic_session: { session_id: (crypto.randomUUID ? crypto.randomUUID() : "session-" + Date.now()), selected_systems: [], fault_codes: [], symptoms: [], test_results: [], repair_options: [], parts_references: [] }
+    diagnostic_session: { session_id: makeId("session-"), selected_systems: [], fault_codes: [], symptoms: [], test_results: [], repair_options: [], parts_references: [] }
   };
   const identity = current.identity || {};
   const root = document.querySelector("main") || document.body;
+  const endpoint = String(window.AUTOLOGIC_DVLA_ENDPOINT || "").trim();
   const panel = document.createElement("section");
   panel.className = "al-vehicle-context";
   panel.setAttribute("aria-labelledby", "al-vehicle-title");
@@ -30,11 +32,13 @@
       .al-vgrid input,.al-vgrid select{display:block;width:100%;min-height:40px;margin-top:4px;padding:8px;border:1px solid #668093;border-radius:6px;background:#07131d;color:#fff;font:inherit}
       .al-vactions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
       .al-vactions button{min-height:40px;padding:8px 14px;border:0;border-radius:7px;background:#b9ed62;color:#07131d;font-weight:800;cursor:pointer}
+      .al-vactions button.secondary{background:#d4e4eb;color:#07131d}
+      .al-vactions button:disabled{opacity:.65;cursor:wait}
       .al-vstatus{font-size:12px;color:#d4e4eb}.al-vnotice{border-left:3px solid #e8bd68;padding-left:9px}
       @media(max-width:600px){.al-vehicle-context{margin:12px;padding:13px}}
     </style>
     <h2 id="al-vehicle-title">Your vehicle record</h2>
-    <p>Enter a registration or VIN, then confirm the vehicle details. This first release stores your record in this browser session and shares it with the connected AutoLogic tools.</p>
+    <p>Enter a registration or VIN, then confirm the vehicle details. This release stores your record in this browser session and shares it with connected AutoLogic tools.</p>
     <div class="al-vgrid">
       <label>UK registration<input id="al-reg" maxlength="8" autocomplete="off" placeholder="AB12 CDE"></label>
       <label>VIN<input id="al-vin" maxlength="17" autocomplete="off" placeholder="17-character VIN"></label>
@@ -43,39 +47,142 @@
       <label>Year<input id="al-year" inputmode="numeric" maxlength="4" placeholder="e.g. 2018"></label>
       <label>Engine / variant<input id="al-engine" maxlength="60" placeholder="e.g. 1.5 TDCi"></label>
       <label>Fuel type<select id="al-fuel"><option value="">Select if known</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Other / unsure</option></select></label>
+      <label>Engine capacity (cc)<input id="al-capacity" inputmode="numeric" maxlength="5" placeholder="DVLA value if available"></label>
+      <label>Colour<input id="al-colour" maxlength="30" placeholder="DVLA value if available"></label>
     </div>
-    <div class="al-vactions"><button type="button" id="al-save">Save and confirm vehicle</button><span class="al-vstatus" id="al-vstatus" role="status" aria-live="polite"></span></div>
-    <p class="al-vnotice">Important: automatic DVLA registration decoding and manufacturer VIN decoding are not connected in this release. No vehicle identity is inferred from a registration or VIN. Confirm the displayed details against the vehicle before using vehicle-specific guidance.</p>
+    <div class="al-vactions">
+      <button type="button" class="secondary" id="al-lookup" ${endpoint ? "" : "hidden"}>Look up registration</button>
+      <button type="button" id="al-save">Save and confirm vehicle</button>
+      <span class="al-vstatus" id="al-vstatus" role="status" aria-live="polite"></span>
+    </div>
+    <p class="al-vnotice">A DVLA lookup can return registration-based details such as make, year, fuel type and engine capacity. It does not establish the exact model, engine code, ECU, transmission, drivetrain or parts compatibility. Confirm the returned details against the vehicle. VIN entry is not decoded by this tool.</p>
   `;
   root.insertBefore(panel, root.firstChild);
-  const set = (id, value) => { const el = panel.querySelector("#" + id); if (el) el.value = value || ""; };
+  const field = id => panel.querySelector("#" + id);
+  const set = (id, value) => { const el = field(id); if (el) el.value = value || ""; };
   set("al-reg", identity.registration); set("al-vin", identity.vin); set("al-make", identity.make);
-  set("al-model", identity.model); set("al-year", identity.year); set("al-engine", identity.engine); set("al-fuel", identity.fuel_type);
-  // Reuse the shared vehicle record in the symptom checker rather than asking twice.
+  set("al-model", identity.model); set("al-year", identity.year); set("al-engine", identity.engine);
+  set("al-fuel", identity.fuel_type); set("al-capacity", identity.engine_capacity_cc); set("al-colour", identity.colour);
   [["make", identity.make], ["model", identity.model], ["year", identity.year], ["fuel", identity.fuel_type]].forEach(([id, value]) => {
-    const field = document.getElementById(id); if (field && value && !field.value) field.value = value;
+    const el = document.getElementById(id); if (el && value && !el.value) el.value = value;
   });
-  panel.querySelector("#al-save").addEventListener("click", () => {
-    const registration = clean(panel.querySelector("#al-reg").value).toUpperCase();
-    const vin = clean(panel.querySelector("#al-vin").value).toUpperCase();
-    if (!registration && !vin) { panel.querySelector("#al-vstatus").textContent = "Enter a registration or VIN to create the vehicle record."; return; }
-    if (registration && !validUkReg(registration)) { panel.querySelector("#al-vstatus").textContent = "Check the UK registration format, or enter the VIN instead."; return; }
-    if (vin && !validVin(vin)) { panel.querySelector("#al-vstatus").textContent = "A VIN should contain 17 characters (excluding I, O and Q)."; return; }
+
+  let dvlaLookup = null;
+  field("al-lookup").addEventListener("click", async () => {
+    if (!endpoint) return;
+    const registrationNumber = clean(field("al-reg").value).toUpperCase().replace(/\s+/g, "");
+    if (!validUkReg(registrationNumber)) {
+      field("al-vstatus").textContent = "Enter a registration using letters and numbers only.";
+      return;
+    }
+    let target;
+    try { target = new URL(endpoint); } catch (_) {
+      field("al-vstatus").textContent = "The vehicle lookup service is not configured correctly.";
+      return;
+    }
+    if (target.protocol !== "https:") {
+      field("al-vstatus").textContent = "The vehicle lookup service must use HTTPS.";
+      return;
+    }
+    const button = field("al-lookup");
+    button.disabled = true;
+    field("al-vstatus").textContent = "Contacting the vehicle enquiry service...";
+    try {
+      const response = await fetch(target.href, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ registrationNumber }),
+        cache: "no-store",
+        credentials: "omit"
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result?.error || "Vehicle lookup failed. Please try again.");
+      const v = result?.vehicle;
+      if (!v || !v.make) throw new Error("The service returned no usable vehicle details.");
+      set("al-reg", v.registrationNumber || registrationNumber);
+      set("al-make", v.make || "");
+      set("al-year", v.yearOfManufacture || "");
+      set("al-fuel", v.fuelType ? String(v.fuelType).toLowerCase().replace(/^./, c => c.toUpperCase()) : "");
+      set("al-capacity", v.engineCapacity || "");
+      set("al-colour", v.colour || "");
+      // Preserve provenance only while every DVLA-returned field remains unchanged.
+      dvlaLookup = {
+        source: "dvla-ves",
+        environment: result.environment || "unknown",
+        retrieved_at: new Date().toISOString(),
+        registration_number: registrationNumber,
+        returned_values: Object.fromEntries(
+          ["al-reg", "al-make", "al-year", "al-fuel", "al-capacity", "al-colour"]
+            .map(id => [id, clean(field(id).value).toUpperCase()])
+        )
+      };
+      field("al-vstatus").textContent = "DVLA data received. Check it against the vehicle, then select Save and confirm vehicle. Model and engine code remain unverified.";
+    } catch (error) {
+      dvlaLookup = null;
+      field("al-vstatus").textContent = error.message || "Vehicle lookup failed. You can enter details manually.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  ["al-reg", "al-make", "al-year", "al-fuel", "al-capacity", "al-colour"].forEach(id => {
+    field(id).addEventListener("input", () => {
+      if (!dvlaLookup) return;
+      const currentValue = clean(field(id).value).toUpperCase();
+      if (currentValue !== dvlaLookup.returned_values[id]) {
+        dvlaLookup = null;
+        field("al-vstatus").textContent = "A DVLA-returned field was changed. The record will be treated as customer-entered unless you perform a fresh lookup.";
+      }
+    });
+    field(id).addEventListener("change", () => {
+      if (!dvlaLookup) return;
+      const currentValue = clean(field(id).value).toUpperCase();
+      if (currentValue !== dvlaLookup.returned_values[id]) {
+        dvlaLookup = null;
+        field("al-vstatus").textContent = "A DVLA-returned field was changed. The record will be treated as customer-entered unless you perform a fresh lookup.";
+      }
+    });
+  });
+
+  field("al-save").addEventListener("click", () => {
+    const registration = clean(field("al-reg").value).toUpperCase().replace(/\s+/g, "");
+    const vin = clean(field("al-vin").value).toUpperCase();
+    if (!registration && !vin) { field("al-vstatus").textContent = "Enter a registration or VIN to create the vehicle record."; return; }
+    if (registration && !validUkReg(registration)) { field("al-vstatus").textContent = "Check the registration format, or enter the VIN instead."; return; }
+    if (vin && !validVin(vin)) { field("al-vstatus").textContent = "A VIN should contain 17 characters (excluding I, O and Q)."; return; }
     const next = read() || current;
-    const assistantValues = id => document.getElementById(id)?.value || "";
+    const assistantValue = id => document.getElementById(id)?.value || "";
     next.identity = {
-      registration, vin, make: clean(panel.querySelector("#al-make").value || assistantValues("make")), model: clean(panel.querySelector("#al-model").value || assistantValues("model")),
-      year: clean(panel.querySelector("#al-year").value || assistantValues("year")), engine: clean(panel.querySelector("#al-engine").value),
-      engine_code: next.identity?.engine_code || "", fuel_type: clean(panel.querySelector("#al-fuel").value || assistantValues("fuel")),
-      transmission: next.identity?.transmission || "", drivetrain: next.identity?.drivetrain || ""
+      registration, vin,
+      make: clean(field("al-make").value || assistantValue("make")),
+      model: clean(field("al-model").value || assistantValue("model")),
+      year: clean(field("al-year").value || assistantValue("year")),
+      engine: clean(field("al-engine").value),
+      engine_code: next.identity?.engine_code || "",
+      fuel_type: clean(field("al-fuel").value || assistantValue("fuel")),
+      engine_capacity_cc: clean(field("al-capacity").value),
+      colour: clean(field("al-colour").value),
+      transmission: next.identity?.transmission || "",
+      drivetrain: next.identity?.drivetrain || ""
     };
-    next.verification = { source: "customer-entered", status: "customer-confirmed-details", confirmed_by_customer: true };
-    if (!write(next)) { panel.querySelector("#al-vstatus").textContent = "Could not save in this browser session."; return; }
-    panel.querySelector("#al-vstatus").textContent = "Vehicle record saved for this browser session. The details are now available to connected tools.";
+    const lookupMatchesRegistration = Boolean(
+      dvlaLookup &&
+      dvlaLookup.registration_number === registration &&
+      ["al-reg", "al-make", "al-year", "al-fuel", "al-capacity", "al-colour"]
+        .every(id => clean(field(id).value).toUpperCase() === dvlaLookup.returned_values[id])
+    );
+    next.verification = {
+      source: lookupMatchesRegistration ? "dvla-ves" : "customer-entered",
+      status: "customer-confirmed-details",
+      confirmed_by_customer: true,
+      ...(lookupMatchesRegistration ? dvlaLookup : {})
+    };
+    if (!write(next)) { field("al-vstatus").textContent = "Could not save in this browser session."; return; }
+    field("al-vstatus").textContent = "Vehicle record saved for this browser session. DVLA provenance is retained where a lookup was completed.";
     document.dispatchEvent(new CustomEvent("autologic:vehicle-context-updated", { detail: next }));
   });
   const saved = read();
-  if (saved?.verification?.confirmed_by_customer) panel.querySelector("#al-vstatus").textContent = "A confirmed vehicle record is available in this browser session.";
+  if (saved?.verification?.confirmed_by_customer) field("al-vstatus").textContent = "A confirmed vehicle record is available in this browser session.";
   window.AutoLogicVehicleContext = {
     get: () => read(),
     updateDiagnostic: patch => { const v = read() || current; v.diagnostic_session = { ...v.diagnostic_session, ...patch }; write(v); return v; },

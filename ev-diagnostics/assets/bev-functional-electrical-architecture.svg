@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+<title id="title">BEV functional electrical architecture and energy paths</title>
+<desc id="desc">Generic battery electric vehicle functional diagram separating traction power, AC charging, DC charging, low-voltage supply and control communication. Not an OEM wiring diagram.</desc>
+<defs>
+ <marker id="arrOrange" markerWidth="10" markerHeight="10" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#ef8b22"/></marker>
+ <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#2878c8"/></marker>
+ <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#169b79"/></marker>
+ <marker id="arrPurple" markerWidth="10" markerHeight="10" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#8964c7"/></marker>
+ <style>
+ .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.box{fill:#fff;stroke:#26384d;stroke-width:2.5;rx:16}.h{font:700 30px Arial,sans-serif;fill:#14243a}.sub{font:400 18px Arial,sans-serif;fill:#52647a}.label{font:700 21px Arial,sans-serif;fill:#172b43}.small{font:400 17px Arial,sans-serif;fill:#43566d}.tiny{font:400 15px Arial,sans-serif;fill:#52647a}.section{font:700 22px Arial,sans-serif;fill:#16324f;letter-spacing:1px}.power{fill:none;stroke:#ef8b22;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrOrange)}.ac{fill:none;stroke:#2878c8;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrBlue)}.lv{fill:none;stroke:#169b79;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrGreen)}.data{fill:none;stroke:#8964c7;stroke-width:4;stroke-dasharray:12 9;stroke-linecap:round;marker-end:url(#arrPurple)}.divider{stroke:#d9e2ec;stroke-width:2}
+ </style>
+</defs>
+<rect class="bg" width="1600" height="1100"/>
+<text x="70" y="70" class="h" font-size="42">BEV FUNCTIONAL ELECTRICAL ARCHITECTURE</text>
+<text x="72" y="108" class="sub">Energy conversion, charging routes, low-voltage support and control communication</text>
+<rect x="55" y="140" width="1490" height="540" rx="24" class="panel"/>
+<text x="85" y="182" class="section">TRACTION POWER DOMAIN — PROPULSION AND REGENERATIVE ENERGY</text>
+<!-- main propulsion row -->
+<rect x="95" y="255" width="230" height="145" class="box"/>
+<text x="210" y="300" text-anchor="middle" class="label">TRACTION BATTERY</text>
+<text x="210" y="333" text-anchor="middle" class="small">DC energy storage</text>
+<text x="210" y="363" text-anchor="middle" class="tiny">BMS monitors and limits</text>
+<rect x="405" y="255" width="230" height="145" class="box"/>
+<text x="520" y="300" text-anchor="middle" class="label">HV DISTRIBUTION</text>
+<text x="520" y="333" text-anchor="middle" class="small">Switching / protection</text>
+<text x="520" y="363" text-anchor="middle" class="tiny">Pack and bus arrangement varies</text>
+<rect x="715" y="255" width="220" height="145" class="box"/>
+<text x="825" y="300" text-anchor="middle" class="label">TRACTION INVERTER</text>
+<text x="825" y="333" text-anchor="middle" class="small">DC ↔ controlled AC</text>
+<text x="825" y="363" text-anchor="middle" class="tiny">Controls motor electrical power</text>
+<rect x="1015" y="255" width="205" height="145" class="box"/>
+<text x="1117" y="300" text-anchor="middle" class="label">ELECTRIC MOTOR</text>
+<text x="1117" y="333" text-anchor="middle" class="small">Electrical ↔ mechanical</text>
+<text x="1117" y="363" text-anchor="middle" class="tiny">Torque / regeneration</text>
+<rect x="1300" y="255" width="200" height="145" class="box"/>
+<text x="1400" y="300" text-anchor="middle" class="label">DRIVETRAIN</text>
+<text x="1400" y="333" text-anchor="middle" class="small">Reduction / differential</text>
+<text x="1400" y="363" text-anchor="middle" class="tiny">Driven wheels</text>
+<path d="M325 325 H405" class="power"/><path d="M635 325 H715" class="power"/><path d="M935 325 H1015" class="power"/><path d="M1220 325 H1300" class="power"/>
+<text x="365" y="300" text-anchor="middle" class="tiny">DC bus</text><text x="675" y="300" text-anchor="middle" class="tiny">DC link</text><text x="975" y="300" text-anchor="middle" class="tiny">AC phases</text>
+<!-- reverse regen indication -->
+<path d="M1400 430 V470 H825 V410" fill="none" stroke="#ef8b22" stroke-width="5" stroke-dasharray="10 8" marker-end="url(#arrOrange)"/>
+<text x="1115" y="462" text-anchor="middle" class="tiny">Regeneration: mechanical energy returns through motor and inverter, subject to battery acceptance</text>
+<!-- charging panel -->
+<rect x="55" y="710" width="720" height="320" rx="24" class="panel"/>
+<text x="85" y="752" class="section">CHARGING — TWO DISTINCT VEHICLE PATHS</text>
+<rect x="90" y="790" width="175" height="85" class="box"/>
+<text x="177" y="825" text-anchor="middle" class="label">AC EVSE</text><text x="177" y="852" text-anchor="middle" class="tiny">AC supply</text>
+<rect x="330" y="790" width="175" height="85" class="box"/>
+<text x="417" y="825" text-anchor="middle" class="label">AC INLET</text><text x="417" y="852" text-anchor="middle" class="tiny">Detection / signalling</text>
+<rect x="570" y="790" width="165" height="85" class="box"/>
+<text x="652" y="825" text-anchor="middle" class="label">ON-BOARD</text><text x="652" y="852" text-anchor="middle" class="tiny">CHARGER (OBC)</text>
+<path d="M265 832 H330" class="ac"/><path d="M505 832 H570" class="ac"/>
+<path d="M652 875 V930 H210 V400" fill="none" stroke="#2878c8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrBlue)"/>
+<text x="425" y="918" text-anchor="middle" class="tiny">OBC converts AC to DC for battery charging</text>
+<rect x="90" y="945" width="175" height="65" class="box"/>
+<text x="177" y="985" text-anchor="middle" class="label">DC EVSE</text>
+<rect x="330" y="945" width="175" height="65" class="box"/>
+<text x="417" y="985" text-anchor="middle" class="label">DC INLET</text>
+<path d="M265 978 H330" class="ac"/>
+<path d="M505 978 H540 V650 H210 V400" fill="none" stroke="#2878c8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrBlue)"/>
+<text x="620" y="972" class="tiny">External DC conversion;</text><text x="620" y="994" class="tiny">OBC conversion stage bypassed</text>
+<!-- LV panel -->
+<rect x="810" y="710" width="735" height="320" rx="24" class="panel"/>
+<text x="840" y="752" class="section">LOW-VOLTAGE SUPPORT AND CONTROL</text>
+<rect x="855" y="805" width="220" height="115" class="box"/>
+<text x="965" y="850" text-anchor="middle" class="label">HV-to-LV DC-DC</text><text x="965" y="882" text-anchor="middle" class="small">Converts HV bus power</text>
+<rect x="1160" y="805" width="150" height="115" class="box"/>
+<text x="1235" y="850" text-anchor="middle" class="label">LV BATTERY</text><text x="1235" y="882" text-anchor="middle" class="small">12 V / other LV</text>
+<rect x="1380" y="805" width="130" height="115" class="box"/>
+<text x="1445" y="850" text-anchor="middle" class="label">LV LOADS</text><text x="1445" y="882" text-anchor="middle" class="small">ECUs / body</text>
+<path d="M635 400 V600 H965 V805" class="lv"/>
+<path d="M1075 862 H1160" class="lv"/><path d="M1310 862 H1380" class="lv"/>
+<text x="1080" y="600" class="tiny">LV supply path (functional)</text>
+<rect x="855" y="950" width="655" height="55" rx="12" fill="#f4f0fb" stroke="#8964c7" stroke-width="2"/>
+<text x="1182" y="984" text-anchor="middle" class="small">Control / diagnostic communication: BMS • VCU • inverter • OBC • thermal controllers</text>
+<path d="M210 400 V550 H855 V977" class="data"/>
+<path d="M825 400 V560 H1180 V950" class="data"/>
+<path d="M1117 400 V575 H1450 V950" class="data"/>
+<!-- legend / caution -->
+<rect x="55" y="1045" width="1490" height="40" rx="10" fill="#fff7e8" stroke="#e9c27b"/>
+<text x="75" y="1072" class="tiny">GENERIC FUNCTIONAL MODEL — not a wiring diagram, physical layout, connector pinout or isolation procedure. Confirm topology and OEM test data for the exact vehicle.</text>
+<g transform="translate(870 190)"><path d="M0 0 H60" class="power"/><text x="72" y="7" class="tiny">Traction energy</text><path d="M245 0 H305" class="ac"/><text x="317" y="7" class="tiny">Charging path</text><path d="M490 0 H550" class="lv"/><text x="562" y="7" class="tiny">LV supply</text><path d="M700 0 H760" class="data"/><text x="772" y="7" class="tiny">Control/data</text></g>
+</svg>

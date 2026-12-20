@@ -111,6 +111,29 @@ jobs:
             sleep 1
           done
           node .github/tests/website-smoke.cjs
+          mkdir -p /tmp/autologic-homepage-preview
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const desktop = await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
+            await desktop.goto('http://127.0.0.1:4173/', {waitUntil:'networkidle'});
+            await desktop.screenshot({path:'/tmp/autologic-homepage-preview/homepage-desktop.png',fullPage:true});
+            const mobile = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true});
+            await mobile.goto('http://127.0.0.1:4173/', {waitUntil:'networkidle'});
+            await mobile.screenshot({path:'/tmp/autologic-homepage-preview/homepage-mobile.png',fullPage:true});
+            console.log('Captured full-page desktop and mobile homepage preview screenshots from the pull-request branch.');
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+
+      - name: Upload rendered homepage preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: autologic-academy-homepage-preview
+          path: /tmp/autologic-homepage-preview/
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Validate privacy release disclosures and sitemap handling
         run: |
@@ -148,10 +171,15 @@ jobs:
           test -s releases/0.4.1/index.html
           node --check releases/0.4.1/app.js
           grep -q 'src="app.js"' releases/0.4.1/index.html
-          grep -q 'vehicleMake' releases/0.4.1/index.html
-          grep -q 'vehicleModel' releases/0.4.1/index.html
-          grep -q 'vehicleYear' releases/0.4.1/index.html
-          grep -q 'vehicleEngine' releases/0.4.1/index.html
+          grep -q 'vehicle-context.js' releases/0.4.1/index.html
+          grep -q 'AutoLogicVehicleContext' releases/0.4.1/app.js
+          grep -q 'function vehicleDetails' releases/0.4.1/app.js
+          grep -q 'vehicle_id' website/assets/vehicle-context.js
+          grep -q 'al-make' website/assets/vehicle-context.js
+          grep -q 'al-model' website/assets/vehicle-context.js
+          grep -q 'al-year' website/assets/vehicle-context.js
+          grep -q 'al-engine' website/assets/vehicle-context.js
+          grep -q 'customer-confirmed-details' website/assets/vehicle-context.js
           grep -q 'AUTOLOGIC_041' releases/0.4.1/app.js
           grep -q 'familyByPrefix' releases/0.4.1/app.js
           grep -q 'www.ebay.co.uk' releases/0.4.1/app.js
@@ -199,6 +227,8 @@ jobs:
           test -n "$APP_ROOT"
           cp releases/0.4.1/index.html "$APP_ROOT/index.html"
           cp releases/0.4.1/app.js "$APP_ROOT/app.js"
+          mkdir -p "$APP_ROOT/assets"
+          cp website/assets/vehicle-context.js "$APP_ROOT/assets/vehicle-context.js"
           python3 -m http.server 4174 --directory "$APP_ROOT" >/tmp/autologic-041.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
@@ -223,10 +253,15 @@ jobs:
             if (!(await page.locator('#detail').innerText()).includes('P0300')) throw new Error('P0300 detail did not render');
             const diagnosticText = await page.locator('.notice').innerText();
             if (!diagnosticText.includes('not proof that a named component has failed')) throw new Error('Diagnostic boundary disclosure missing from the visible page notice');
-            await page.locator('#vehicleMake').fill('Ford');
-            await page.locator('#vehicleModel').fill('Focus');
-            await page.locator('#vehicleYear').fill('2018');
-            await page.locator('#vehicleEngine').fill('1.5 TDCi');
+            await page.locator('#al-reg').fill('AB18 CDE');
+            await page.locator('#al-make').fill('Ford');
+            await page.locator('#al-model').fill('Focus');
+            await page.locator('#al-year').fill('2018');
+            await page.locator('#al-engine').fill('1.5 TDCi');
+            await page.locator('#al-save').click();
+            await page.waitForFunction(() => document.querySelector('#al-vstatus')?.textContent.includes('Vehicle record saved'));
+            const vehicleRecord = await page.evaluate(() => window.AutoLogicVehicleContext?.get()?.identity);
+            if (vehicleRecord?.make !== 'Ford' || vehicleRecord?.model !== 'Focus' || vehicleRecord?.year !== '2018' || vehicleRecord?.engine !== '1.5 TDCi') throw new Error('Shared vehicle context did not persist confirmed vehicle details');
             await page.locator('#q').fill('P0171');
             await page.locator('#results .result').first().waitFor({state:'visible',timeout:10000});
             await page.locator('#results .result').first().click();

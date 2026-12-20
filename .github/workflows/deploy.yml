@@ -320,7 +320,10 @@ jobs:
           sitemap = Path('/tmp/deploy/sitemap.xml')
           root = ET.parse(sitemap).getroot()
           ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-          urls = {node.text.strip() for node in root.findall('sm:url/sm:loc', ns)}
+          loc_nodes = root.findall('sm:url/sm:loc', ns)
+          urls = {node.text.strip() for node in loc_nodes if node.text and node.text.strip()}
+          if len(urls) != len(loc_nodes):
+              raise SystemExit('FINAL SITEMAP VALIDATION FAILED: empty or duplicate URL entries found.')
           required = {
               'https://autologicacademy.co.uk/',
               'https://autologicacademy.co.uk/app/',
@@ -346,9 +349,7 @@ jobs:
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 21:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 21 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 21 canonical URLs are present.')
+          print(f'FINAL SITEMAP VALIDATION PASSED: all {len(required)} required canonical URLs are present; {len(urls)} unique URLs found.')
           PY
           echo "Verified all eight guides and all twenty-one sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html

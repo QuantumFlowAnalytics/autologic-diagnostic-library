@@ -777,6 +777,16 @@ jobs:
       - name: Set up Pages
         uses: actions/configure-pages@v5
 
+      - name: Publish standalone homepage preview route and verify it
+        run: |
+          cp website/homepage-preview/index.html /tmp/deploy/homepage-preview.html
+          test -s /tmp/deploy/homepage-preview.html
+          grep -q 'Stop guessing.' /tmp/deploy/homepage-preview.html
+          grep -q '34 years of hands-on experience' /tmp/deploy/homepage-preview.html
+          test -s /tmp/deploy/autologic-hero-small.jpg
+          test -s /tmp/deploy/autologic-share-preview.webp
+          echo "Standalone homepage preview verified at /homepage-preview.html."
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

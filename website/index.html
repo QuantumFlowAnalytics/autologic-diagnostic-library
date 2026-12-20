@@ -132,58 +132,77 @@ footer{padding:28px 0;color:#93a8b5;font-size:11px;border-top:1px solid #1d3648}
 @media(max-width:900px){.nav{gap:12px}.navlinks{gap:13px;font-size:10px}}
 @media(max-width:580px){.start-grid{grid-template-columns:1fr}.start-card{min-height:0}.nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:9px}.navlinks{display:flex;order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:18px;padding:8px 0 5px;font-size:10px;scrollbar-width:thin}.logo{font-size:18px}.logo-mark{width:34px;height:34px}.logo-name small{font-size:7px;letter-spacing:.11em}.navbuy{padding:10px 12px;font-size:10px}.hero{padding:50px 0}.resourcegrid{grid-template-columns:1fr 1fr}.resource{min-height:165px;padding:17px 13px}.resource h3{font-size:15px}.proof b{font-size:18px}.proof span{font-size:9px}.methodgrid{grid-template-columns:1fr}.appbox{grid-template-columns:1fr}.academy{grid-template-columns:1fr}.academy-mark{display:none}section{padding:60px 0}.price-ribbon{gap:12px}.price-ribbon strong{font-size:27px}}
 .hero-caption{max-width:650px;margin:12px auto 0;color:#9db5c5;font-size:12px;letter-spacing:.13em;text-transform:uppercase;text-align:center}
-/* Homepage hero refresh — controlled override, December 2026 */
-header{background:#070b10f5}
-.nav{min-height:82px}
-.navlinks{gap:clamp(14px,2.2vw,30px);font-size:12px;letter-spacing:.04em;text-transform:none}
+/* Homepage hero — approved AutoLogic Academy visual reference */
+header{background:#071016f5;border-bottom:1px solid #163644}
+.nav{min-height:90px;height:90px}
+.logo{gap:14px;font-size:clamp(23px,2.5vw,34px);letter-spacing:-.025em}
+.logo-mark{width:112px;height:64px;border:0;border-radius:0;background:none;box-shadow:none}
+.logo-mark svg{width:100%;height:100%;filter:drop-shadow(0 0 5px #0ad8e8)}
+.logo-name strong{font-size:clamp(24px,2.55vw,36px);letter-spacing:-.035em}
+.logo-name strong span{color:#19dce9}
+.logo-name small{font-size:8px;letter-spacing:.16em}
+.logo-name:after{display:none}
+.navlinks{gap:clamp(18px,2.8vw,38px);font-size:14px;letter-spacing:0;text-transform:none}
 .navbuy{display:none}
-.hero-refresh{min-height:590px;padding:72px 0 58px;display:flex;align-items:center;isolation:isolate;background:#050c12}
-.hero-backdrop{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,rgba(3,10,15,.97) 0%,rgba(3,10,15,.88) 40%,rgba(3,10,15,.24) 78%,rgba(3,10,15,.16) 100%),linear-gradient(0deg,rgba(3,10,15,.62),transparent 45%),url('/autologic-share-preview.webp');background-size:cover;background-position:center 48%;opacity:1}
-.hero-refresh-inner{width:min(1280px,92%);margin:auto}
-.hero-copy{max-width:720px;position:relative;z-index:1}
-.hero-refresh .kicker{font-size:11px;letter-spacing:.2em;color:#19d9ed}
-.hero-refresh h1{font-size:clamp(48px,6.3vw,82px);line-height:.99;letter-spacing:-.055em;text-transform:none;font-style:normal;margin:18px 0 20px;color:#f8fbfd}
-.hero-refresh h1 span{color:#13d9ec;text-shadow:0 0 28px #13d5e855}
-.hero-refresh .lead{font-size:clamp(18px,2vw,23px);line-height:1.45;max-width:660px;color:#edf4f8;margin:0}
-.hero-actions{gap:14px;margin-top:32px;align-items:stretch}
-.hero-refresh .btn{min-height:62px;padding:17px 23px;border-radius:12px;font-size:15px;letter-spacing:0;text-transform:none;font-weight:800}
-.btn-primary-cyan{background:linear-gradient(110deg,#26f0f0,#09c6dc);color:#03131a;border:1px solid #52ffff;box-shadow:0 0 26px #00d9ed55}
-.btn-secondary-cyan{background:rgba(4,17,26,.86);color:#f5fbff;border:2px solid #12d8eb;box-shadow:inset 0 0 16px #0bcce522}
+.hero-refresh{position:relative;min-height:615px;padding:72px 0 62px;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#030a10}
+.hero-backdrop{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,rgba(2,9,14,.88) 0%,rgba(2,9,14,.72) 42%,rgba(2,9,14,.12) 78%,rgba(2,9,14,.08) 100%),linear-gradient(0deg,rgba(2,9,14,.56),transparent 48%),url('/autologic-hero-small.jpg');background-size:cover;background-position:center center;opacity:1}
+.hero-refresh-inner{width:min(1280px,94%);margin:auto}
+.hero-copy{max-width:730px;position:relative;z-index:1}
+.hero-refresh .kicker{display:none}
+.hero-refresh h1{font-size:clamp(52px,6.1vw,88px);line-height:.99;letter-spacing:-.055em;text-transform:none;font-style:normal;margin:8px 0 24px;color:#f8fbfd}
+.hero-refresh h1 span{color:#12dbe9;text-shadow:0 0 28px #13d5e855}
+.hero-refresh .lead{font-size:clamp(19px,2vw,25px);line-height:1.35;max-width:660px;color:#f0f5f8;margin:0}
+.hero-actions{display:flex;flex-direction:row;gap:16px;margin-top:38px;align-items:stretch;flex-wrap:wrap}
+.hero-refresh .btn{min-height:64px;padding:17px 22px;border-radius:12px;font-size:16px;letter-spacing:0;text-transform:none;font-weight:800}
+.btn-primary-cyan{background:linear-gradient(110deg,#28f0ef,#08c8db);color:#03131a;border:1px solid #52ffff;box-shadow:0 0 26px #00d9ed55}
+.btn-secondary-cyan{background:rgba(4,17,26,.9);color:#f5fbff;border:2px solid #12d8eb;box-shadow:inset 0 0 16px #0bcce522}
 .hero-refresh .btn:hover{transform:translateY(-2px);box-shadow:0 0 28px #0bd8ed66}
-.hero-disclaimer{font-size:12px;line-height:1.5;color:#c3d0d8;margin:15px 0 0;max-width:650px}
-.hero-offer{display:inline-block;margin-top:12px;padding:9px 12px;border-left:3px solid #16d8e9;background:#06141dc9;color:#c6d5de;font-size:11px;line-height:1.55;max-width:660px}
+.hero-disclaimer{font-size:12px;line-height:1.5;color:#d1dce2;margin:17px 0 0;max-width:650px}
+.hero-offer{display:inline-block;margin-top:12px;padding:9px 12px;border-left:3px solid #16d8e9;background:#06141dc9;color:#d1dce2;font-size:11px;line-height:1.55;max-width:660px}
 .hero-offer strong{color:#fff}
-.trust-strip{position:relative;background:linear-gradient(100deg,#07141d,#0b202c 52%,#07141d);border-top:1px solid #14d6e7;border-bottom:1px solid #14d6e7;box-shadow:0 0 22px #00d9e933}
-.trust-inner{width:min(1280px,94%);margin:auto;min-height:118px;display:grid;grid-template-columns:1.8fr 1fr 1.15fr 1.1fr;align-items:center;gap:0}
-.trust-experience,.trust-point{min-height:64px;display:flex;align-items:center;justify-content:center;gap:15px;padding:12px 18px;border-right:1px solid #2b6474}
+.trust-strip{position:relative;margin:0 auto 36px;width:min(1280px,96%);border:2px solid #16dbea;border-radius:24px;background:linear-gradient(100deg,rgba(4,19,28,.96),rgba(8,30,41,.96) 52%,rgba(4,19,28,.96));box-shadow:0 0 22px #00d9e933,inset 0 0 22px #00d9e91a}
+.trust-inner{width:100%;min-height:104px;display:grid;grid-template-columns:1.8fr 1fr 1.15fr 1.1fr;align-items:center;gap:0;padding:8px 12px}
+.trust-experience,.trust-point{min-height:64px;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px;border-right:1px solid #2b6474}
 .trust-experience{justify-content:flex-start}
-.trust-experience strong{font-size:clamp(19px,2.2vw,27px);line-height:1.15;color:#f7fbfd}
-.trust-emblem{font-size:36px;color:#e7f7fa}
-.trust-point span{font-size:28px;color:#13dbea}
+.trust-experience strong{font-size:clamp(18px,2vw,27px);line-height:1.15;color:#f7fbfd}
+.trust-emblem{font-size:38px;color:#e7f7fa}
+.trust-point span{font-size:29px;color:#13dbea}
 .trust-point b{font-size:13px;line-height:1.25;color:#f0f7fa;font-weight:700}
 .trust-point:last-child{border-right:0}
 @media(max-width:900px){
- .hero-refresh{min-height:560px;padding:58px 0 48px}
- .hero-backdrop{background-position:58% center}
- .hero-copy{max-width:650px}
- .trust-inner{grid-template-columns:1fr 1fr;padding:12px 0}
- .trust-experience,.trust-point{border-right:0;border-bottom:1px solid #2b6474;justify-content:flex-start}
- .trust-point:nth-last-child(-n+2){border-bottom:0}
+ .nav{min-height:82px;height:auto}
+ .logo-mark{width:82px;height:54px}
+ .navlinks{gap:16px;font-size:12px}
+ .hero-refresh{min-height:580px;padding:60px 0 52px}
+ .hero-backdrop{background-position:57% center}
+ .hero-copy{max-width:690px}
+ .trust-inner{grid-template-columns:1.5fr 1fr 1fr 1fr}
+ .trust-experience,.trust-point{padding:10px 8px;gap:9px}
+ .trust-experience strong{font-size:18px}
+ .trust-point b{font-size:11px}
 }
 @media(max-width:580px){
- .nav{min-height:0}
+ .nav{min-height:0;height:auto;padding:10px 0;gap:8px}
+ .logo{gap:8px;font-size:19px}
+ .logo-mark{width:38px;height:38px}
+ .logo-name strong{font-size:19px;letter-spacing:-.03em}
+ .logo-name small{font-size:6px;letter-spacing:.12em}
  .navlinks{display:none}
- .hero-refresh{min-height:610px;padding:54px 0 42px}
- .hero-backdrop{background-image:linear-gradient(90deg,rgba(3,10,15,.96),rgba(3,10,15,.73)),linear-gradient(0deg,rgba(3,10,15,.7),transparent 60%),url('/autologic-share-preview.webp');background-position:62% center}
- .hero-refresh h1{font-size:clamp(43px,12vw,59px);margin:14px 0 18px}
- .hero-refresh .lead{font-size:18px}
- .hero-actions{display:grid;grid-template-columns:1fr;gap:11px;margin-top:25px}
+ .nav-menu-btn{display:flex;min-width:160px;min-height:52px;margin:0 0 0 auto}
+ .hero-refresh{min-height:0;padding:58px 0 44px}
+ .hero-backdrop{background-image:linear-gradient(90deg,rgba(2,9,14,.88),rgba(2,9,14,.62)),linear-gradient(0deg,rgba(2,9,14,.72),transparent 55%),url('/autologic-hero-small.jpg');background-position:57% center}
+ .hero-refresh h1{font-size:clamp(43px,11.8vw,59px);line-height:1.02;margin:12px 0 19px}
+ .hero-refresh .lead{font-size:18px;line-height:1.4}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:11px;margin-top:26px}
  .hero-refresh .btn{width:100%;min-height:58px;font-size:14px}
  .hero-disclaimer{font-size:11px}
- .trust-inner{grid-template-columns:1fr 1fr;width:94%;padding:9px 0}
- .trust-experience{grid-column:1/-1;border-bottom:1px solid #2b6474;min-height:66px}
+ .hero-offer{font-size:10px}
+ .trust-strip{width:94%;margin:0 auto 28px;border-radius:0 0 16px 16px}
+ .trust-inner{grid-template-columns:1fr 1fr;width:100%;padding:8px}
+ .trust-experience{grid-column:1/-1;border-right:0;border-bottom:1px solid #2b6474;min-height:68px}
  .trust-experience strong{font-size:20px}
- .trust-point{min-height:60px;padding:10px 7px;gap:9px}
+ .trust-point{min-height:60px;padding:10px 7px;gap:8px;border-right:0;border-bottom:1px solid #2b6474;justify-content:flex-start}
+ .trust-point:last-child{grid-column:1/-1;border-bottom:0}
  .trust-point span{font-size:23px}
  .trust-point b{font-size:11px}
 }
@@ -193,7 +212,7 @@ header{background:#070b10f5}
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="/">
-<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M3 18h7l3-8 5 14 3-8h8" stroke="#20d9f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5h22" stroke="#f02d35" stroke-width="2" stroke-linecap="round"/></svg></span>
+<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 112 64" fill="none"><path d="M27 5l5-4h10l5 4 7 1 5-3 8 6-2 7 4 6 7 3v10l-7 3-4 6 2 7-8 5-6-3-7 2-5 5H31l-4-6-7-3-6 3-7-6 2-7-4-6V25l7-3 4-6-2-7 8-5 6 3z" stroke="#10dbea" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 36h15l8-10h24l11 10h7v10H8z" stroke="#f5fbff" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 36l7-8h26l9 8M5 53h13l5-8 6 14 5-8h15" stroke="#10dbea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="logo-name"><strong>AUTO<span>LOGIC ACADEMY</span></strong><small>Independent Automotive Diagnostic Education</small></span></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="#resources">Toolkit</a><a href="#start-here">Free Tools</a><a href="/learning-centre/">Training</a><a href="/about/">About</a></nav>
 <div class="nav-actions">

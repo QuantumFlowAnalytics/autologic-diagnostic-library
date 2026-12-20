@@ -145,7 +145,7 @@ header{background:#071016f5;border-bottom:1px solid #163644}
 .navlinks{gap:clamp(18px,2.8vw,38px);font-size:14px;letter-spacing:0;text-transform:none}
 .navbuy{display:none}
 .hero-refresh{position:relative;min-height:615px;padding:72px 0 62px;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#030a10}
-.hero-backdrop{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,rgba(2,9,14,.88) 0%,rgba(2,9,14,.72) 42%,rgba(2,9,14,.12) 78%,rgba(2,9,14,.08) 100%),linear-gradient(0deg,rgba(2,9,14,.56),transparent 48%),url('/autologic-share-preview.webp');background-size:cover;background-position:center center;opacity:1}
+.hero-backdrop{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,rgba(2,9,14,.88) 0%,rgba(2,9,14,.72) 42%,rgba(2,9,14,.12) 78%,rgba(2,9,14,.08) 100%),linear-gradient(0deg,rgba(2,9,14,.56),transparent 48%),url('/autologic-hero-background.webp');background-size:cover;background-position:center center;opacity:1}
 .hero-refresh-inner{width:min(1280px,94%);margin:auto}
 .hero-copy{max-width:730px;position:relative;z-index:1}
 .hero-refresh .kicker{display:none}
@@ -190,7 +190,7 @@ header{background:#071016f5;border-bottom:1px solid #163644}
  .navlinks{display:none}
  .nav-menu-btn{display:flex;min-width:160px;min-height:52px;margin:0 0 0 auto}
  .hero-refresh{min-height:0;padding:58px 0 44px}
- .hero-backdrop{background-image:linear-gradient(90deg,rgba(2,9,14,.88),rgba(2,9,14,.62)),linear-gradient(0deg,rgba(2,9,14,.72),transparent 55%),url('/autologic-share-preview.webp');background-position:57% center}
+ .hero-backdrop{background-image:linear-gradient(90deg,rgba(2,9,14,.88),rgba(2,9,14,.62)),linear-gradient(0deg,rgba(2,9,14,.72),transparent 55%),url('/autologic-hero-background.webp');background-position:57% center}
  .hero-refresh h1{font-size:clamp(43px,11.8vw,59px);line-height:1.02;margin:12px 0 19px}
  .hero-refresh .lead{font-size:18px;line-height:1.4}
  .hero-actions{display:grid;grid-template-columns:1fr;gap:11px;margin-top:26px}
@@ -207,13 +207,52 @@ header{background:#071016f5;border-bottom:1px solid #163644}
  .trust-point b{font-size:11px}
 }
 
+
+/* Final approved homepage composition: supplied workshop backdrop and responsive layout. */
+.logo-name strong{font-size:clamp(25px,2.6vw,36px);font-weight:850;letter-spacing:-.045em;text-transform:none}
+.logo-name strong span{color:#16d9e8}
+.logo-name small{font-size:8px;letter-spacing:.16em;white-space:nowrap}
+.hero-backdrop{background-image:linear-gradient(90deg,rgba(2,9,14,.76) 0%,rgba(2,9,14,.62) 43%,rgba(2,9,14,.08) 78%,rgba(2,9,14,.04) 100%),linear-gradient(0deg,rgba(2,9,14,.42),transparent 48%),url('/autologic-hero-background.webp');background-size:cover;background-position:center center}
+.hero-refresh{min-height:615px;padding:64px 0 52px}
+.hero-refresh h1{font-size:clamp(54px,6.15vw,82px);line-height:1.02;letter-spacing:-.055em}
+.hero-refresh .lead{font-size:clamp(19px,2vw,25px);line-height:1.3}
+.hero-actions{margin-top:34px;gap:16px}
+.hero-refresh .btn{min-height:64px;border-radius:12px;padding:16px 21px}
+.trust-strip{margin-top:0;margin-bottom:34px;border-radius:24px}
+.trust-emblem svg{width:64px;height:64px;display:block}
+.trust-point span svg{width:36px;height:36px;display:block}
+@media(max-width:900px){.hero-refresh{min-height:580px}.hero-backdrop{background-position:57% center}}
+@media(max-width:580px){
+ .nav{padding:12px 0 14px;gap:10px}
+ .logo{width:100%;font-size:19px;gap:9px}
+ .logo-mark{width:48px;height:42px;flex:0 0 48px}
+ .logo-name strong{font-size:clamp(18px,5.2vw,22px)}
+ .logo-name small{font-size:6px;letter-spacing:.09em;white-space:normal;line-height:1.35}
+ .nav-actions{width:100%;justify-content:flex-end}
+ .nav-menu-btn{min-width:100%;margin:0}
+ .hero-refresh{min-height:0;padding:44px 0 38px}
+ .hero-backdrop{background-image:linear-gradient(90deg,rgba(2,9,14,.82),rgba(2,9,14,.56)),linear-gradient(0deg,rgba(2,9,14,.68),transparent 60%),url('/autologic-hero-background.webp');background-position:60% center}
+ .hero-refresh h1{font-size:clamp(42px,11.5vw,56px);line-height:1.02;margin:12px 0 18px}
+ .hero-refresh .lead{font-size:17px;line-height:1.42}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:11px;margin-top:25px}
+ .hero-refresh .btn{width:100%;min-height:58px;font-size:14px}
+ .trust-strip{width:94%;margin:0 auto 28px;border-radius:16px}
+ .trust-inner{grid-template-columns:1fr 1fr;padding:8px}
+ .trust-experience{grid-column:1/-1;min-height:70px}
+ .trust-experience strong{font-size:18px}
+ .trust-point{min-height:62px;gap:7px;padding:9px 6px}
+ .trust-point b{font-size:10px}
+ .trust-point span svg{width:28px;height:28px}
+ .trust-emblem svg{width:48px;height:48px}
+}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="/">
 <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 112 64" fill="none"><path d="M27 5l5-4h10l5 4 7 1 5-3 8 6-2 7 4 6 7 3v10l-7 3-4 6 2 7-8 5-6-3-7 2-5 5H31l-4-6-7-3-6 3-7-6 2-7-4-6V25l7-3 4-6-2-7 8-5 6 3z" stroke="#10dbea" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 36h15l8-10h24l11 10h7v10H8z" stroke="#f5fbff" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 36l7-8h26l9 8M5 53h13l5-8 6 14 5-8h15" stroke="#10dbea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<span class="logo-name"><strong>AUTO<span>LOGIC ACADEMY</span></strong><small>Independent Automotive Diagnostic Education</small></span></a>
+<span class="logo-name"><strong>AutoLogic <span>Academy</span></strong><small>DIAGNOSTICS&nbsp; • &nbsp;TRAINING&nbsp; • &nbsp;TOOLS&nbsp; • &nbsp;REAL-WORLD KNOW-HOW</small></span></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="#resources">Toolkit</a><a href="#start-here">Free Tools</a><a href="/learning-centre/">Training</a><a href="/about/">About</a></nav>
 <div class="nav-actions">
 <button class="nav-menu-btn" id="academy-menu-open" type="button" aria-controls="academy-menu-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>MENU</span><span aria-hidden="true">⌄</span></button>
@@ -273,16 +312,16 @@ header{background:#071016f5;border-bottom:1px solid #163644}
 <a class="btn btn-secondary-cyan" data-analytics="toolkit-primary-hero" href="https://payhip.com/b/tiKwM?utm_source=autologicacademy&amp;utm_medium=website&amp;utm_campaign=launch_offer" target="_blank" rel="noopener">🛒&nbsp; Diagnostic Toolkit – £16.99</a>
 </div>
 <p class="hero-disclaimer">Free DTC lookup is an online reference tool. It does not connect directly to a vehicle ECU or read live vehicle data.</p>
-<div class="hero-offer">Use <strong>AUTOFIRST3</strong> at checkout to save £3 from the £19.99 standard price. Offer ends 22 December 2026 at 11:59 pm GMT, or when the 25-use limit is reached.</div>
+
 </div>
 </div>
 </section>
 <div class="trust-strip" aria-label="AutoLogic Academy experience and approach">
 <div class="trust-inner">
-<div class="trust-experience"><span class="trust-emblem" aria-hidden="true">⚒</span><strong>34 years of hands-on experience</strong></div>
-<div class="trust-point"><span aria-hidden="true">◇</span><b>Master Tech Led</b></div>
-<div class="trust-point"><span aria-hidden="true">▣</span><b>Step-by-Step Fault Trees</b></div>
-<div class="trust-point"><span aria-hidden="true">⚙</span><b>Evidence-Led Methods</b></div>
+<div class="trust-experience"><span class="trust-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 52C1 37 5 16 18 7M55 52C63 37 59 16 46 7M12 15l-5-2m9 12-7-1m8 12-7 2m43-23 5-2m-9 12 7-1m-8 12 7 2"/><path d="m19 43 22-22 5 5-22 22zM17 47l6-6m15-24 5-5 5 5-5 5M24 20l-4-4 5-5 7 7"/></g></svg></span><strong>34 years of hands-on experience</strong></div>
+<div class="trust-point"><span aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M18 3 30 8v9c0 8-5 13-12 16C11 30 6 25 6 17V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m11 18 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span><b>Master<br>Tech Led</b></div>
+<div class="trust-point"><span aria-hidden="true"><svg viewBox="0 0 40 36"><path d="M5 23h4l4-10h14l6 10h3v7H5zM12 13l2-5h12l3 5M10 30a3 3 0 1 0 6 0m11 0a3 3 0 1 0 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><b>Step-by-Step<br>Fault Trees</b></div>
+<div class="trust-point"><span aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M18 3 22 5 26 4 29 8 33 10 32 15 34 19 31 23 32 28 27 30 25 34 20 33 16 35 12 32 7 32 6 27 2 24 4 19 2 15 6 11 7 6 12 7 16 4z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="19" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span><b>Evidence-Led<br>Methods</b></div>
 </div>
 </div>
 <section class="reservation-promo" id="course-reservation">

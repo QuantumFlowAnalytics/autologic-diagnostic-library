@@ -288,6 +288,9 @@ jobs:
           cp website/technical-procedures/index.html /tmp/deploy/technical-procedures/index.html
           mkdir -p /tmp/deploy/about
           cp website/about/index.html /tmp/deploy/about/index.html
+          mkdir -p /tmp/deploy/homepage-preview
+          cp website/homepage-preview/index.html /tmp/deploy/homepage-preview/index.html
+          test -s /tmp/deploy/homepage-preview/index.html
           mkdir -p /tmp/deploy/diagnostic-assistant
           cp website/diagnostic-assistant/index.html /tmp/deploy/diagnostic-assistant/index.html
           test -f /tmp/deploy/electric-vehicle-diagnostics/index.html

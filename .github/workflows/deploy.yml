@@ -1,15 +1,15 @@
-name: Deploy AutoLogic PWA to GitHub Pages
+name: Validate AutoLogic PWA and website build
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   actions: read
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -768,14 +768,8 @@ jobs:
           print('Privacy content checks passed: confirmed controller identity and GA4 retention values; privacy page remains noindex.')
           PY
 
-      - name: Add custom domain for GitHub Pages
-        run: echo 'autologicacademy.co.uk' > /tmp/deploy/CNAME
-
       - name: Publish IndexNow verification key
         run: cp 59992ad8b3a841b9ad00203cdb4a9438.txt /tmp/deploy/59992ad8b3a841b9ad00203cdb4a9438.txt
-
-      - name: Set up Pages
-        uses: actions/configure-pages@v5
 
       - name: Publish standalone homepage preview route and verify it
         run: |
@@ -787,57 +781,9 @@ jobs:
           test -s /tmp/deploy/autologic-share-preview.webp
           echo "Standalone homepage preview verified at /homepage-preview.html."
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          name: pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /tmp/deploy
-
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: "${{ steps.deployment.outputs.page_url }}"
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Verify the preview over public HTTP after deployment
-        env:
-          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+      - name: Preserve validated build as CI output only
         run: |
-          set -euo pipefail
-          PAGES_BASE="${PAGES_URL%/}/"
-          CUSTOM_URL="https://autologicacademy.co.uk/homepage-preview.html"
-          PROJECT_URL="${PAGES_BASE}homepage-preview.html"
-          verify_url() {
-            local url="$1"
-            local output
-            output="$(mktemp)"
-            echo "Checking public URL: $url"
-            if curl --location --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors "$url" --output "$output"; then
-              if grep -q 'Stop guessing.' "$output" && grep -q '34 years of hands-on experience' "$output"; then
-                echo "PUBLIC PREVIEW VERIFIED: $url"
-                rm -f "$output"
-                return 0
-              fi
-              echo "HTTP response did not contain the expected preview markers."
-            else
-              echo "URL did not return a successful HTTP response."
-            fi
-            rm -f "$output"
-            return 1
-          }
-          if verify_url "$CUSTOM_URL"; then
-            echo "PREVIEW_URL=$CUSTOM_URL" >> "$GITHUB_ENV"
-          elif verify_url "$PROJECT_URL"; then
-            echo "PREVIEW_URL=$PROJECT_URL" >> "$GITHUB_ENV"
-          else
-            echo "DEPLOYMENT BLOCKED: neither the custom-domain nor GitHub Pages preview URL served the expected HTML."
-            exit 1
-          fi
+          test -s /tmp/deploy/index.html
+          test -s /tmp/deploy/app/index.html
+          test -s /tmp/deploy/app/data/generic.min.json
+          echo "Build and release checks passed. This workflow does not publish GitHub Pages; the Academy combined-site workflow is the sole publisher."

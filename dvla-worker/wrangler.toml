@@ -1,0 +1,10 @@
+name = "autologic-dvla-ves-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-18"
+
+# Initial edge limit: 5 requests per client IP per 60 seconds.
+# Confirm the approved DVLA request allowance before production.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }

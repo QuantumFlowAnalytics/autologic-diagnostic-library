@@ -27,7 +27,7 @@ function json(data, status, origin) {
 async function readJsonLimited(request) {
   const declaredLength = request.headers.get("Content-Length");
   if (declaredLength !== null) {
-    if (!/^\\d+$/.test(declaredLength)) throw new Error("invalid-length");
+    if (!/^\d+$/.test(declaredLength)) throw new Error("invalid-length");
     if (Number(declaredLength) > MAX_BODY_BYTES) throw new Error("too-large");
   }
   if (!request.body) throw new Error("invalid-json");
@@ -117,7 +117,7 @@ export default {
     }
     if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "A JSON object is required." }, 400, allowedOrigin);
 
-    const registrationNumber = String(body?.registrationNumber || "").toUpperCase().replace(/\\s+/g, "");
+    const registrationNumber = String(body?.registrationNumber || "").toUpperCase().replace(/\s+/g, "");
     if (!/^[A-Z0-9]{1,8}$/.test(registrationNumber)) return json({ error: "Enter a valid registration using letters and numbers only." }, 400, allowedOrigin);
 
     const environment = String(env.DVLA_VES_ENV || "uat").toLowerCase();

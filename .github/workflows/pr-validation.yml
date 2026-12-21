@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node --check dvla-worker/src/index.js
+          node --input-type=module --check < dvla-worker/src/index.js
           grep -Fq 'env.RATE_LIMITER.limit({ key: clientIp })' dvla-worker/src/index.js
           grep -Fq 'name = "RATE_LIMITER"' dvla-worker/wrangler.toml
           grep -Fq 'limit = 5, period = 60' dvla-worker/wrangler.toml

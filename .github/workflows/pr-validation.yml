@@ -3,6 +3,8 @@ name: Validate AutoLogic website changes
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [feature/dvla-ves-clean-mainline-2026-12]
 
 permissions:
   contents: read

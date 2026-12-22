@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<meta name="robots" content="noindex,nofollow">
+<title>DVLA UAT Test Facility | AutoLogic Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#070a0e;--panel:#101d28;--line:#29485d;--cyan:#13d5e8;--text:#f5f8fa;--muted:#b7c7d1;--red:#f02d35;--green:#63d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#12334a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 Arial,Helvetica,sans-serif}.wrap{width:min(760px,92%);margin:0 auto;padding:34px 0 60px}
+.brand{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:14px 0}p{color:var(--muted)}.panel{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:14px;background:#101d28ed;box-shadow:0 18px 55px #0007}.flag{display:inline-block;padding:5px 10px;border:1px solid #8d7830;border-radius:20px;color:#ffe08a;font-size:12px;font-weight:800;letter-spacing:.08em}.field{display:grid;gap:8px;margin:22px 0 14px}label{font-weight:800}input{width:100%;padding:15px 14px;border:1px solid #496477;border-radius:8px;background:#07131c;color:#fff;font-size:20px;letter-spacing:.08em;text-transform:uppercase}input:focus,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}button{border:0;border-radius:8px;padding:14px 20px;background:linear-gradient(110deg,#0878d9,#13a9cb);color:#fff;font-size:14px;font-weight:900;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hint{font-size:13px}.result{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:10px;background:#07131c;overflow-wrap:anywhere}.result[hidden]{display:none}.status{font-size:20px;font-weight:900;margin-bottom:8px}.status.ok{color:var(--green)}.status.bad{color:#ff858b}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.item{padding:12px;background:#102433;border-radius:7px}.item small{display:block;color:#9fb4c2;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.item strong{display:block;margin-top:3px;overflow-wrap:anywhere}.raw{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;color:#c6d4dd;margin-top:14px}.foot{margin-top:20px;font-size:12px;color:#9fb0bc}@media(max-width:520px){.panel{padding:18px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand">AutoLogic Academy · Diagnostic tools</div>
+<h1>DVLA vehicle lookup test</h1>
+<p>Controlled test of the AutoLogic vehicle-enquiry connection. This page sends the registration to the AutoLogic Cloudflare Worker, which securely forwards the request to DVLA.</p>
+<div class="panel">
+<span class="flag">UAT TEST ENVIRONMENT ONLY</span>
+<div class="field">
+<label for="registration">Vehicle registration</label>
+<input id="registration" name="registration" value="AA19AAA" maxlength="8" autocomplete="off" spellcheck="false" aria-describedby="registration-help">
+</div>
+<p id="registration-help" class="hint">The default is DVLA's published UAT test registration. No live vehicle record is being requested.</p>
+<div class="actions"><button id="run" type="button">Run DVLA test</button><span id="progress" class="hint" role="status" aria-live="polite"></span></div>
+<section id="result" class="result" aria-live="polite" hidden>
+<div id="status" class="status"></div>
+<div id="message"></div>
+<div id="vehicle" class="grid"></div>
+<pre id="details" class="raw"></pre>
+</section>
+</div>
+<p class="foot">Security: the DVLA API key remains in the encrypted Worker secret and is never sent to this page. This test page does not save registrations or responses in browser storage. UAT responses are test data, not confirmation of a real vehicle's details.</p>
+</main>
+<script src="/assets/dvla-config.js"></script>
+<script>
+(() => {
+  const button = document.getElementById("run");
+  const input = document.getElementById("registration");
+  const progress = document.getElementById("progress");
+  const result = document.getElementById("result");
+  const status = document.getElementById("status");
+  const message = document.getElementById("message");
+  const vehicle = document.getElementById("vehicle");
+  const details = document.getElementById("details");
+  const labels = {
+    registrationNumber: "Registration",
+    make: "Make",
+    colour: "Colour",
+    yearOfManufacture: "Year of manufacture",
+    monthOfFirstRegistration: "First registered",
+    fuelType: "Fuel type",
+    engineCapacity: "Engine capacity (cc)",
+    co2Emissions: "CO₂ emissions (g/km)",
+    euroStatus: "Euro status"
+  };
+  function showItem(label, value) {
+    const box = document.createElement("div");
+    box.className = "item";
+    const caption = document.createElement("small");
+    caption.textContent = label;
+    const text = document.createElement("strong");
+    text.textContent = String(value);
+    box.append(caption, text);
+    vehicle.append(box);
+  }
+  button.addEventListener("click", async () => {
+    const registrationNumber = input.value.toUpperCase().replace(/\s+/g, "");
+    input.value = registrationNumber;
+    result.hidden = false;
+    vehicle.replaceChildren();
+    details.textContent = "";
+    message.textContent = "";
+    status.className = "status";
+    if (!/^[A-Z0-9]{1,8}$/.test(registrationNumber)) {
+      status.textContent = "Input not sent";
+      status.classList.add("bad");
+      message.textContent = "Enter a registration using letters and numbers only.";
+      return;
+    }
+    const endpoint = window.AUTOLOGIC_DVLA_ENDPOINT;
+    if (!endpoint) {
+      status.textContent = "Test endpoint not configured";
+      status.classList.add("bad");
+      message.textContent = "The UAT Worker endpoint has not been configured.";
+      return;
+    }
+    button.disabled = true;
+    progress.textContent = "Contacting the UAT service…";
+    status.textContent = "Request in progress";
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ registrationNumber })
+      });
+      let data;
+      try { data = await response.json(); }
+      catch (_) { data = { error: "The Worker returned a response that was not valid JSON." }; }
+      status.textContent = "HTTP " + response.status + (response.ok ? " · Success" : " · Request failed");
+      status.classList.add(response.ok ? "ok" : "bad");
+      if (response.ok && data.vehicle && typeof data.vehicle === "object") {
+        message.textContent = "The Worker received a successful DVLA UAT response.";
+        for (const [key, label] of Object.entries(labels)) {
+          if (data.vehicle[key] !== undefined && data.vehicle[key] !== null && data.vehicle[key] !== "") {
+            showItem(label, data.vehicle[key]);
+          }
+        }
+        showItem("Source", data.source || "Not supplied");
+        showItem("Environment", data.environment || "Not supplied");
+      } else {
+        message.textContent = data.error || "The request did not return vehicle data.";
+      }
+      details.textContent = "Response received: " + new Date().toLocaleString("en-GB") +
+        "\nHTTP status: " + response.status +
+        "\nWorker response: " + JSON.stringify(data, null, 2);
+    } catch (error) {
+      status.textContent = "No HTTP response";
+      status.classList.add("bad");
+      message.textContent = "The browser could not complete the request. Check the Worker deployment and browser connection.";
+      details.textContent = "Browser error: " + String(error && error.message ? error.message : error);
+    } finally {
+      button.disabled = false;
+      progress.textContent = "";
+    }
+  });
+})();
+</script>
+</body>
+</html>

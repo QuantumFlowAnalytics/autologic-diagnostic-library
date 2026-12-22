@@ -2,7 +2,12 @@ name = "autologic-dvla-ves-proxy"
 main = "src/index.js"
 compatibility_date = "2026-12-18"
 
+[vars]
+ALLOWED_ORIGIN = "https://autologicacademy.co.uk"
+DVLA_VES_ENV = "uat"
+
 # Initial edge limit: 5 requests per client IP per 60 seconds.
+# Cloudflare enforces this per location; it is not a strict global ceiling.
 # Confirm the approved DVLA request allowance before production.
 [[ratelimits]]
 name = "RATE_LIMITER"

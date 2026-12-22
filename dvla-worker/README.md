@@ -61,3 +61,7 @@ The browser vehicle record remains session-only. Before public use, review the p
 ## Security notes
 
 CORS is not authentication. The Cloudflare rate limiter is one abuse-control layer, not a complete authentication system. Cloudflare's simple rate limiting is enforced per location and can exceed the configured threshold; do not describe it as a strict global quota.
+
+## Git-connected deployment trigger
+
+The Cloudflare Git integration was connected after the validated source commit. This documentation-only commit is intended to trigger the first production-branch build for the existing UAT Worker. It does not change website code, enable the website endpoint, or authorise a production DVLA API key.

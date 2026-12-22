@@ -44,8 +44,9 @@
       <label>Engine / variant<input id="al-engine" maxlength="60" placeholder="e.g. 1.5 TDCi"></label>
       <label>Fuel type<select id="al-fuel"><option value="">Select if known</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Other / unsure</option></select></label>
     </div>
-    <div class="al-vactions"><button type="button" id="al-save">Save and confirm vehicle</button><span class="al-vstatus" id="al-vstatus" role="status" aria-live="polite"></span></div>
-    <p class="al-vnotice">Important: automatic DVLA registration decoding and manufacturer VIN decoding are not connected in this release. No vehicle identity is inferred from a registration or VIN. Confirm the displayed details against the vehicle before using vehicle-specific guidance.</p>
+    <div class="al-vactions"><button type="button" id="al-dvla-lookup">Test DVLA registration (UAT)</button><button type="button" id="al-save">Save and confirm vehicle</button><span class="al-vstatus" id="al-vstatus" role="status" aria-live="polite"></span></div>
+    <div id="al-dvla-result" class="al-vnotice" role="status" aria-live="polite" hidden></div>
+    <p class="al-vnotice">DVLA lookup is currently restricted to the UAT test service. It does not retrieve live vehicle records. Confirm any returned test data before saving the vehicle record.</p>
   `;
   root.insertBefore(panel, root.firstChild);
   const set = (id, value) => { const el = panel.querySelector("#" + id); if (el) el.value = value || ""; };
@@ -54,6 +55,54 @@
   // Reuse the shared vehicle record in the symptom checker rather than asking twice.
   [["make", identity.make], ["model", identity.model], ["year", identity.year], ["fuel", identity.fuel_type]].forEach(([id, value]) => {
     const field = document.getElementById(id); if (field && value && !field.value) field.value = value;
+  });
+  panel.querySelector("#al-dvla-lookup").addEventListener("click", async () => {
+    const registrationNumber = clean(panel.querySelector("#al-reg").value).toUpperCase().replace(/\s+/g, "");
+    const result = panel.querySelector("#al-dvla-result");
+    const button = panel.querySelector("#al-dvla-lookup");
+    result.hidden = false;
+    result.textContent = "";
+    if (!registrationNumber || !validUkReg(registrationNumber)) {
+      result.textContent = "Enter a correctly formatted UK registration before running the UAT test.";
+      return;
+    }
+    const endpoint = "https://autologic-dvla-ves-proxy.autologic-academy.workers.dev/api/vehicle-enquiry";
+    button.disabled = true;
+    result.textContent = "Contacting DVLA UAT…";
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ registrationNumber })
+      });
+      let data;
+      try { data = await response.json(); }
+      catch (_) { data = { error: "The Worker returned an unreadable response." }; }
+      if (!response.ok) {
+        result.textContent = "DVLA UAT test failed (HTTP " + response.status + "): " +
+          (data.error || "No diagnostic message was supplied.");
+        return;
+      }
+      const vehicle = data.vehicle || {};
+      if (vehicle.make) panel.querySelector("#al-make").value = vehicle.make;
+      if (vehicle.yearOfManufacture) panel.querySelector("#al-year").value = String(vehicle.yearOfManufacture);
+      if (vehicle.fuelType) {
+        const fuel = panel.querySelector("#al-fuel");
+        const match = Array.from(fuel.options).find(option =>
+          option.value.toLowerCase() === String(vehicle.fuelType).toLowerCase() ||
+          option.text.toLowerCase() === String(vehicle.fuelType).toLowerCase());
+        if (match) fuel.value = match.value;
+      }
+      const returned = Object.entries(vehicle).map(([key, value]) => key + ": " + value).join(" · ");
+      result.textContent = "DVLA UAT returned HTTP 200. " +
+        (returned || "The service returned a successful response without the expected vehicle fields.") +
+        " — UAT test data only. Check and confirm the details before saving.";
+    } catch (_) {
+      result.textContent = "The browser could not complete the request. Check the Worker deployment and its allowed website origin.";
+    } finally {
+      button.disabled = false;
+    }
   });
   panel.querySelector("#al-save").addEventListener("click", () => {
     const registration = clean(panel.querySelector("#al-reg").value).toUpperCase();

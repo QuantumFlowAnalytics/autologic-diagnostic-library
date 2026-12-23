@@ -155,6 +155,20 @@ export default {
         503: "The DVLA service is temporarily unavailable."
       };
       const status = [400, 404, 429, 500, 503].includes(upstream.status) ? upstream.status : 502;
+
+      // Safe UAT-only diagnostics: expose the upstream HTTP status, never the
+      // API key, registration number, or upstream response body.
+      if (environment === "uat") {
+        const diagnosticCode = [401, 403].includes(upstream.status)
+          ? "DVLA_AUTH_REJECTED"
+          : "DVLA_UPSTREAM_ERROR";
+        return json({
+          error: messages[status] || "Vehicle lookup failed.",
+          diagnosticCode,
+          upstreamStatus: upstream.status
+        }, status, allowedOrigin);
+      }
+
       return json({ error: messages[status] || "Vehicle lookup failed." }, status, allowedOrigin);
     }
     let data;

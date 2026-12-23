@@ -13,3 +13,14 @@ DVLA_VES_ENV = "uat"
 name = "RATE_LIMITER"
 namespace_id = "1001"
 simple = { limit = 5, period = 60 }
+
+# Isolated Worker Preview configuration. Keep Preview traffic on UAT.
+[previews.vars]
+ALLOWED_ORIGIN = "https://autologicacademy.co.uk"
+DVLA_VES_ENV = "uat"
+
+# Separate Preview rate-limit namespace; do not share production namespace 1001.
+[[previews.ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1002"
+simple = { limit = 5, period = 60 }

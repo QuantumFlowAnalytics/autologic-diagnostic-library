@@ -152,7 +152,7 @@ jobs:
               raise SystemExit('Cannot find </head> while adding app canonical metadata')
           head = html[:head_end]
           if 'rel="canonical"' not in head.lower():
-              html = html[:head_end] + '<link rel="canonical" href="https://autologicacademy.co.uk/app/">\n' + html[head_end:]
+              html = html[:head_end] + '<link rel="canonical" href="https://tracemethod.co.uk/app/">\n' + html[head_end:]
               head_end = html.lower().find('</head>')
           if 'name="robots"' not in html[:head_end].lower():
               html = html[:head_end] + '<meta name="robots" content="index,follow">\n' + html[head_end:]
@@ -328,26 +328,26 @@ jobs:
           if len(urls) != len(loc_nodes):
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: empty or duplicate URL entries found.')
           required = {
-              'https://autologicacademy.co.uk/',
-              'https://autologicacademy.co.uk/app/',
-              'https://autologicacademy.co.uk/code-reader/',
-              'https://autologicacademy.co.uk/guides/',
-              'https://autologicacademy.co.uk/winter-diagnostic-challenge/',
-              'https://autologicacademy.co.uk/virtual-workshop/',
-              'https://autologicacademy.co.uk/diagnostic-assistant/',
-               'https://autologicacademy.co.uk/electric-vehicle-diagnostics/',
-              'https://autologicacademy.co.uk/learning-centre/',
-              'https://autologicacademy.co.uk/technical-procedures/',
-              'https://autologicacademy.co.uk/about/',
-              'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
-              'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
-              'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',
-              'https://autologicacademy.co.uk/guides/engine-light-on-but-car-runs-fine/',
-              'https://autologicacademy.co.uk/guides/how-to-clear-check-engine-light/',
-              'https://autologicacademy.co.uk/guides/p0171-lean-at-idle-diagnostic-example/',
-              'https://autologicacademy.co.uk/guides/p0300-random-misfire-diagnostic-guide/',
-              'https://autologicacademy.co.uk/guides/car-wont-start-cold-weather/',
-              'https://autologicacademy.co.uk/guides/car-battery-keeps-going-flat/'
+              'https://tracemethod.co.uk/',
+              'https://tracemethod.co.uk/app/',
+              'https://tracemethod.co.uk/code-reader/',
+              'https://tracemethod.co.uk/guides/',
+              'https://tracemethod.co.uk/winter-diagnostic-challenge/',
+              'https://tracemethod.co.uk/virtual-workshop/',
+              'https://tracemethod.co.uk/diagnostic-assistant/',
+               'https://tracemethod.co.uk/electric-vehicle-diagnostics/',
+              'https://tracemethod.co.uk/learning-centre/',
+              'https://tracemethod.co.uk/technical-procedures/',
+              'https://tracemethod.co.uk/about/',
+              'https://tracemethod.co.uk/guides/how-to-use-obd2-scanner/',
+              'https://tracemethod.co.uk/guides/why-is-my-engine-management-light-on/',
+              'https://tracemethod.co.uk/guides/obd2-fault-code-guide/',
+              'https://tracemethod.co.uk/guides/engine-light-on-but-car-runs-fine/',
+              'https://tracemethod.co.uk/guides/how-to-clear-check-engine-light/',
+              'https://tracemethod.co.uk/guides/p0171-lean-at-idle-diagnostic-example/',
+              'https://tracemethod.co.uk/guides/p0300-random-misfire-diagnostic-guide/',
+              'https://tracemethod.co.uk/guides/car-wont-start-cold-weather/',
+              'https://tracemethod.co.uk/guides/car-battery-keeps-going-flat/'
           }
           missing = required - urls
           if missing:
@@ -611,7 +611,7 @@ jobs:
           <meta name="viewport" content="width=device-width,initial-scale=1">
           <title>Privacy Notice | AutoLogic Academy</title>
           <meta name="description" content="How AutoLogic Academy uses optional Google Analytics and handles website usage information.">
-          <link rel="canonical" href="https://autologicacademy.co.uk/privacy/">
+          <link rel="canonical" href="https://tracemethod.co.uk/privacy/">
           <meta name="robots" content="noindex,nofollow">
           <style>body{margin:0;background:#070b10;color:#f4f8fb;font:17px/1.7 Arial,sans-serif}.wrap{width:min(820px,92%);margin:40px auto}a{color:#63dff0}h1,h2{line-height:1.2}section{background:#101d28;border:1px solid #29485d;border-radius:10px;padding:20px;margin:22px 0}small{color:#b7c6d0}</style>
           <script src="/analytics-consent.js" defer></script>
@@ -675,7 +675,7 @@ jobs:
           smroot = tree.getroot()
           ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
           locs = {e.text for e in smroot.findall('.//{%s}loc' % ns)}
-          privacy_url = 'https://autologicacademy.co.uk/privacy/'
+          privacy_url = 'https://tracemethod.co.uk/privacy/'
           # The privacy notice is deliberately noindex until legal details are verified.
           # Keep it reachable from the consent banner, but out of the XML sitemap.
           for entry in list(smroot.findall('{%s}url' % ns)):

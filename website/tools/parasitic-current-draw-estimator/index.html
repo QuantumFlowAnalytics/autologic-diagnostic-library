@@ -91,6 +91,8 @@ textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid #467087;b
 <div class="record-grid">
 <div><label for="record-date">Test date</label><input id="record-date" type="date"></div>
 <div><label for="record-job">Vehicle / job reference (optional)</label><input id="record-job" type="text" maxlength="80" placeholder="Non-sensitive workshop reference"></div>
+<div><label for="record-battery">Battery condition / test result</label><input id="record-battery" type="text" maxlength="120" placeholder="Record battery state-of-health result"></div>
+<div><label for="record-charge">Charging-system test</label><input id="record-charge" type="text" maxlength="120" placeholder="Record charging-system result"></div>
 <div><label for="record-method">Measurement method / instrument</label><input id="record-method" type="text" maxlength="120" placeholder="e.g. low-current DC clamp / fused DMM in series"></div>
 <div><label for="record-sleep">Sleep time allowed / observed</label><input id="record-sleep" type="text" maxlength="100" placeholder="Record actual elapsed time"></div>
 <div><label for="record-state">Vehicle state and preparation</label><input id="record-state" type="text" maxlength="160" placeholder="Doors, bonnet, boot, keys, accessories"></div>
@@ -105,11 +107,12 @@ textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid #467087;b
 <p>The estimator assumes a constant current draw and a simplified usable-capacity fraction. Real battery discharge is not perfectly linear. Temperature, battery health, self-discharge, discharge rate, vehicle wake cycles and minimum starting voltage can materially change the outcome.</p>
 <h2>Diagnostic discipline</h2>
 <ul>
+<li>Before attributing a flat battery to key-off current, verify battery condition and charging-system performance using the applicable manufacturer procedure.</li>
 <li>Confirm the vehicle's specified sleep procedure and wait the required time before recording the stable current.</li>
 <li>Record the measurement method, meter location, vehicle state and any modules or accessories that remain active.</li>
 <li>Repeat the measurement to establish stability. Intermittent wake-ups may require longer observation or a suitable current logger.</li>
 <li>Compare the result with the exact vehicle manufacturer's specification. Do not condemn a battery or module from this estimate alone.</li>
-<li>Use a correctly rated fused meter and suitable current clamp or approved test equipment. Follow safe isolation and reconnection procedures.</li>
+<li>Use a correctly rated fused meter and suitable current clamp or approved test equipment. Never crank the engine or operate high-current loads with a multimeter connected in series on its current range. Follow safe isolation and reconnection procedures.</li>
 </ul>
 </section>
 </main>

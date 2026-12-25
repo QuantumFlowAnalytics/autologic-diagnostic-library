@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131d">
+<meta name="description" content="Estimate battery energy consumption and theoretical time to discharge from a measured vehicle parasitic current draw.">
+<title>Parasitic Current-Draw Estimator | AutoLogic Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#07131d;--panel:#102735;--line:#31586b;--cyan:#35c7ed;--lime:#c8f36a;--white:#f1f6f8;--muted:#bdcbd2;--amber:#ffc66d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123b50 0,transparent 42%),var(--bg);color:var(--white);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid var(--line)}
+.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:13px;letter-spacing:.12em;font-weight:900;color:var(--white);text-decoration:none}
+.brand span,.eyebrow{color:var(--cyan)}
+.eyebrow{font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+main{padding:38px 0 55px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;letter-spacing:-.04em;margin:12px 0}
+.lead{font-size:18px;color:var(--muted);max-width:740px}
+.notice{margin:22px 0;padding:14px 17px;border-left:3px solid var(--amber);background:#182535;font-size:14px;color:#e7edf0}
+.card{margin-top:22px;padding:clamp(18px,4vw,28px);background:linear-gradient(145deg,#102b3b,#0b1c28);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 55px #0005}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+label{display:block;font-weight:750;font-size:14px;margin-bottom:7px}
+input,select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #467087;border-radius:8px;background:#06141e;color:var(--white);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.help{display:block;color:#a9bdc9;font-size:12px;margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{min-height:46px;padding:10px 18px;border:0;border-radius:8px;background:var(--lime);color:#07131d;font-weight:850;cursor:pointer}
+button.secondary{background:transparent;color:var(--white);border:1px solid #467087}
+.status{min-height:24px;color:var(--amber);font-size:13px;margin-top:10px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.result{padding:15px 12px;background:#071923;border:1px solid var(--line);border-radius:9px;min-width:0}
+.result small{display:block;color:#a9bdc9;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.result strong{display:block;font-size:clamp(19px,3vw,25px);margin-top:5px;overflow-wrap:anywhere}
+.result span{display:block;color:#a9bdc9;font-size:11px}
+.method{border-top:1px solid var(--line);margin-top:25px;padding-top:20px}
+h2{font-size:22px;margin:0 0 8px}
+p,li{color:var(--muted)}
+ul{padding-left:21px}
+.formula{display:inline-block;padding:8px 11px;margin:3px;border:1px solid var(--line);border-radius:7px;background:#061923;font-family:ui-monospace,Consolas,monospace;color:#eaf6fa}
+footer{border-top:1px solid var(--line);padding:18px 0;color:#91a7b2;font-size:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.results{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/" aria-label="AutoLogic Academy home">AUTO<span>LOGIC</span> ACADEMY</a><span class="eyebrow">Electrical diagnostics</span></div></header>
+<main class="wrap">
+<div class="eyebrow">Battery / key-off current analysis</div>
+<h1>Parasitic current-draw estimator</h1>
+<p class="lead">Convert a measured key-off current into estimated daily consumption and theoretical battery discharge time.</p>
+<div class="notice"><strong>Important:</strong> This is an energy estimate, not a diagnosis or a universal acceptable-current specification. Measure only after the vehicle has entered the manufacturer-defined sleep state. Follow the correct procedure to avoid waking modules, interrupting circuits or damaging the meter. Never place a multimeter in current mode directly across a battery.</div>
+<section class="card" aria-labelledby="input-title">
+<h2 id="input-title">Enter measured values</h2>
+<div class="grid">
+<div><label for="current">Measured key-off current (mA)</label><input id="current" type="number" min="0" max="100000" step="any" inputmode="decimal" value="35"><span class="help">Use a stable reading after the required sleep period.</span></div>
+<div><label for="capacity">Battery rated capacity (Ah)</label><input id="capacity" type="number" min="0.001" max="1000" step="any" inputmode="decimal" value="70"><span class="help">Use the battery's rated ampere-hour capacity.</span></div>
+<div><label for="usable">Assumed usable capacity (%)</label><input id="usable" type="number" min="1" max="100" step="any" inputmode="decimal" value="50"><span class="help">An estimate only; real usable capacity varies with age, temperature and condition.</span></div>
+<div><label for="period">Observation period (days)</label><input id="period" type="number" min="0.01" max="3650" step="any" inputmode="decimal" value="7"><span class="help">Used to calculate estimated consumption over a chosen period.</span></div>
+</div>
+<div class="actions"><button id="calculate" type="button">Calculate estimate</button><button id="reset" class="secondary" type="button">Reset values</button></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="results" aria-label="Estimated battery consumption">
+<div class="result"><small>Daily consumption</small><strong id="daily">0.840 Ah</strong><span>At the entered current</span></div>
+<div class="result"><small>Period consumption</small><strong id="period-use">5.880 Ah</strong><span>Over selected days</span></div>
+<div class="result"><small>Theoretical time</small><strong id="time">41.7 days</strong><span>To assumed usable capacity</span></div>
+</div>
+</section>
+<section class="method">
+<h2>Calculation method</h2>
+<p><span class="formula">A = mA ÷ 1000</span><span class="formula">Ah/day = A × 24</span><span class="formula">days = usable Ah ÷ Ah/day</span></p>
+<p>The estimator assumes a constant current draw and a simplified usable-capacity fraction. Real battery discharge is not perfectly linear. Temperature, battery health, self-discharge, discharge rate, vehicle wake cycles and minimum starting voltage can materially change the outcome.</p>
+<h2>Diagnostic discipline</h2>
+<ul>
+<li>Confirm the vehicle's specified sleep procedure and wait the required time before recording the stable current.</li>
+<li>Record the measurement method, meter location, vehicle state and any modules or accessories that remain active.</li>
+<li>Repeat the measurement to establish stability. Intermittent wake-ups may require longer observation or a suitable current logger.</li>
+<li>Compare the result with the exact vehicle manufacturer's specification. Do not condemn a battery or module from this estimate alone.</li>
+<li>Use a correctly rated fused meter and suitable current clamp or approved test equipment. Follow safe isolation and reconnection procedures.</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">AutoLogic Academy · Educational estimate only · No vehicle connection or live-data acquisition.</div></footer>
+<script>
+(function(){
+ const current=document.getElementById('current');
+ const capacity=document.getElementById('capacity');
+ const usable=document.getElementById('usable');
+ const period=document.getElementById('period');
+ const status=document.getElementById('status');
+ const dailyOut=document.getElementById('daily');
+ const periodOut=document.getElementById('period-use');
+ const timeOut=document.getElementById('time');
+ function fmt(n,d){return new Intl.NumberFormat('en-GB',{maximumFractionDigits:d}).format(n);}
+ function calculate(){
+  const ma=Number(current.value), ah=Number(capacity.value), fraction=Number(usable.value), days=Number(period.value);
+  if(current.value.trim()===''||!Number.isFinite(ma)||ma<0||ma>100000){status.textContent='Enter a valid current from 0 to 100,000 mA.';return;}
+  if(capacity.value.trim()===''||!Number.isFinite(ah)||ah<=0||ah>1000){status.textContent='Enter a valid battery capacity greater than 0 Ah.';return;}
+  if(usable.value.trim()===''||!Number.isFinite(fraction)||fraction<=0||fraction>100){status.textContent='Usable capacity must be greater than 0 and no more than 100 percent.';return;}
+  if(period.value.trim()===''||!Number.isFinite(days)||days<=0||days>3650){status.textContent='Enter an observation period greater than 0 and no more than 3,650 days.';return;}
+  const amps=ma/1000;
+  const perDay=amps*24;
+  const consumed=perDay*days;
+  const available=ah*(fraction/100);
+  dailyOut.textContent=fmt(perDay,4)+' Ah';
+  periodOut.textContent=fmt(consumed,4)+' Ah';
+  timeOut.textContent=ma===0?'No draw entered':fmt(available/perDay,1)+' days';
+  status.textContent='Estimate updated. Actual discharge and starting capability depend on battery and vehicle conditions.';
+ }
+ document.getElementById('calculate').addEventListener('click',calculate);
+ document.getElementById('reset').addEventListener('click',function(){current.value='35';capacity.value='70';usable.value='50';period.value='7';calculate();});
+ [current,capacity,usable,period].forEach(function(el){el.addEventListener('input',calculate);});
+ calculate();
+})();
+</script>
+</body>
+</html>

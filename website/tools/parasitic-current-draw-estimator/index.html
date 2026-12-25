@@ -129,12 +129,17 @@ textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid #467087;b
  const timeOut=document.getElementById('time');
  function fmt(n,d){return new Intl.NumberFormat('en-GB',{maximumFractionDigits:d}).format(n);}
  const recordSummary=document.getElementById('record-summary');
+ function invalidateResults(message){
+  dailyOut.textContent='—';periodOut.textContent='—';timeOut.textContent='—';
+  recordSummary.textContent='Estimate unavailable: correct the input values and calculate again.';
+  status.textContent=message;
+ }
  function calculate(){
   const ma=Number(current.value), ah=Number(capacity.value), fraction=Number(usable.value), days=Number(period.value);
-  if(current.value.trim()===''||!Number.isFinite(ma)||ma<0||ma>100000){status.textContent='Enter a valid current from 0 to 100,000 mA.';return;}
-  if(capacity.value.trim()===''||!Number.isFinite(ah)||ah<=0||ah>1000){status.textContent='Enter a valid battery capacity greater than 0 Ah.';return;}
-  if(usable.value.trim()===''||!Number.isFinite(fraction)||fraction<=0||fraction>100){status.textContent='Usable capacity must be greater than 0 and no more than 100 percent.';return;}
-  if(period.value.trim()===''||!Number.isFinite(days)||days<=0||days>3650){status.textContent='Enter an observation period greater than 0 and no more than 3,650 days.';return;}
+  if(current.value.trim()===''||!Number.isFinite(ma)||ma<0||ma>100000){invalidateResults('Enter a valid current from 0 to 100,000 mA.');return;}
+  if(capacity.value.trim()===''||!Number.isFinite(ah)||ah<=0||ah>1000){invalidateResults('Enter a valid battery capacity greater than 0 Ah.');return;}
+  if(usable.value.trim()===''||!Number.isFinite(fraction)||fraction<=0||fraction>100){invalidateResults('Usable capacity must be greater than 0 and no more than 100 percent.');return;}
+  if(period.value.trim()===''||!Number.isFinite(days)||days<=0||days>3650){invalidateResults('Enter an observation period greater than 0 and no more than 3,650 days.');return;}
   const amps=ma/1000;
   const perDay=amps*24;
   const consumed=perDay*days;

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131d">
+<meta name="description" content="A practical loaded-circuit voltage-drop calculator for conventional 12 V and 24 V automotive electrical diagnosis.">
+<title>Loaded Voltage-Drop Calculator | AutoLogic Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#07131d;--panel:#0d2432;--line:#28556a;--cyan:#35c7ed;--lime:#c8f36a;--white:#f1f6f8;--muted:#bdcbd2;--amber:#ffc66d;--red:#ff8585}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 82% 0%,#123b50 0,transparent 42%),var(--bg);color:var(--white);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(940px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#07131df2}
+.top{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{color:var(--white);font-weight:900;letter-spacing:.12em;font-size:13px;text-decoration:none}
+.brand span{color:var(--cyan)}
+main{padding:38px 0 58px}
+.eyebrow{color:var(--cyan);font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.03;letter-spacing:-.045em;margin:12px 0}
+.lead{max-width:760px;color:var(--muted);font-size:18px}
+.notice{margin:22px 0;padding:14px 17px;border-left:3px solid var(--amber);background:#182535;color:#e7edf0;font-size:14px}
+.card{margin-top:24px;padding:clamp(18px,4vw,30px);background:linear-gradient(145deg,#102b3b,#0b1c28);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 55px #0005}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:block;font-weight:750;font-size:14px;margin-bottom:7px}
+input,select{width:100%;min-height:48px;padding:11px 13px;border:1px solid #467087;border-radius:8px;background:#06141e;color:var(--white);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.help{display:block;color:#a9bdc9;font-size:12px;margin-top:5px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{min-height:48px;padding:11px 20px;border:0;border-radius:8px;background:var(--lime);color:#07131d;font:850 14px system-ui;cursor:pointer}
+button.secondary{background:transparent;color:var(--white);border:1px solid #467087}
+.status{min-height:25px;margin-top:12px;color:var(--amber);font-size:13px}
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.result{padding:15px 13px;border:1px solid #31566b;border-radius:10px;background:#071923;min-width:0}
+.result small{display:block;color:#a9bdc9;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.result strong{display:block;margin-top:5px;font-size:clamp(19px,3vw,26px);overflow-wrap:anywhere}
+.result span{display:block;color:#a9bdc9;font-size:11px;margin-top:3px}
+.method{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+h2{font-size:23px;margin:0 0 9px}
+p,li{color:var(--muted)}
+.formula{display:inline-block;padding:9px 12px;border:1px solid #31566b;border-radius:7px;background:#061923;color:#eaf6fa;font-family:ui-monospace,Consolas,monospace}
+ul{padding-left:21px}
+footer{padding:20px 0;border-top:1px solid var(--line);color:#91a7b2;font-size:12px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.top{min-height:58px}}
+@media(max-width:390px){.results{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+textarea{width:100%;min-height:86px;padding:11px 13px;border:1px solid #467087;border-radius:8px;background:#06141e;color:var(--white);font:inherit;resize:vertical}
+.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:16px}
+.record-grid .wide{grid-column:1/-1}
+@media(max-width:680px){.record-grid{grid-template-columns:1fr}.record-grid .wide{grid-column:auto}}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff!important;color:#111!important;font:11pt/1.4 Arial,sans-serif}
+  header,.notice,.method,.actions,.status{display:none!important}
+  .wrap{width:100%;max-width:none}
+  main{padding:0}
+  h1{font-size:25pt;color:#111}
+  .eyebrow{color:#111}
+  .card{background:#fff!important;color:#111!important;border:1px solid #555;box-shadow:none;padding:14px;margin-top:12px;break-inside:avoid}
+  p,label,.help{color:#222!important}
+  input,select,textarea{background:#fff!important;color:#111!important;border:1px solid #777;min-height:28px;padding:5px}
+  .result{background:#fff!important;border:1px solid #777;color:#111}
+  .result small,.result span{color:#333!important}
+  .result strong{color:#111!important}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/" aria-label="AutoLogic Academy home">AUTO<span>LOGIC</span> ACADEMY</a><span class="eyebrow">Engineering tool · 12 V / 24 V</span></div></header>
+<main class="wrap">
+<div class="eyebrow">Electrical diagnostics / loaded-circuit analysis</div>
+<h1>Voltage-drop calculator</h1>
+<p class="lead">Quantify the electrical loss across a cable, connection, switch or earth-return path while the circuit is carrying load.</p>
+<div class="notice"><strong>Scope:</strong> Educational calculation aid for conventional low-voltage vehicle circuits. It does not provide an OEM pass/fail limit. Compare results with the exact vehicle manufacturer's test procedure and specification. Do not use this tool as authorisation to work on high-voltage EV or hybrid systems.</div>
+<section class="card" aria-labelledby="input-heading">
+<h2 id="input-heading">Enter measured values</h2>
+<p>Measure the voltage drop directly across the section being tested while the circuit is operating under the relevant load. Enter the current flowing through that section.</p>
+<div class="grid">
+<div><label for="drop">Measured voltage drop (V)</label><input id="drop" type="number" min="0" max="1000" step="any" inputmode="decimal" value="0.25"><span class="help">Use the meter reading across the cable, connection or return path.</span></div>
+<div><label for="current">Circuit current (A)</label><input id="current" type="number" min="0.000001" max="100000" step="any" inputmode="decimal" value="10"><span class="help">Measure or otherwise establish current under the same test condition.</span></div>
+<div><label for="system">Nominal system voltage (V)</label><select id="system"><option value="12">12 V system</option><option value="24">24 V system</option><option value="custom">Custom value</option></select></div>
+<div id="custom-wrap" hidden><label for="custom">Custom nominal voltage (V)</label><input id="custom" type="number" min="0.001" max="1000" step="any" value="12"></div>
+</div>
+<div class="actions"><button id="calculate" type="button">Calculate results</button><button id="reset" class="secondary" type="button">Reset values</button></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="results" aria-label="Calculated results">
+<div class="result"><small>Voltage drop</small><strong id="out-drop">0.250 V</strong><span>Measured input</span></div>
+<div class="result"><small>Relative drop</small><strong id="out-percent">2.08%</strong><span>Of nominal system voltage</span></div>
+<div class="result"><small>Equivalent resistance</small><strong id="out-resistance">0.0250 Ω</strong><span>R = V ÷ I</span></div>
+<div class="result"><small>Power dissipated</small><strong id="out-power">2.50 W</strong><span>P = V × I</span></div>
+</div>
+</section>
+<section class="card" aria-labelledby="record-heading">
+<h2 id="record-heading">Diagnostic test record</h2>
+<p>Capture the conditions and measurement points so the result can be repeated and reviewed. Do not include unnecessary personal customer information.</p>
+<div class="record-grid">
+<div><label for="record-date">Test date</label><input id="record-date" type="date"></div>
+<div><label for="record-vehicle">Vehicle / job reference (optional)</label><input id="record-vehicle" type="text" maxlength="80" placeholder="Non-sensitive workshop reference"></div>
+<div><label for="record-circuit">Circuit / component</label><input id="record-circuit" type="text" maxlength="100" placeholder="e.g. starter positive feed"></div>
+<div><label for="record-load">Operating / load condition</label><input id="record-load" type="text" maxlength="120" placeholder="e.g. cranking, lamps on"></div>
+<div class="wide"><label for="record-points">Meter connection points</label><input id="record-points" type="text" maxlength="180" placeholder="Record exactly where each probe was connected"></div>
+<div class="wide"><label for="record-notes">Observations and follow-up checks</label><textarea id="record-notes" maxlength="800" placeholder="Record symptoms, repeat readings and any further checks required."></textarea></div>
+<div class="wide"><p id="record-summary" aria-live="polite">Calculated result will appear here after calculation.</p><button id="print-record" type="button">Print / Save test record</button></div>
+</div>
+</section>
+<section class="method">
+<h2>Measurement discipline</h2>
+<ul>
+<li><strong>Positive-side drop:</strong> with the circuit loaded, measure from battery positive to the load's positive supply terminal, following the vehicle-specific procedure.</li>
+<li><strong>Earth-side drop:</strong> with the circuit loaded, measure from the load's earth terminal to battery negative, following the vehicle-specific procedure.</li>
+<li>Test the circuit in the operating state that reproduces the fault. A no-load continuity or resistance check may not reveal a high-resistance connection under load.</li>
+<li>Divide a long circuit into sections and measure each section to localise the loss. Record the operating state, current, meter points and readings.</li>
+<li>Do not infer a failed component from one voltage-drop result. Check the test setup, current path, connections and manufacturer specifications.</li>
+</ul>
+<p><span class="formula">Vdrop = measured voltage across the section</span> <span class="formula">R = Vdrop ÷ I</span> <span class="formula">Ploss = Vdrop × I</span></p>
+<p>The percentage shown is the measured drop divided by the nominal system voltage. It is a descriptive calculation, not a universal acceptance threshold.</p>
+</section>
+</main>
+<footer><div class="wrap">AutoLogic Academy · Educational reference tool · No vehicle connection or live-data acquisition is performed.</div></footer>
+<script>
+(function(){
+  const drop = document.getElementById('drop');
+  const current = document.getElementById('current');
+  const system = document.getElementById('system');
+  const customWrap = document.getElementById('custom-wrap');
+  const custom = document.getElementById('custom');
+  const status = document.getElementById('status');
+  const output = {
+    drop: document.getElementById('out-drop'),
+    percent: document.getElementById('out-percent'),
+    resistance: document.getElementById('out-resistance'),
+    power: document.getElementById('out-power')
+  };
+  const recordSummary = document.getElementById('record-summary');
+  function nominalVoltage(){
+    return system.value === 'custom' ? Number(custom.value) : Number(system.value);
+  }
+  function format(value, maximumFractionDigits){
+    return new Intl.NumberFormat('en-GB',{maximumFractionDigits}).format(value);
+  }
+  function invalidateResults(message){
+    Object.values(output).forEach(function(node){node.textContent='—';});
+    recordSummary.textContent='Calculation unavailable: correct the input values and calculate again.';
+    status.textContent=message;
+  }
+  function calculate(){
+    const v = Number(drop.value);
+    const i = Number(current.value);
+    const nominal = nominalVoltage();
+    if(drop.value.trim()==='' || !Number.isFinite(v) || v<0 || v>1000){
+      invalidateResults('Enter a valid measured voltage drop of 0 V or greater.');
+      return;
+    }
+    if(current.value.trim()==='' || !Number.isFinite(i) || i<=0 || i>100000){
+      invalidateResults('Enter a valid circuit current greater than 0 A.');
+      return;
+    }
+    if(!Number.isFinite(nominal) || nominal<=0 || nominal>1000){
+      invalidateResults('Enter a valid nominal system voltage greater than 0 V.');
+      return;
+    }
+    const percent = (v/nominal)*100;
+    const resistance = v/i;
+    const power = v*i;
+    output.drop.textContent = format(v,4)+' V';
+    output.percent.textContent = format(percent,3)+'%';
+    output.resistance.textContent = format(resistance,6)+' Ω';
+    output.power.textContent = format(power,3)+' W';
+    recordSummary.textContent = 'Measured drop: '+format(v,4)+' V | Current: '+format(i,4)+' A | Relative drop: '+format(percent,3)+'% | Equivalent resistance: '+format(resistance,6)+' Ω | Power dissipated: '+format(power,3)+' W';
+    status.textContent='Calculation updated. Interpret the result against the correct OEM procedure and test conditions.';
+  }
+  system.addEventListener('change',function(){
+    customWrap.hidden = system.value !== 'custom';
+    calculate();
+  });
+  document.getElementById('calculate').addEventListener('click',calculate);
+  document.getElementById('print-record').addEventListener('click',function(){window.print();});
+  document.getElementById('reset').addEventListener('click',function(){
+    drop.value='0.25'; current.value='10'; system.value='12'; custom.value='12'; customWrap.hidden=true; calculate();
+  });
+  [drop,current,custom].forEach(function(input){input.addEventListener('input',calculate);});
+  calculate();
+})();
+</script>
+</body>
+</html>

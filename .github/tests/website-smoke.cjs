@@ -20,6 +20,10 @@ const { chromium } = require('playwright');
     { name: 'guide-cold-weather-start', url: 'http://127.0.0.1:4173/guides/car-wont-start-cold-weather/', viewport: { width: 1365, height: 900 } },
     { name: 'guide-flat-battery', url: 'http://127.0.0.1:4173/guides/car-battery-keeps-going-flat/', viewport: { width: 1365, height: 900 } },
     { name: 'winter-diagnostic-challenge', url: 'http://127.0.0.1:4173/winter-diagnostic-challenge/', viewport: { width: 1365, height: 900 } },
+    { name: 'electric-vehicle-diagnostics-desktop', url: 'http://127.0.0.1:4173/electric-vehicle-diagnostics/', viewport: { width: 1365, height: 900 }, requiredText: ['Educational reference only.', 'appropriately trained, authorised and equipped personnel', 'development in progress'] },
+    { name: 'electric-vehicle-diagnostics-mobile', url: 'http://127.0.0.1:4173/electric-vehicle-diagnostics/', viewport: { width: 390, height: 844 }, isMobile: true, requiredText: ['Educational reference only.', 'appropriately trained, authorised and equipped personnel', 'development in progress'] },
+    { name: 'electrical-foundations-desktop', url: 'http://127.0.0.1:4173/electrical-foundations/', viewport: { width: 1365, height: 900 }, requiredText: ['Engineering boundaries', 'This guide does not authorise traction-battery', 'PDF download is intentionally not active at this review stage.'] },
+    { name: 'electrical-foundations-mobile', url: 'http://127.0.0.1:4173/electrical-foundations/', viewport: { width: 390, height: 844 }, isMobile: true, requiredText: ['Engineering boundaries', 'This guide does not authorise traction-battery', 'PDF download is intentionally not active at this review stage.'] },
     { name: 'virtual-workshop', url: 'http://127.0.0.1:4173/virtual-workshop/', viewport: { width: 1365, height: 900 } },
     { name: 'desktop-voltage-drop-calculator', url: 'http://127.0.0.1:4173/tools/loaded-voltage-drop-calculator/', viewport: { width: 1365, height: 900 } },
     { name: 'mobile-voltage-drop-calculator', url: 'http://127.0.0.1:4173/tools/loaded-voltage-drop-calculator/', viewport: { width: 390, height: 844 }, isMobile: true },
@@ -36,6 +40,12 @@ const { chromium } = require('playwright');
     if (!response || !response.ok()) failures.push(target.name + ': HTTP response not OK');
     const title = await page.title();
     if (!title.trim()) failures.push(target.name + ': missing document title');
+    if (target.requiredText) {
+      const bodyText = await page.locator('body').innerText();
+      for (const phrase of target.requiredText) {
+        if (!bodyText.includes(phrase)) failures.push(target.name + ': required safety/publication text missing: ' + phrase);
+      }
+    }
     const overflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth

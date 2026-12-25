@@ -163,6 +163,9 @@ jobs:
           print("Verified controller identity, exact GA4 retention settings, fail-closed privacy checks and sitemap exclusion.")
           PY
 
+      - name: Validate sitemap parity and published route sources
+        run: python3 scripts/validate_sitemaps.py
+
       - name: Validate AutoLogic 0.4.1 code reader and preserved DTC dataset
         shell: bash
         run: |

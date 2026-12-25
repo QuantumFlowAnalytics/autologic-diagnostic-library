@@ -139,20 +139,25 @@ textarea{width:100%;min-height:86px;padding:11px 13px;border:1px solid #467087;b
   function format(value, maximumFractionDigits){
     return new Intl.NumberFormat('en-GB',{maximumFractionDigits}).format(value);
   }
+  function invalidateResults(message){
+    Object.values(output).forEach(function(node){node.textContent='—';});
+    recordSummary.textContent='Calculation unavailable: correct the input values and calculate again.';
+    status.textContent=message;
+  }
   function calculate(){
     const v = Number(drop.value);
     const i = Number(current.value);
     const nominal = nominalVoltage();
     if(drop.value.trim()==='' || !Number.isFinite(v) || v<0 || v>1000){
-      status.textContent='Enter a valid measured voltage drop of 0 V or greater.';
+      invalidateResults('Enter a valid measured voltage drop of 0 V or greater.');
       return;
     }
     if(current.value.trim()==='' || !Number.isFinite(i) || i<=0 || i>100000){
-      status.textContent='Enter a valid circuit current greater than 0 A.';
+      invalidateResults('Enter a valid circuit current greater than 0 A.');
       return;
     }
     if(!Number.isFinite(nominal) || nominal<=0 || nominal>1000){
-      status.textContent='Enter a valid nominal system voltage greater than 0 V.';
+      invalidateResults('Enter a valid nominal system voltage greater than 0 V.');
       return;
     }
     const percent = (v/nominal)*100;

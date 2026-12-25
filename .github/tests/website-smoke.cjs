@@ -52,6 +52,10 @@ const { chromium } = require('playwright');
       await page.locator('#system').selectOption('custom');
       await page.locator('#custom').fill('48');
       if ((await page.locator('#out-percent').innerText()).trim() !== '1.042%') failures.push(target.name + ': custom nominal-voltage calculation incorrect');
+      await page.locator('#drop').fill('-0.1');
+      if (!(await page.locator('#status').innerText()).includes('valid measured voltage drop')) failures.push(target.name + ': invalid voltage drop was not rejected');
+      if ((await page.locator('#out-percent').innerText()).trim() !== '—') failures.push(target.name + ': stale voltage-drop result remained after invalid input');
+      await page.locator('#drop').fill('0.25');
       const safety = await page.locator('.notice').innerText();
       if (!safety.includes('does not provide an OEM pass/fail limit') || !safety.includes('high-voltage EV or hybrid systems')) failures.push(target.name + ': engineering boundary disclosure missing');
     }
@@ -61,6 +65,8 @@ const { chromium } = require('playwright');
       if ((await page.locator('#time').innerText()).trim() !== '14.6 days') failures.push(target.name + ': current-draw recalculation incorrect');
       await page.locator('#current').fill('-1');
       if (!(await page.locator('#status').innerText()).includes('valid current')) failures.push(target.name + ': invalid current was not rejected');
+      if ((await page.locator('#time').innerText()).trim() !== '—' || (await page.locator('#daily').innerText()).trim() !== '—') failures.push(target.name + ': stale parasitic estimate remained after invalid input');
+      await page.locator('#current').fill('35');
       const safety = await page.locator('.notice').innerText();
       if (!safety.includes('manufacturer-specified shutdown and sleep period') || !safety.includes('directly across a battery')) failures.push(target.name + ': measurement safety disclosure missing');
     }

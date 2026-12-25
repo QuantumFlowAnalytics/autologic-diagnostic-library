@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">BEV thermal components located in a vehicle</title>
+<desc id="desc">Generic vehicle side cutaway showing installed battery cooling plate, electric drive unit, front radiator and fan, coolant pump and valve, chiller and cabin HVAC, with conceptual coolant and refrigerant paths.</desc>
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#e9f2f7"/><stop offset="1" stop-color="#a7bdca"/></linearGradient><style>
+.title{font:700 36px Arial;fill:#102b43}.sub{font:18px Arial;fill:#4e6679}.lab{font:700 19px Arial;fill:#15344d}.small{font:15px Arial;fill:#425d72}.box{fill:#fff;stroke:#1689a6;stroke-width:2.4}.lead{fill:none;stroke:#1689a6;stroke-width:3}.cool{fill:none;stroke:#277fc1;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.warm{fill:none;stroke:#dc654f;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.ref{fill:none;stroke:#8c64bb;stroke-width:6;stroke-dasharray:12 8;stroke-linecap:round}
+</style></defs>
+<rect width="1600" height="1000" fill="#f3f7fa"/><text x="55" y="60" class="title">BEV THERMAL MANAGEMENT — COMPONENTS IN VEHICLE CONTEXT</text><text x="58" y="96" class="sub">Installed-location concept and functional paths • not a vehicle-specific coolant or refrigerant schematic</text>
+<!-- vehicle silhouette -->
+<path d="M95 635L135 520Q160 470 260 445L420 415Q520 270 700 255H970Q1130 275 1260 410L1430 470Q1490 500 1500 575L1475 650H120L95 635Z" fill="url(#body)" stroke="#4c6c80" stroke-width="6"/>
+<path d="M455 410L525 310Q600 270 700 270H930L930 410Z" fill="#b9e0eb" stroke="#68889a" stroke-width="4"/><path d="M950 270L1030 285Q1160 315 1250 410H950Z" fill="#b9e0eb" stroke="#68889a" stroke-width="4"/>
+<circle cx="350" cy="635" r="95" fill="#1c2b35"/><circle cx="350" cy="635" r="63" fill="#aabcc7" stroke="#516d80" stroke-width="7"/><circle cx="1280" cy="635" r="95" fill="#1c2b35"/><circle cx="1280" cy="635" r="63" fill="#aabcc7" stroke="#516d80" stroke-width="7"/>
+<!-- installed thermal related parts -->
+<rect x="500" y="555" width="640" height="65" rx="10" fill="#566e7e" stroke="#1c394c" stroke-width="4"/><path d="M530 565H1110M530 580H1110M530 595H1110" stroke="#9eb5c2" stroke-width="4"/>
+<rect x="180" y="520" width="90" height="85" rx="12" fill="#6f8795" stroke="#27475b" stroke-width="4"/><rect x="190" y="500" width="70" height="25" rx="5" fill="#a8bac5"/>
+<rect x="295" y="495" width="80" height="38" rx="8" fill="#f0b7bd" stroke="#8d5962" stroke-width="3"/>
+<rect x="390" y="480" width="65" height="60" rx="8" fill="#4b7289" stroke="#1e425a" stroke-width="3"/>
+<rect x="1150" y="495" width="95" height="85" rx="10" fill="#6d8797" stroke="#27475b" stroke-width="4"/>
+<!-- radiator at nose -->
+<rect x="120" y="500" width="32" height="125" fill="#66889b" stroke="#26475c" stroke-width="4"/><path d="M126 510V615M135 510V615M144 510V615" stroke="#dce7ed" stroke-width="3"/>
+<!-- cabin HVAC -->
+<rect x="760" y="375" width="180" height="60" rx="12" fill="#8fabc0" stroke="#3d6078" stroke-width="4"/><text x="850" y="412" text-anchor="middle" class="small">HVAC / heat pump</text>
+<!-- conceptual pipes -->
+<path d="M430 510C470 510 470 585 500 585H1140C1170 585 1180 540 1200 540" class="cool"/>
+<path d="M151 560H180H295H390H500" class="warm"/>
+<path d="M420 520C560 450 690 450 760 410" class="ref"/>
+<path d="M940 410C1030 420 1070 470 1150 520" class="ref"/>
+<!-- callouts -->
+<rect x="55" y="150" width="300" height="82" rx="12" class="box"/><text x="75" y="183" class="lab">Front radiator / fan</text><text x="75" y="211" class="small">Ambient heat rejection</text><path d="M205 232L140 500" class="lead"/>
+<rect x="385" y="145" width="330" height="82" rx="12" class="box"/><text x="405" y="178" class="lab">Pump and control valve</text><text x="405" y="206" class="small">Circulation / routing where fitted</text><path d="M500 227L420 480" class="lead"/>
+<rect x="760" y="145" width="330" height="82" rx="12" class="box"/><text x="780" y="178" class="lab">Cabin HVAC / heat pump</text><text x="780" y="206" class="small">Front cabin plenum region</text><path d="M920 227L860 375" class="lead"/>
+<rect x="1135" y="145" width="390" height="82" rx="12" class="box"/><text x="1155" y="178" class="lab">Drive-unit thermal interface</text><text x="1155" y="206" class="small">Motor / inverter cooling if liquid-cooled</text><path d="M1320 227L1190 495" class="lead"/>
+<rect x="55" y="760" width="330" height="82" rx="12" class="box"/><text x="75" y="793" class="lab">Coolant reservoir</text><text x="75" y="821" class="small">Location and circuit vary</text><path d="M260 760L335 495" class="lead"/>
+<rect x="430" y="760" width="350" height="82" rx="12" class="box"/><text x="450" y="793" class="lab">Traction battery cooling plate</text><text x="450" y="821" class="small">Integrated within / beneath pack</text><path d="M600 760L780 620" class="lead"/>
+<rect x="825" y="760" width="310" height="82" rx="12" class="box"/><text x="845" y="793" class="lab">Chiller / heat exchanger</text><text x="845" y="821" class="small">If this architecture is fitted</text><path d="M980 760L420 540" class="lead"/>
+<rect x="1180" y="760" width="345" height="82" rx="12" class="box"/><text x="1200" y="793" class="lab">Electric drive unit</text><text x="1200" y="821" class="small">Motor and reduction gear region</text><path d="M1350 760L1190 570" class="lead"/>
+<rect x="55" y="885" width="1490" height="65" rx="12" fill="#fff4e8" stroke="#d9b57a" stroke-width="2"/><text x="75" y="913" class="small">BLUE / RED = conceptual coolant paths • PURPLE DASH = refrigerant-side coupling. These colours are explanatory only, not OEM pipe colours.</text><text x="75" y="937" class="small">Do not use this image to locate service ports, identify pipework, bleed circuits or diagnose pressures. Obtain the VIN-specific thermal circuit diagram and OEM procedure.</text>
+</svg>

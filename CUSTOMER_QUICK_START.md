@@ -1,9 +1,9 @@
-# AutoLogic Complete Automotive Diagnostic Toolkit
+# TraceMethod Complete Automotive Diagnostic Toolkit
 ## Customer quick-start guide
 
 ### 1. Open the application
 
-Visit: https://autologicacademy.co.uk/app/
+Visit: https://tracemethod.co.uk/app/
 
 Use a current browser with JavaScript enabled. An internet connection is required for the hosted application.
 
@@ -23,7 +23,7 @@ Read the description and any associated reference information. Treat the result 
 
 ### 4. Use the toolkit PDF
 
-The bundle also includes the AutoLogic Complete Automotive Diagnostic Toolkit PDF (v1.1). Use its guides, templates and job sheets alongside the application to organise the diagnostic process and record findings.
+The bundle also includes the TraceMethod Complete Automotive Diagnostic Toolkit PDF (v1.1). Use its guides, templates and job sheets alongside the application to organise the diagnostic process and record findings.
 
 ### 5. Keep a backup
 
@@ -31,4 +31,4 @@ Keep the original ZIP file in a safe location. Extract a working copy if you wan
 
 ### Important limitations
 
-AutoLogic is an informational reference tool. It does not connect to a vehicle, read live ECU data, clear fault codes, code or program modules, or replace manufacturer service information and professional test equipment.
+TraceMethod is an informational reference tool. It does not connect to a vehicle, read live ECU data, clear fault codes, code or program modules, or replace manufacturer service information and professional test equipment.

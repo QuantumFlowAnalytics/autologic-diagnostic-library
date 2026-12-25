@@ -43,6 +43,23 @@ ul{padding-left:21px}
 footer{border-top:1px solid var(--line);padding:18px 0;color:#91a7b2;font-size:12px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.results{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:16px}
+.record-grid .wide{grid-column:1/-1}
+textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid #467087;border-radius:8px;background:#06141e;color:var(--white);font:inherit;resize:vertical}
+@media(max-width:640px){.record-grid{grid-template-columns:1fr}.record-grid .wide{grid-column:auto}}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff!important;color:#111!important;font:11pt/1.4 Arial,sans-serif}
+ header,.notice,.method,.actions,.status{display:none!important}
+ .wrap{width:100%;max-width:none}main{padding:0}
+ h1{font-size:24pt;color:#111}.eyebrow{color:#111}
+ .card{background:#fff!important;color:#111!important;border:1px solid #555;box-shadow:none;padding:14px;break-inside:avoid}
+ p,label,.help{color:#222!important}
+ input,select,textarea{background:#fff!important;color:#111!important;border:1px solid #777;min-height:27px;padding:5px}
+ .result{background:#fff!important;border:1px solid #777;color:#111}
+ .result small,.result span{color:#333!important}.result strong{color:#111!important}
+ footer{display:none}
+}
 </style>
 </head>
 <body>
@@ -51,7 +68,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:#91a7b2;font-size:1
 <div class="eyebrow">Battery / key-off current analysis</div>
 <h1>Parasitic current-draw estimator</h1>
 <p class="lead">Convert a measured key-off current into estimated daily consumption and theoretical battery discharge time.</p>
-<div class="notice"><strong>Important:</strong> This is an energy estimate, not a diagnosis or a universal acceptable-current specification. Measure only after the vehicle has entered the manufacturer-defined sleep state. Follow the correct procedure to avoid waking modules, interrupting circuits or damaging the meter. Never place a multimeter in current mode directly across a battery.</div>
+<div class="notice"><strong>Important:</strong> This is an energy estimate, not a diagnosis or a universal acceptable-current specification. Measure only after the vehicle has completed the exact manufacturer-specified shutdown and sleep period. This varies by vehicle and may be substantially longer than a few minutes. Follow the correct procedure to avoid waking modules, interrupting circuits or damaging the meter. Never place a multimeter in current mode directly across a battery.</div>
 <section class="card" aria-labelledby="input-title">
 <h2 id="input-title">Enter measured values</h2>
 <div class="grid">
@@ -66,6 +83,20 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:#91a7b2;font-size:1
 <div class="result"><small>Daily consumption</small><strong id="daily">0.840 Ah</strong><span>At the entered current</span></div>
 <div class="result"><small>Period consumption</small><strong id="period-use">5.880 Ah</strong><span>Over selected days</span></div>
 <div class="result"><small>Theoretical time</small><strong id="time">41.7 days</strong><span>To assumed usable capacity</span></div>
+</div>
+</section>
+<section class="card" aria-labelledby="record-title">
+<h2 id="record-title">Parasitic-draw test record</h2>
+<p>Record the test conditions alongside the calculated estimate. A current value without the vehicle state and measurement method is incomplete diagnostic evidence.</p>
+<div class="record-grid">
+<div><label for="record-date">Test date</label><input id="record-date" type="date"></div>
+<div><label for="record-job">Vehicle / job reference (optional)</label><input id="record-job" type="text" maxlength="80" placeholder="Non-sensitive workshop reference"></div>
+<div><label for="record-method">Measurement method / instrument</label><input id="record-method" type="text" maxlength="120" placeholder="e.g. low-current DC clamp / fused DMM in series"></div>
+<div><label for="record-sleep">Sleep time allowed / observed</label><input id="record-sleep" type="text" maxlength="100" placeholder="Record actual elapsed time"></div>
+<div><label for="record-state">Vehicle state and preparation</label><input id="record-state" type="text" maxlength="160" placeholder="Doors, bonnet, boot, keys, accessories"></div>
+<div><label for="record-stability">Reading stability / wake events</label><input id="record-stability" type="text" maxlength="160" placeholder="Stable, pulsed, intermittent or woke during test"></div>
+<div class="wide"><label for="record-notes">Observations and further checks</label><textarea id="record-notes" maxlength="800" placeholder="Record repeat readings, suspected circuits and follow-up checks."></textarea></div>
+<div class="wide"><p id="record-summary" aria-live="polite">Calculated estimate will appear here after calculation.</p><button id="print-record" type="button">Print / Save test record</button></div>
 </div>
 </section>
 <section class="method">
@@ -94,6 +125,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:#91a7b2;font-size:1
  const periodOut=document.getElementById('period-use');
  const timeOut=document.getElementById('time');
  function fmt(n,d){return new Intl.NumberFormat('en-GB',{maximumFractionDigits:d}).format(n);}
+ const recordSummary=document.getElementById('record-summary');
  function calculate(){
   const ma=Number(current.value), ah=Number(capacity.value), fraction=Number(usable.value), days=Number(period.value);
   if(current.value.trim()===''||!Number.isFinite(ma)||ma<0||ma>100000){status.textContent='Enter a valid current from 0 to 100,000 mA.';return;}
@@ -107,9 +139,11 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:#91a7b2;font-size:1
   dailyOut.textContent=fmt(perDay,4)+' Ah';
   periodOut.textContent=fmt(consumed,4)+' Ah';
   timeOut.textContent=ma===0?'No draw entered':fmt(available/perDay,1)+' days';
+  recordSummary.textContent='Measured current: '+fmt(ma,3)+' mA | Battery capacity: '+fmt(ah,2)+' Ah | Assumed usable capacity: '+fmt(fraction,1)+'% | Daily use: '+fmt(perDay,4)+' Ah | Period use: '+fmt(consumed,4)+' Ah | Theoretical time: '+(ma===0?'No draw entered':fmt(available/perDay,1)+' days');
   status.textContent='Estimate updated. Actual discharge and starting capability depend on battery and vehicle conditions.';
  }
  document.getElementById('calculate').addEventListener('click',calculate);
+ document.getElementById('print-record').addEventListener('click',function(){window.print();});
  document.getElementById('reset').addEventListener('click',function(){current.value='35';capacity.value='70';usable.value='50';period.value='7';calculate();});
  [current,capacity,usable,period].forEach(function(el){el.addEventListener('input',calculate);});
  calculate();

@@ -44,6 +44,26 @@ footer{padding:20px 0;border-top:1px solid var(--line);color:#91a7b2;font-size:1
 @media(max-width:680px){.grid{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.top{min-height:58px}}
 @media(max-width:390px){.results{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+textarea{width:100%;min-height:86px;padding:11px 13px;border:1px solid #467087;border-radius:8px;background:#06141e;color:var(--white);font:inherit;resize:vertical}
+.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:16px}
+.record-grid .wide{grid-column:1/-1}
+@media(max-width:680px){.record-grid{grid-template-columns:1fr}.record-grid .wide{grid-column:auto}}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff!important;color:#111!important;font:11pt/1.4 Arial,sans-serif}
+  header,.notice,.method,.actions,.status{display:none!important}
+  .wrap{width:100%;max-width:none}
+  main{padding:0}
+  h1{font-size:25pt;color:#111}
+  .eyebrow{color:#111}
+  .card{background:#fff!important;color:#111!important;border:1px solid #555;box-shadow:none;padding:14px;margin-top:12px;break-inside:avoid}
+  p,label,.help{color:#222!important}
+  input,select,textarea{background:#fff!important;color:#111!important;border:1px solid #777;min-height:28px;padding:5px}
+  .result{background:#fff!important;border:1px solid #777;color:#111}
+  .result small,.result span{color:#333!important}
+  .result strong{color:#111!important}
+  footer{display:none}
+}
 </style>
 </head>
 <body>
@@ -69,6 +89,19 @@ footer{padding:20px 0;border-top:1px solid var(--line);color:#91a7b2;font-size:1
 <div class="result"><small>Relative drop</small><strong id="out-percent">2.08%</strong><span>Of nominal system voltage</span></div>
 <div class="result"><small>Equivalent resistance</small><strong id="out-resistance">0.0250 Ω</strong><span>R = V ÷ I</span></div>
 <div class="result"><small>Power dissipated</small><strong id="out-power">2.50 W</strong><span>P = V × I</span></div>
+</div>
+</section>
+<section class="card" aria-labelledby="record-heading">
+<h2 id="record-heading">Diagnostic test record</h2>
+<p>Capture the conditions and measurement points so the result can be repeated and reviewed. Do not include unnecessary personal customer information.</p>
+<div class="record-grid">
+<div><label for="record-date">Test date</label><input id="record-date" type="date"></div>
+<div><label for="record-vehicle">Vehicle / job reference (optional)</label><input id="record-vehicle" type="text" maxlength="80" placeholder="Non-sensitive workshop reference"></div>
+<div><label for="record-circuit">Circuit / component</label><input id="record-circuit" type="text" maxlength="100" placeholder="e.g. starter positive feed"></div>
+<div><label for="record-load">Operating / load condition</label><input id="record-load" type="text" maxlength="120" placeholder="e.g. cranking, lamps on"></div>
+<div class="wide"><label for="record-points">Meter connection points</label><input id="record-points" type="text" maxlength="180" placeholder="Record exactly where each probe was connected"></div>
+<div class="wide"><label for="record-notes">Observations and follow-up checks</label><textarea id="record-notes" maxlength="800" placeholder="Record symptoms, repeat readings and any further checks required."></textarea></div>
+<div class="wide"><p id="record-summary" aria-live="polite">Calculated result will appear here after calculation.</p><button id="print-record" type="button">Print / Save test record</button></div>
 </div>
 </section>
 <section class="method">
@@ -99,6 +132,7 @@ footer{padding:20px 0;border-top:1px solid var(--line);color:#91a7b2;font-size:1
     resistance: document.getElementById('out-resistance'),
     power: document.getElementById('out-power')
   };
+  const recordSummary = document.getElementById('record-summary');
   function nominalVoltage(){
     return system.value === 'custom' ? Number(custom.value) : Number(system.value);
   }
@@ -128,6 +162,7 @@ footer{padding:20px 0;border-top:1px solid var(--line);color:#91a7b2;font-size:1
     output.percent.textContent = format(percent,3)+'%';
     output.resistance.textContent = format(resistance,6)+' Ω';
     output.power.textContent = format(power,3)+' W';
+    recordSummary.textContent = 'Measured drop: '+format(v,4)+' V | Current: '+format(i,4)+' A | Relative drop: '+format(percent,3)+'% | Equivalent resistance: '+format(resistance,6)+' Ω | Power dissipated: '+format(power,3)+' W';
     status.textContent='Calculation updated. Interpret the result against the correct OEM procedure and test conditions.';
   }
   system.addEventListener('change',function(){
@@ -135,6 +170,7 @@ footer{padding:20px 0;border-top:1px solid var(--line);color:#91a7b2;font-size:1
     calculate();
   });
   document.getElementById('calculate').addEventListener('click',calculate);
+  document.getElementById('print-record').addEventListener('click',function(){window.print();});
   document.getElementById('reset').addEventListener('click',function(){
     drop.value='0.25'; current.value='10'; system.value='12'; custom.value='12'; customWrap.hidden=true; calculate();
   });

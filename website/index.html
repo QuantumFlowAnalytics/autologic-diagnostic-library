@@ -53,6 +53,16 @@ header{position:sticky;top:0;z-index:10;background:#070a0ef0;border-bottom:1px s
 .logo-name:after{content:"";display:block;width:58%;height:2px;background:linear-gradient(90deg,#ed2938,#11cce9);margin-top:-1px}.navlinks{display:flex;gap:20px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#d5e2eb}.navlinks a:hover{color:var(--cyan)}
 .navbuy{background:linear-gradient(110deg,#ef2634,#b9091d);border:1px solid #ff6470;padding:12px 18px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;box-shadow:0 5px 20px #f02d3540}
 .nav-actions{display:flex;align-items:center;gap:12px}
+.code-reader-wrap{position:relative;flex:0 0 auto}
+.code-reader-trigger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 17px;border:1px solid #c4ff63;border-radius:9px;background:linear-gradient(120deg,#c9ff62,#8fdb32);color:#07130b;font-size:13px;font-weight:950;letter-spacing:.015em;cursor:pointer;box-shadow:0 5px 20px #9de83b30}
+.code-reader-trigger .chevron{font-size:16px;line-height:1;transition:transform .18s ease}
+.code-reader-trigger[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.code-reader-trigger:focus-visible,.code-reader-menu a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.code-reader-menu{position:absolute;z-index:120;top:calc(100% + 10px);right:0;width:260px;padding:9px;border:1px solid #3a6c80;border-radius:12px;background:linear-gradient(155deg,#10283a,#07121c);box-shadow:0 18px 42px #000b}
+.code-reader-menu[hidden]{display:none}
+.code-reader-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 12px;margin:3px 0;border:1px solid #24495f;border-radius:8px;color:#f2fbff;background:#0b1b28;font-size:13px;font-weight:750}
+.code-reader-menu a:after{content:"›";color:#16d5ec;font-size:20px}
+.code-reader-menu a:hover{border-color:#16d5ec;background:#123044}
 .nav-menu-btn{display:none;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:10px 16px;border:1px solid #18d9f2;border-radius:13px;color:#f5fbff;background:linear-gradient(145deg,#0d2b3c,#07131d);box-shadow:0 0 16px #00cde955,inset 0 0 12px #0878d955;font-size:14px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .nav-menu-btn svg{width:25px;height:25px;flex:0 0 auto}
 .nav-menu-btn:focus-visible,.nav-drawer a:focus-visible,.nav-drawer-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -182,6 +192,7 @@ header{background:#071016f5;border-bottom:1px solid #163644}
  .trust-point b{font-size:11px}
 }
 @media(max-width:580px){
+ .code-reader-wrap{display:none}
  .nav{min-height:0;height:auto;padding:10px 0;gap:8px}
  .logo{gap:8px;font-size:19px}
  .logo-mark{width:38px;height:38px}
@@ -216,6 +227,13 @@ header{background:#071016f5;border-bottom:1px solid #163644}
 <span class="logo-name"><strong>TRACE<span>METHOD</span></strong><small>Automotive Diagnostics Academy</small></span></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="#resources">Toolkit</a><a href="#start-here">Free Tools</a><a href="/learning-centre/">Training</a><a href="/about/">About</a></nav>
 <div class="nav-actions">
+<div class="code-reader-wrap">
+<button class="code-reader-trigger" id="code-reader-trigger" type="button" aria-haspopup="true" aria-controls="code-reader-menu" aria-expanded="false">Code Reader <span class="chevron" aria-hidden="true">⌄</span></button>
+<div class="code-reader-menu" id="code-reader-menu" role="menu" hidden>
+<a role="menuitem" href="/code-reader/">OBD-II Code Reader</a>
+<a role="menuitem" href="/electric-vehicle-diagnostics/">Electric Vehicle Diagnostics</a>
+</div>
+</div>
 <button class="nav-menu-btn" id="academy-menu-open" type="button" aria-controls="academy-menu-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>MENU</span><span aria-hidden="true">⌄</span></button>
 <a class="navbuy" href="https://payhip.com/b/tiKwM?utm_source=tracemethod&amp;utm_medium=website&amp;utm_campaign=launch_offer" target="_blank" rel="noopener">Buy the toolkit ↗</a>
 </div></div></header>
@@ -258,6 +276,22 @@ header{background:#071016f5;border-bottom:1px solid #163644}
  overlay.addEventListener('click',closeMenu);
  drawer.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&drawer.classList.contains('is-open'))closeMenu();});
+})();
+</script>
+<script>
+(()=> {
+ const trigger=document.getElementById('code-reader-trigger');
+ const menu=document.getElementById('code-reader-menu');
+ if(!trigger||!menu)return;
+ const close=()=>{menu.hidden=true;trigger.setAttribute('aria-expanded','false');};
+ const open=()=>{menu.hidden=false;trigger.setAttribute('aria-expanded','true');};
+ trigger.addEventListener('click',()=>menu.hidden?open():close());
+ document.addEventListener('click',event=>{if(!event.target.closest('.code-reader-wrap'))close();});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!menu.hidden){close();trigger.focus();}
+  if(event.key==='ArrowDown'&&document.activeElement===trigger){event.preventDefault();open();menu.querySelector('a')?.focus();}
+ });
+ menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
 })();
 </script>
 <main>

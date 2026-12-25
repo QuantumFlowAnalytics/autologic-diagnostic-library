@@ -1,26 +1,26 @@
-# AutoLogic Diagnostic Library
+# TraceMethod Diagnostic Library
 
 **Application version:** 0.4.0 (corrected build)  
 **Product:** Complete Automotive Diagnostic Toolkit  
-**Live website:** https://autologicacademy.co.uk/  
-**Live application:** https://autologicacademy.co.uk/app/  
+**Live website:** https://tracemethod.co.uk/  
+**Live application:** https://tracemethod.co.uk/app/  
 **Product page:** https://payhip.com/b/tiKwM
 
-AutoLogic is a browser-based reference library for generic OBD-II diagnostic trouble codes. Search a code to review its description and associated reference information.
+TraceMethod is a browser-based reference library for generic OBD-II diagnostic trouble codes. Search a code to review its description and associated reference information.
 
 ## Repository application archive
 
 The repository currently contains this application archive:
 
-`AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip`
+`TraceMethod_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip`
 
 This is the filename present in the GitHub repository. The customer-facing Payhip download is a separate distribution item; its exact downloadable filename and contents should be checked against the live marketplace listing before any package is renamed or replaced.
 
 The application dataset contains **9,533 records** with **9,533 unique code entries**. Exact-code lookup is designed to return the matching code rather than unrelated records that merely share a search term. General text search remains available.
 
-## Use AutoLogic
+## Use TraceMethod
 
-1. Open the [AutoLogic application](https://autologicacademy.co.uk/app/).
+1. Open the [TraceMethod application](https://tracemethod.co.uk/app/).
 2. Enter a generic OBD-II code, such as `P0100`, `P0300` or `U0100`.
 3. Review the returned description and related reference information.
 4. Use the toolkit and manufacturer service information to guide further testing.
@@ -35,17 +35,17 @@ Extract the application files into a folder. The app is designed to run as a web
 
 The dataset contains 9,533 generic OBD-II reference records. A diagnostic trouble code is a starting point for diagnosis, not proof that a particular component has failed. Definitions and procedures can vary by manufacturer, model, year, engine and control module. Confirm findings against the exact vehicle's manufacturer service information and appropriate test procedures before repairs.
 
-AutoLogic is an informational reference. It does not connect to a vehicle, read live ECU data, clear fault codes, program control modules or replace professional diagnostic equipment.
+TraceMethod is an informational reference. It does not connect to a vehicle, read live ECU data, clear fault codes, program control modules or replace professional diagnostic equipment.
 
 ## Support and project links
 
-- [AutoLogic Academy website](https://autologicacademy.co.uk/)
-- [Live diagnostic application](https://autologicacademy.co.uk/app/)
-- [OBD-II guides](https://autologicacademy.co.uk/guides/)
+- [TraceMethod – Automotive Diagnostics Academy website](https://tracemethod.co.uk/)
+- [Live diagnostic application](https://tracemethod.co.uk/app/)
+- [OBD-II guides](https://tracemethod.co.uk/guides/)
 - [Payhip product page](https://payhip.com/b/tiKwM)
 - [GitHub repository](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library)
 - [Deployment workflow](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/workflows/deploy.yml)
 
 ## Winter Diagnostic Challenge
 
-A free, mobile-friendly interactive training experience is published at https://autologicacademy.co.uk/winter-diagnostic-challenge/. It contains two simulated learning cases: cold-morning slow cranking with battery and voltage-drop testing, and a diesel cold-start investigation that distinguishes engine-speed, preheat and fuel-pressure evidence. All example readings are explicitly illustrative, not vehicle specifications.
+A free, mobile-friendly interactive training experience is published at https://tracemethod.co.uk/winter-diagnostic-challenge/. It contains two simulated learning cases: cold-morning slow cranking with battery and voltage-drop testing, and a diesel cold-start investigation that distinguishes engine-speed, preheat and fuel-pressure evidence. All example readings are explicitly illustrative, not vehicle specifications.

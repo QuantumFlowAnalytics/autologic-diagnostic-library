@@ -20,6 +20,10 @@ const { chromium } = require('playwright');
     { name: 'guide-cold-weather-start', url: 'http://127.0.0.1:4173/guides/car-wont-start-cold-weather/', viewport: { width: 1365, height: 900 } },
     { name: 'guide-flat-battery', url: 'http://127.0.0.1:4173/guides/car-battery-keeps-going-flat/', viewport: { width: 1365, height: 900 } },
     { name: 'winter-diagnostic-challenge', url: 'http://127.0.0.1:4173/winter-diagnostic-challenge/', viewport: { width: 1365, height: 900 } },
+    { name: 'electric-vehicle-diagnostics-desktop', url: 'http://127.0.0.1:4173/electric-vehicle-diagnostics/', viewport: { width: 1365, height: 900 } },
+    { name: 'electric-vehicle-diagnostics-mobile', url: 'http://127.0.0.1:4173/electric-vehicle-diagnostics/', viewport: { width: 390, height: 844 }, isMobile: true },
+    { name: 'electrical-foundations-desktop', url: 'http://127.0.0.1:4173/electrical-foundations/', viewport: { width: 1365, height: 900 } },
+    { name: 'electrical-foundations-mobile', url: 'http://127.0.0.1:4173/electrical-foundations/', viewport: { width: 390, height: 844 }, isMobile: true },
     { name: 'virtual-workshop', url: 'http://127.0.0.1:4173/virtual-workshop/', viewport: { width: 1365, height: 900 } },
   ];
   const failures = [];

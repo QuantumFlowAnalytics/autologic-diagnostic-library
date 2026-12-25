@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "AutoLogic Academy",
-  "short_name": "AutoLogic",
+  "name": "TraceMethod – Automotive Diagnostics Academy",
+  "short_name": "TraceMethod",
   "description": "Automotive diagnostics, electrical fault-finding and OBD-II reference.",
   "start_url": "/?source=homescreen",
   "scope": "/",

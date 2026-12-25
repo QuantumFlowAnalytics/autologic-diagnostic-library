@@ -158,7 +158,7 @@ jobs:
           privacy_html = workflow[start:end]
           if 'AUTOLOGIC_PRIVACY_RELEASE_BLOCKER' in privacy_html or 'identity and contact details of the data controller have not yet been verified' in privacy_html:
               raise SystemExit("Unresolved controller identity placeholder remains in the privacy notice.")
-          if "privacy_url = 'https://autologicacademy.co.uk/privacy/'" not in workflow or "smroot.remove(entry)" not in workflow:
+          if "privacy_url = 'https://tracemethod.co.uk/privacy/'" not in workflow or "smroot.remove(entry)" not in workflow:
               raise SystemExit("Privacy URL is not explicitly removed from the XML sitemap.")
           print("Verified controller identity, exact GA4 retention settings, fail-closed privacy checks and sitemap exclusion.")
           PY

@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://autologicacademy.co.uk/sitemap.xml
+Sitemap: https://tracemethod.co.uk/sitemap.xml

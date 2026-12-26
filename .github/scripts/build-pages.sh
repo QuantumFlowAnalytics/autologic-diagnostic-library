@@ -38,11 +38,12 @@ if count != 9533:
 PY
 
 # Cloudflare Pages rejects individual assets larger than 25 MiB. Preserve the
-# original URL and JSON payload, but store the file gzip-compressed. Browsers
-# transparently decompress it because Pages serves the explicit encoding header.
+# Keep the payload as a separate .gz asset; the app explicitly decompresses it
+# with the browser DecompressionStream API, avoiding reliance on response headers.
 gzip -9 -f "$DATA"
 DATA_GZ="$DATA.gz"
-COMPRESSED_BYTES="$(wc -c < "$DATA")"
+COMPRESSED_BYTES="$(wc -c < "$DATA_GZ")"
+gzip -t "$DATA_GZ"
 echo "Gzip-compressed DTC dataset: $COMPRESSED_BYTES bytes"
 if [ "$COMPRESSED_BYTES" -ge $((24 * 1024 * 1024)) ]; then
   echo "ERROR: compressed DTC dataset is still too large for Cloudflare Pages."

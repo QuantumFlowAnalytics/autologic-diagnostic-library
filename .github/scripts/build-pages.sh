@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Build revision 2: force a fresh Pages build using the saved dist configuration.
+# Build revision 3: gzip the large JSON payload to stay below Cloudflare Pages per-file limit.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 WORK="$(mktemp -d)"
@@ -37,6 +37,24 @@ if count != 9533:
     raise SystemExit(f"Expected 9533 diagnostic records, found {count}")
 PY
 
+# Cloudflare Pages rejects individual assets larger than 25 MiB. Preserve the
+# original URL and JSON payload, but store the file gzip-compressed. Browsers
+# transparently decompress it because Pages serves the explicit encoding header.
+gzip -9 -f "$DATA"
+mv "$DATA.gz" "$DATA"
+COMPRESSED_BYTES="$(wc -c < "$DATA")"
+echo "Gzip-compressed DTC dataset: $COMPRESSED_BYTES bytes"
+if [ "$COMPRESSED_BYTES" -ge $((24 * 1024 * 1024)) ]; then
+  echo "ERROR: compressed DTC dataset is still too large for Cloudflare Pages."
+  exit 1
+fi
+cat > "$OUT/_headers" <<'HEADERS'
+/app/data/generic.min.json
+  Content-Type: application/json; charset=utf-8
+  Content-Encoding: gzip
+  Cache-Control: public, max-age=3600
+HEADERS
+
 # Publish the complete TraceMethod website at the root without overwriting /app.
 cp -a "$ROOT/website/." "$OUT/"
 test -s "$OUT/index.html"
@@ -50,4 +68,4 @@ test -s "$OUT/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png"
 # Ensure the mobile Code Reader submits directly to the real diagnostic application.
 grep -q 'window.location.assign("/app/?code="+encodeURIComponent(code))' "$OUT/code-reader/index.html"
 grep -q 'requestedCode' "$OUT/app/app.js"
-echo "Cloudflare Pages output ready: TraceMethod homepage + /app/ + Code Reader + 9,533 records."
+echo "Cloudflare Pages output ready: TraceMethod homepage + /app/ + Code Reader + 9,533 records (gzip encoded dataset)."

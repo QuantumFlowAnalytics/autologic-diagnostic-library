@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Build revision 2: force a fresh Pages build using the saved dist configuration.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 WORK="$(mktemp -d)"

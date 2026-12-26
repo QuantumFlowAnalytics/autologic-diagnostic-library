@@ -42,7 +42,14 @@ function openCode(code){$("q").value=String(code||"").toUpperCase().replace(/\s+
 
 
 $("q").addEventListener("input",apply);$("category").addEventListener("change",apply);$("clear").addEventListener("click",()=>{$("q").value="";$("category").value="";selected=null;$("detail").innerHTML="<p>Select a code to inspect its reference information.</p>";apply();});
-const datasetUrl = new URL("./data/generic.min.json", window.location.href);
-fetch(datasetUrl).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(data=>{if(!Array.isArray(data))throw Error("Dataset format is not a list");records=data;const requestedCode=new URLSearchParams(window.location.search).get("code");if(requestedCode){$("q").value=requestedCode.toUpperCase().replace(/\s+/g,"");}apply();if(requestedCode&&filtered.length){renderDetail(filtered[0]);render();}}).catch(e=>{$("status").textContent="Could not load diagnostic records.";$("results").innerHTML=`<div class="empty">Dataset loading failed: ${esc(e.message)}<br>Check that data/generic.min.json is present beside this app and that it is hosted over HTTP/HTTPS.</div>`;});
+const datasetUrl = new URL("./data/generic.min.json.gz", window.location.href);
+fetch(datasetUrl).then(async r=>{
+ if(!r.ok)throw Error("HTTP "+r.status);
+ if(typeof DecompressionStream!=="function")throw Error("This browser does not support built-in gzip decompression. Please update the browser.");
+ const compressed=await r.arrayBuffer();
+ const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+ const jsonText=await new Response(stream).text();
+ return JSON.parse(jsonText);
+}).then(data=>{if(!Array.isArray(data))throw Error("Dataset format is not a list");records=data;if(records.length!==9533)throw Error("Expected 9,533 diagnostic records; loaded "+records.length);const requestedCode=new URLSearchParams(window.location.search).get("code");if(requestedCode){$("q").value=requestedCode.toUpperCase().replace(/\s+/g,"");}apply();if(requestedCode&&filtered.length){renderDetail(filtered[0]);render();}}).catch(e=>{$("status").textContent="Could not load diagnostic records.";$("results").innerHTML="<div class=\"empty\">Dataset loading failed: "+esc(e.message)+"<br>Check that data/generic.min.json.gz is present beside this app and that it is hosted over HTTP/HTTPS.</div>";});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 })();

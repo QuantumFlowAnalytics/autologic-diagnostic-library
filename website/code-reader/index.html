@@ -22,6 +22,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#eafcff;overflow-x:hidden}
 main{width:min(100%,900px);margin:0 auto;padding:0}
 .reader{position:relative;width:100%;line-height:0;isolation:isolate}
 .artwork{display:block;width:100%;height:auto}
+.brand-overlay{position:absolute;z-index:1;left:18%;top:7.4%;width:64%;height:10.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#020b14;color:#f2fbff;text-align:center;font-family:Arial,Helvetica,sans-serif;line-height:1.05;pointer-events:none}.brand-overlay strong{font-size:clamp(17px,4.4vw,39px);font-weight:900;letter-spacing:.015em}.brand-overlay span{margin-top:2px;color:#35c7ed;font-size:clamp(12px,3vw,27px);font-weight:900;letter-spacing:.16em}@media(min-width:900px){.brand-overlay{top:7.4%}}
 .code-input{position:absolute;z-index:2;left:20%;top:48.25%;width:49%;height:7.35%;margin:0;padding:0 2%;border:0;border-radius:0;background:transparent;color:#effcff;caret-color:#43f4ff;font:700 clamp(19px,5.2vw,48px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;outline:none;box-shadow:none}
 .code-input::placeholder{color:transparent}
 .code-input:focus{outline:2px solid #50efff;outline-offset:2px;border-radius:8px;background:#00111b22}
@@ -37,6 +38,7 @@ main{width:min(100%,900px);margin:0 auto;padding:0}
 <body>
 <main>
   <section class="reader" aria-label="TraceMethod – Automotive Diagnostics Academy OBD-II Code Reader">
+    <div class="brand-overlay" aria-hidden="true"><strong>TraceMethod</strong><span>ACADEMY</span></div>
     <img class="artwork" src="/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png?v=final1" alt="TraceMethod – Automotive Diagnostics Academy futuristic OBD-II Code Reader interface showing a vehicle, diagnostic warning symbols, code-entry field, Analyse Code control and free diagnostic library information" width="1199" height="1312" fetchpriority="high">
     <form id="code-form">
       <label class="accessible-label" for="code">Enter a five-character OBD-II fault code</label>

@@ -218,6 +218,75 @@ header{background:#071016f5;border-bottom:1px solid #163644}
  .trust-point b{font-size:11px}
 }
 
+
+/* TraceMethod visual refinement — premium engineering interface */
+#ev-diagnostics{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(58px,7vw,104px) 0!important;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(0,205,239,.16),transparent 38%),
+    radial-gradient(ellipse at 12% 92%,rgba(18,91,145,.22),transparent 42%),
+    linear-gradient(128deg,#07111b 0%,#0b2030 48%,#07131e 100%)!important;
+  border-top:1px solid rgba(57,211,239,.34)!important;
+  border-bottom:1px solid rgba(57,211,239,.25)!important;
+}
+#ev-diagnostics:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(70,177,205,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(70,177,205,.12) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 35%,#000 85%,transparent);
+}
+#ev-diagnostics .wrap{position:relative}
+#ev-diagnostics .kicker{display:flex;align-items:center;gap:12px;color:#5be7f4;font-size:11px;letter-spacing:.22em}
+#ev-diagnostics .kicker:before{content:"";width:30px;height:2px;background:#5be7f4;box-shadow:0 0 12px #20d9f2}
+#ev-diagnostics h2{
+  max-width:900px;margin:18px 0 26px;
+  font-size:clamp(36px,5.4vw,68px);line-height:.99;letter-spacing:-.055em;
+  font-weight:850;text-transform:uppercase;font-style:normal;
+  text-wrap:balance;color:#f4fbff;
+}
+#ev-diagnostics h2 br{display:block}
+#ev-diagnostics h2:after{content:"";display:block;width:clamp(72px,12vw,150px);height:3px;margin-top:22px;background:linear-gradient(90deg,#24d8ef,#a5f16a);box-shadow:0 0 18px #1bd4ed88}
+#ev-diagnostics [role="img"]{
+  position:relative;max-width:100%!important;margin:30px 0 24px!important;
+  border:1px solid rgba(67,207,235,.58)!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#12364b,#071521 72%)!important;
+  box-shadow:0 24px 65px rgba(0,0,0,.42),0 0 35px rgba(14,187,224,.12);
+}
+#ev-diagnostics [role="img"]:after{
+  content:"SYSTEM ARCHITECTURE / 01";position:absolute;top:13px;left:16px;
+  padding:6px 9px;border:1px solid rgba(108,226,241,.4);border-radius:4px;
+  background:rgba(4,17,27,.82);color:#a9eaf2;font:700 9px/1.2 ui-monospace,monospace;letter-spacing:.14em;
+}
+#ev-diagnostics [role="img"] svg{display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.22))}
+#ev-diagnostics p{max-width:850px!important;color:#c8d9e2!important;font-size:clamp(15px,1.5vw,18px)!important;line-height:1.8}
+#ev-diagnostics p+p{color:#91aab8!important;font-size:13px!important;line-height:1.65}
+#ev-diagnostics .actions{margin-top:25px}
+#ev-diagnostics .btn{border:1px solid #3b839d;border-radius:7px;background:linear-gradient(135deg,#12384d,#0a1b29);box-shadow:0 10px 26px rgba(0,0,0,.25);color:#e9fbff;letter-spacing:.07em}
+#ev-diagnostics .btn:hover{border-color:#5be7f4;box-shadow:0 12px 30px rgba(0,190,225,.18);transform:translateY(-2px)}
+@media(max-width:580px){
+  .nav{min-height:0!important;flex-wrap:wrap!important;align-items:center!important;gap:10px!important;padding:12px 0 13px!important}
+  .logo{width:auto!important;flex:1 1 auto;min-width:0;font-size:17px!important;gap:8px!important}
+  .logo-mark{width:34px!important;height:34px!important}
+  .logo-name small{font-size:6.5px!important;letter-spacing:.09em!important}
+  .nav-actions{display:flex!important;flex:0 0 auto;width:auto!important;gap:7px!important}
+  .nav-menu-btn{width:auto!important;min-width:0!important;min-height:43px!important;padding:8px 11px!important;border-radius:10px!important;font-size:10px!important;letter-spacing:.08em!important}
+  .nav-menu-btn svg{width:19px!important;height:19px!important}
+  .navbuy,.navreserve{display:none!important}
+  #ev-diagnostics{padding:48px 0 54px!important}
+  #ev-diagnostics .kicker{font-size:9px;letter-spacing:.16em;line-height:1.6}
+  #ev-diagnostics h2{font-size:clamp(31px,8.7vw,43px);line-height:1.04;margin:16px 0 22px;letter-spacing:-.045em}
+  #ev-diagnostics h2:after{margin-top:17px;width:76px}
+  #ev-diagnostics [role="img"]{margin:23px 0 20px!important;border-radius:13px!important}
+  #ev-diagnostics [role="img"]:after{top:9px;left:9px;font-size:7px;padding:5px 7px}
+  #ev-diagnostics p{font-size:15px!important;line-height:1.72!important}
+  #ev-diagnostics p+p{font-size:12px!important}
+  #ev-diagnostics .btn{width:100%;justify-content:center;min-height:48px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #ev-diagnostics [role="img"]{transition:transform .28s ease,box-shadow .28s ease}
+  #ev-diagnostics [role="img"]:hover{transform:translateY(-3px);box-shadow:0 28px 70px rgba(0,0,0,.48),0 0 42px rgba(14,187,224,.18)}
+}
+
 </style>
 </head>
 <body>

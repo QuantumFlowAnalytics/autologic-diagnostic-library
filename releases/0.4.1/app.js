@@ -41,7 +41,7 @@ function apply(){
 function openCode(code){$("q").value=String(code||"").toUpperCase().replace(/\s+/g,"");apply();if(filtered.length){renderDetail(filtered[0]);render();}}
 
 
-$("q").addEventListener("input",apply);$("category").addEventListener("change",apply);$("clear").addEventListener("click",()=>{$("q").value="";$("category").value="";selected=null;$("detail").innerHTML="<p>Select a code to inspect its reference information.</p>";apply();});
+$("q").addEventListener("input",apply);$("category").addEventListener("change",apply);$("search").addEventListener("click",()=>{apply();if(filtered.length){renderDetail(filtered[0]);render();}});$("clear").addEventListener("click",()=>{$("q").value="";$("category").value="";selected=null;$("detail").innerHTML="<p>Select a code to inspect its reference information.</p>";apply();});
 const datasetUrl = new URL("./data/generic.min.json.gz", window.location.href);
 fetch(datasetUrl).then(async r=>{
  if(!r.ok)throw Error("HTTP "+r.status);

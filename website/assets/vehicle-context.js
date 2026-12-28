@@ -5,6 +5,9 @@
 (() => {
   "use strict";
   const KEY = "autologic.vehicle-context.v1";
+  const HANDOFF = "tracemethod.diagnostic-handoff.v1";
+  const clearHandoff = () => { try { sessionStorage.removeItem(HANDOFF); } catch (_) {} };
+  const uuid = () => crypto.randomUUID ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2);
   const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (_) { return null; } };
   const write = value => { try { sessionStorage.setItem(KEY, JSON.stringify(value)); return true; } catch (_) { return false; } };
   const clean = value => String(value || "").trim().slice(0, 80);
@@ -37,7 +40,7 @@
       @media(max-width:600px){.al-vehicle-context{margin:12px;padding:13px}}
     </style>
     <h2 id="al-vehicle-title">Your vehicle record</h2>
-    <p>Enter a registration or VIN, then confirm the vehicle details. This first release stores your record in this browser session and shares it with the connected Trace Method tools.</p>
+    <p>Enter a registration, a VIN or the known vehicle details manually, then confirm the record. This first release stores your record in this browser session and shares it with the connected Trace Method tools.</p>
     <div class="al-vlookup">
       <label for="al-reg">UK registration</label>
       <div class="al-vlookup-row"><input id="al-reg" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="AB12 CDE"><button type="button" id="al-find" disabled>Find vehicle</button></div>
@@ -51,16 +54,17 @@
       <label>Model<input id="al-model" maxlength="50" placeholder="e.g. Focus"></label>
       <label id="al-year-label">Year<input id="al-year" inputmode="numeric" maxlength="4" placeholder="e.g. 2018"></label>
       <label>Engine capacity / variant<input id="al-engine" maxlength="60" placeholder="e.g. 1.5 TDCi"></label>
+      <label>Engine identifier (if known)<input id="al-engine-code" maxlength="24" placeholder="From vehicle or OEM records"></label>
       <label>Fuel type<select id="al-fuel"><option value="">Select if known</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Other / unsure</option></select></label>
     </div>
     <div class="al-vmot" id="al-mot" hidden><strong>Current MOT information</strong><p id="al-mot-info"></p><p><a href="https://getfreecarcheck.co.uk" target="_blank" rel="noopener noreferrer">Data: GetFreeCarCheck</a><br>Contains public sector information licensed under the Open Government Licence v3.0.</p></div>
-    <div class="al-vactions"><button type="button" id="al-save">Save and confirm vehicle</button><span class="al-vstatus" id="al-vstatus" role="status" aria-live="polite"></span></div>
+    <div class="al-vactions"><button type="button" id="al-save">Save and confirm vehicle</button><a id="al-start-diagnosis" href="/code-reader/" hidden style="background:#35c7ed;color:#07131d;padding:11px 15px;border-radius:7px;font-weight:800;text-decoration:none">Start Diagnosis →</a><span class="al-vstatus" id="al-vstatus" role="status" aria-live="polite"></span></div>
     <p class="al-vnotice">Confirm the displayed details against the vehicle before using vehicle-specific guidance. A registration lookup does not establish exact engine code, wiring or diagnostic specifications. VIN decoding is not connected.</p>
   `;
   root.insertBefore(panel, root.firstChild);
   const set = (id, value) => { const el = panel.querySelector("#" + id); if (el) el.value = value || ""; };
   set("al-reg", identity.registration); set("al-vin", identity.vin); set("al-make", identity.make);
-  set("al-model", identity.model); set("al-year", identity.year); set("al-engine", identity.engine); set("al-fuel", identity.fuel_type);
+  set("al-model", identity.model); set("al-engine-code",identity.engine_code); set("al-year", identity.year); set("al-engine", identity.engine); set("al-fuel", identity.fuel_type);
   // Reuse the shared vehicle record in the symptom checker rather than asking twice.
   [["make", identity.make], ["model", identity.model], ["year", identity.year], ["fuel", identity.fuel_type]].forEach(([id, value]) => {
     const field = document.getElementById(id); if (field && value && !field.value) field.value = value;
@@ -68,6 +72,11 @@
   // A separate authorised provider proxy. Public configuration is disabled by default.
   const cfg = window.TraceMethodVehicleLookup || {};
   const find = panel.querySelector("#al-find");
+  const start = panel.querySelector("#al-start-diagnosis");
+  const onLookup = location.pathname === "/vehicle-lookup/" || location.pathname === "/vehicle-lookup/index.html";
+  const refreshStart = saved => { start.hidden = !onLookup || !saved?.verification?.confirmed_by_customer; };
+  let dirty=false;
+  panel.addEventListener("input", () => { dirty=true; start.hidden = true; });
   const findStatus = panel.querySelector("#al-find-status");
   const mot = panel.querySelector("#al-mot");
   let endpoint = null;
@@ -91,7 +100,7 @@
   }
   panel.querySelector("#al-reg").addEventListener("input", () => {
     clearResult(true);
-    if(previousSavedRegistration && normalizeReg(panel.querySelector("#al-reg").value)!==previousSavedRegistration){ for(const id of Object.values(fields))set(id,"");set("al-vin","");previousSavedRegistration=""; }
+    if(previousSavedRegistration && normalizeReg(panel.querySelector("#al-reg").value)!==previousSavedRegistration){ for(const id of Object.values(fields))set(id,"");set("al-vin","");set("al-engine-code","");previousSavedRegistration=""; }
     findStatus.textContent = "Registration changed. Search again or check your manual details.";
   });
   function fuelValue(raw) {
@@ -107,6 +116,7 @@
     const registration = normalizeReg(panel.querySelector("#al-reg").value);
     if (!validUkReg(registration)) {findStatus.textContent="Enter a UK registration first.";return;}
     clearResult(true);
+    dirty=true;start.hidden=true;
     find.disabled = true;findStatus.textContent="Finding vehicle…";
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
     try {
@@ -119,7 +129,7 @@
       if (!v || v.source!=="GetFreeCarCheck" || v.registration!==registration || normalizeReg(panel.querySelector("#al-reg").value)!==registration) {findStatus.textContent="Vehicle could not be confirmed. Please check or enter the details manually.";return;}
       const values={make:clean(v.make),model:clean(v.model),year:clean(v.year),engine:Number.isInteger(v.engineCc)&&v.engineCc>0?v.engineCc+" cc (capacity)": "",fuel_type:fuelValue(v.fuel)};
       // A different registration may refer to a different vehicle. Never keep a stale VIN.
-      set("al-vin","");
+      if (registration !== previousSavedRegistration) { set("al-vin",""); set("al-engine-code",""); }
       for(const [key,id] of Object.entries(fields))set(id,values[key]);
       fetched={registration,values,source:v.source,at:v.checkedAt,yearBasis:v.yearBasis,mot:v.mot};
       const statusMap={valid:"Valid",expired:"Expired","due-soon":"Due soon","not-due":"Not due",unknown:"Not supplied"};
@@ -133,37 +143,44 @@
   panel.querySelector("#al-save").addEventListener("click", () => {
     const registration = normalizeReg(panel.querySelector("#al-reg").value);
     const vin = clean(panel.querySelector("#al-vin").value).toUpperCase();
-    if (!registration && !vin) { panel.querySelector("#al-vstatus").textContent = "Enter a registration or VIN to create the vehicle record."; return; }
+    if (!registration && !vin && !(clean(panel.querySelector("#al-make").value) && clean(panel.querySelector("#al-model").value))) { panel.querySelector("#al-vstatus").textContent = "Enter a registration, VIN, or both make and model to create the vehicle record."; return; }
     if (registration && !validUkReg(registration)) { panel.querySelector("#al-vstatus").textContent = "Check the UK registration format, or enter the VIN instead."; return; }
     if (vin && !validVin(vin)) { panel.querySelector("#al-vstatus").textContent = "A VIN should contain 17 characters (excluding I, O and Q)."; return; }
     const next = read() || current;
     const oldIdentity=next.identity||{};
-    const changed=Boolean((oldIdentity.registration&&normalizeReg(oldIdentity.registration)!==registration)||(oldIdentity.vin&&clean(oldIdentity.vin).toUpperCase()!==vin));
-    if(changed){ next.vehicle_id=crypto.randomUUID?crypto.randomUUID():"veh-"+Date.now();next.diagnostic_session={session_id:crypto.randomUUID?crypto.randomUUID():"session-"+Date.now(),selected_systems:[],fault_codes:[],symptoms:[],test_results:[],repair_options:[],parts_references:[]}; }
     const assistantValues = id => document.getElementById(id)?.value || "";
-    next.identity = {
+    const proposed = {
       registration, vin, make: clean(panel.querySelector("#al-make").value || assistantValues("make")), model: clean(panel.querySelector("#al-model").value || assistantValues("model")),
       year: clean(panel.querySelector("#al-year").value || assistantValues("year")), engine: clean(panel.querySelector("#al-engine").value),
-      engine_code: changed?"":next.identity?.engine_code || "", fuel_type: clean(panel.querySelector("#al-fuel").value || assistantValues("fuel")),
-      transmission: changed?"":next.identity?.transmission || "", drivetrain: changed?"":next.identity?.drivetrain || ""
+      engine_code: clean(panel.querySelector("#al-engine-code").value), fuel_type: clean(panel.querySelector("#al-fuel").value || assistantValues("fuel"))
     };
+    const changed=Object.keys(proposed).some(k=>clean(oldIdentity[k]).toUpperCase()!==clean(proposed[k]).toUpperCase());
+    if(changed){ next.vehicle_id=uuid(); next.diagnostic_session={session_id:uuid(),selected_systems:[],fault_codes:[],scan_observations:[],search_history:[],symptoms:[],test_results:[],repair_options:[],parts_references:[]}; }
+    next.identity={...proposed,transmission:changed?"":oldIdentity.transmission||"",drivetrain:changed?"":oldIdentity.drivetrain||""};
     const confirmed = Boolean(next.identity.make && next.identity.model);
     const lookupMatches = fetched && fetched.registration===registration &&
       Object.entries(fields).every(([key,id])=>panel.querySelector("#"+id).value===fetched.values[key]);
-    next.verification = { source: lookupMatches ? "GetFreeCarCheck + customer-entered" : "customer-entered",
+    const priorLookup= !changed && next.verification?.lookup;
+    next.verification = { source: lookupMatches || priorLookup ? "GetFreeCarCheck + customer-entered" : "customer-entered",
       status: confirmed ? "customer-confirmed-details" : "identifier-only", confirmed_by_customer: confirmed,
-      ...(lookupMatches ? {lookup:{source:fetched.source,checked_at:fetched.at,year_basis:fetched.yearBasis,registration:fetched.registration,current_mot:fetched.mot}} : {}) };
+      ...(lookupMatches ? {lookup:{source:fetched.source,checked_at:fetched.at,year_basis:fetched.yearBasis,registration:fetched.registration,current_mot:fetched.mot}} : priorLookup ? {lookup:priorLookup} : {}) };
 
     if (!write(next)) { panel.querySelector("#al-vstatus").textContent = "Could not save in this browser session."; return; }
+    dirty=false;
+    if(changed)clearHandoff();
+    previousSavedRegistration=registration;
+    refreshStart(next);
     panel.querySelector("#al-vstatus").textContent = confirmed ? "Vehicle record saved for this browser session. The details are now available to connected tools." : "Identifier saved for this session. Add make and model to confirm vehicle details.";
     document.dispatchEvent(new CustomEvent("autologic:vehicle-context-updated", { detail: next }));
   });
   const saved = read();
+  refreshStart(saved);
   if (saved?.verification?.confirmed_by_customer) panel.querySelector("#al-vstatus").textContent = "A confirmed vehicle record is available in this browser session.";
   window.AutoLogicVehicleContext = {
     get: () => read(),
+    hasUnsavedChanges: () => dirty,
     updateDiagnostic: patch => { const v = read() || current; v.diagnostic_session = { ...v.diagnostic_session, ...patch }; write(v); return v; },
-    clear: () => { try { sessionStorage.removeItem(KEY); } catch (_) {} }
+    clear: () => { clearHandoff(); try { sessionStorage.removeItem(KEY); } catch (_) {} }
   };
 })();
 

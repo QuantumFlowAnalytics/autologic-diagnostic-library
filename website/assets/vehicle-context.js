@@ -182,5 +182,6 @@
     updateDiagnostic: patch => { const v = read() || current; v.diagnostic_session = { ...v.diagnostic_session, ...patch }; write(v); return v; },
     clear: () => { clearHandoff(); try { sessionStorage.removeItem(KEY); } catch (_) {} }
   };
+  document.dispatchEvent(new CustomEvent("autologic:vehicle-context-updated",{detail:read()}));
 })();
 

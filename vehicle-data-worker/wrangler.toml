@@ -4,8 +4,9 @@ compatibility_date = "2026-12-28"
 [vars]
 LOOKUP_ENABLED = "false"
 ALLOWED_ORIGIN = "https://tracemethod.co.uk"
-# Candidate setting only. Use a private preview origin for review before production.
-# Confirm Cloudflare rate-limit binding support and free-plan configuration before deploying.
+[observability]
+enabled = false
+# Separate Cloudflare Worker verified rate-limit binding; do not deploy over the DVLA Worker.
 [[ratelimits]]
 name = "RATE_LIMITER"
 namespace_id = "1002"

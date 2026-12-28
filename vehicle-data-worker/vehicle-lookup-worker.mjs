@@ -1,4 +1,4 @@
-/* Trace Method — separate GetFreeCarCheck proxy. Review only, not deployed.
+/* Trace Method — separate GetFreeCarCheck proxy. Deploy only to the independent vehicle lookup Worker.
    Secret GFC_API_KEY is never exposed to the browser. No registration or key logging. */
 const PROVIDER="https://api.getfreecarcheck.co.uk/v1/vehicles/";
 const maxBody=256;
@@ -47,8 +47,8 @@ export default {
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),8000);
   try{
    // Provider's documented basic vehicle endpoint. It includes current MOT status and expiry.
-   const upstream=await fetch(PROVIDER+encodeURIComponent(registration),{headers:{"X-Api-Key":env.GFC_API_KEY,"Accept":"application/json"},signal:controller.signal,redirect:"error"});
-   if(upstream.status===429)return reply({error:"The free lookup allowance or request rate limit has been reached. Enter details manually.",code:"LIMIT"},429,origin);
+   const upstream=await fetch(PROVIDER+encodeURIComponent(registration),{headers:{"X-Api-Key":String(env.GFC_API_KEY).trim(),"Accept":"application/json"},signal:controller.signal,redirect:"error"});
+   if(upstream.status===429||upstream.status===402)return reply({error:"The free lookup allowance or request rate limit has been reached. Enter details manually.",code:"LIMIT"},429,origin);
    if(upstream.status===404)return reply({error:"No vehicle record found. Check the registration or enter details manually.",code:"NOT_FOUND"},404,origin);
    if(upstream.status===401||upstream.status===403)return reply({error:"Lookup access unavailable.",code:"ACCESS"},503,origin);
    if(!upstream.ok)return reply({error:"Vehicle lookup unavailable. Enter details manually."},502,origin);

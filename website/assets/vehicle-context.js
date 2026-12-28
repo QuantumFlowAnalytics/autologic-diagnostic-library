@@ -1,6 +1,6 @@
-/* Trace Method shared vehicle context — provider-ready review.
- * Registration lookup is off until the approved server proxy is configured.
- * The existing DVLA Worker is not used or modified by this review.
+/* Trace Method shared vehicle context — registration lookup.
+ * Registration lookups use the independent, authorised server proxy.
+ * The existing DVLA Worker is not used or modified.
  */
 (() => {
   "use strict";
@@ -18,7 +18,7 @@
     diagnostic_session: { session_id: (crypto.randomUUID ? crypto.randomUUID() : "session-" + Date.now()), selected_systems: [], fault_codes: [], symptoms: [], test_results: [], repair_options: [], parts_references: [] }
   };
   const identity = current.identity || {};
-  const root = document.querySelector("main") || document.body;
+  const root = document.querySelector("[data-vehicle-context-mount]") || document.querySelector("main") || document.body;
   const panel = document.createElement("section");
   panel.className = "al-vehicle-context";
   panel.setAttribute("aria-labelledby", "al-vehicle-title");
@@ -41,7 +41,8 @@
     <div class="al-vlookup">
       <label for="al-reg">UK registration</label>
       <div class="al-vlookup-row"><input id="al-reg" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="AB12 CDE"><button type="button" id="al-find" disabled>Find vehicle</button></div>
-      <p id="al-provider-text">Automatic lookup isn't connected in this review. Manual entry is always available.</p>
+      <p id="al-provider-text">Automatic lookup is unavailable on this page. Manual entry is always available.</p>
+      <p><a href="https://getfreecarcheck.co.uk/privacy" target="_blank" rel="noopener noreferrer" style="color:#7ee6ff">Vehicle data provider privacy notice</a> · Registration lookups are metered by the provider.</p>
       <span class="al-vstatus" id="al-find-status" role="status" aria-live="polite"></span>
     </div>
     <div class="al-vgrid">
@@ -75,10 +76,11 @@
     if (cfg.enabled === true && url.protocol === "https:" && url.pathname === "/api/vehicle-lookup" && !url.search && !url.hash && !url.username && !url.password) endpoint = url.href;
   } catch (_) {}
   let fetched = null;
+  let previousSavedRegistration = normalizeReg(identity.registration);
   const fields = {make:"al-make",model:"al-model",year:"al-year",engine:"al-engine",fuel_type:"al-fuel"};
   if (endpoint) {
     find.disabled = false;
-    panel.querySelector("#al-provider-text").textContent = "Find vehicle sends the registration to our vehicle-data provider. VIN and other fields are not sent. Confirm the result or enter details manually.";
+    panel.querySelector("#al-provider-text").textContent = "Find vehicle sends only the registration to GetFreeCarCheck. VIN and other fields are not sent. Confirm the result or enter details manually.";
   }
   function clearResult(clearFields) {
     if (fetched && clearFields) for (const [key,id] of Object.entries(fields)) {
@@ -89,6 +91,7 @@
   }
   panel.querySelector("#al-reg").addEventListener("input", () => {
     clearResult(true);
+    if(previousSavedRegistration && normalizeReg(panel.querySelector("#al-reg").value)!==previousSavedRegistration){ for(const id of Object.values(fields))set(id,"");set("al-vin","");previousSavedRegistration=""; }
     findStatus.textContent = "Registration changed. Search again or check your manual details.";
   });
   function fuelValue(raw) {
@@ -134,12 +137,15 @@
     if (registration && !validUkReg(registration)) { panel.querySelector("#al-vstatus").textContent = "Check the UK registration format, or enter the VIN instead."; return; }
     if (vin && !validVin(vin)) { panel.querySelector("#al-vstatus").textContent = "A VIN should contain 17 characters (excluding I, O and Q)."; return; }
     const next = read() || current;
+    const oldIdentity=next.identity||{};
+    const changed=Boolean((oldIdentity.registration&&normalizeReg(oldIdentity.registration)!==registration)||(oldIdentity.vin&&clean(oldIdentity.vin).toUpperCase()!==vin));
+    if(changed){ next.vehicle_id=crypto.randomUUID?crypto.randomUUID():"veh-"+Date.now();next.diagnostic_session={session_id:crypto.randomUUID?crypto.randomUUID():"session-"+Date.now(),selected_systems:[],fault_codes:[],symptoms:[],test_results:[],repair_options:[],parts_references:[]}; }
     const assistantValues = id => document.getElementById(id)?.value || "";
     next.identity = {
       registration, vin, make: clean(panel.querySelector("#al-make").value || assistantValues("make")), model: clean(panel.querySelector("#al-model").value || assistantValues("model")),
       year: clean(panel.querySelector("#al-year").value || assistantValues("year")), engine: clean(panel.querySelector("#al-engine").value),
-      engine_code: next.identity?.engine_code || "", fuel_type: clean(panel.querySelector("#al-fuel").value || assistantValues("fuel")),
-      transmission: next.identity?.transmission || "", drivetrain: next.identity?.drivetrain || ""
+      engine_code: changed?"":next.identity?.engine_code || "", fuel_type: clean(panel.querySelector("#al-fuel").value || assistantValues("fuel")),
+      transmission: changed?"":next.identity?.transmission || "", drivetrain: changed?"":next.identity?.drivetrain || ""
     };
     const confirmed = Boolean(next.identity.make && next.identity.model);
     const lookupMatches = fetched && fetched.registration===registration &&

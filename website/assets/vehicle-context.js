@@ -21,6 +21,8 @@
     diagnostic_session: { session_id: (crypto.randomUUID ? crypto.randomUUID() : "session-" + Date.now()), selected_systems: [], fault_codes: [], symptoms: [], test_results: [], repair_options: [], parts_references: [] }
   };
   const identity = current.identity || {};
+  const onEntry = /\/(?:vehicle-lookup|code-reader)(?:\/index\.html|\/?)$/.test(location.pathname);
+  const onResult = /\/app(?:\/index\.html|\/?)$/.test(location.pathname);
   const root = document.querySelector("[data-vehicle-context-mount]") || document.querySelector("main") || document.body;
   const panel = document.createElement("section");
   panel.className = "al-vehicle-context";
@@ -36,6 +38,8 @@
       .al-vactions button{min-height:40px;padding:8px 14px;border:0;border-radius:7px;background:#b9ed62;color:#07131d;font-weight:800;cursor:pointer}
       .al-vstatus{font-size:14px;color:#e0edf4;display:block;min-height:1.5em}.al-vnotice{border-left:3px solid #e8bd68;padding-left:9px}
       .al-vlookup{margin:16px 0;padding:14px;border:1px solid #42657a;border-radius:9px;background:#091c29}.al-vlookup label{font-size:14px;font-weight:750;display:block}.al-vlookup-row{display:flex;gap:9px;align-items:stretch;margin-top:6px}.al-vlookup-row input{min-width:0;flex:1;min-height:48px;padding:8px;border:1px solid #668093;border-radius:6px;background:#07131d;color:#fff;font:800 18px system-ui;text-transform:uppercase}.al-vlookup-row button{min-height:48px;border:none;border-radius:7px;background:#35c7ed;color:#07131d;font-weight:850;padding:10px 14px;cursor:pointer}.al-vlookup-row button:disabled{opacity:.45;cursor:not-allowed}.al-vlookup p{margin-top:8px}.al-vgrid input,.al-vgrid select{box-sizing:border-box;min-width:0}.al-vmot{margin:14px 0;padding:12px 14px;background:#091c29;border:1px solid #31536a;border-radius:9px}.al-vmot a{color:#7ee6ff;text-decoration:underline}.al-vehicle-context [hidden]{display:none!important}.al-vlookup-row button:focus-visible,.al-vlookup-row input:focus-visible,.al-vactions button:focus-visible{outline:3px solid white;outline-offset:3px}
+      .al-fault-entry{margin-top:14px;padding:14px;background:#091d29;border:2px solid #35c7ed;border-radius:10px}.al-fault-entry h3{margin:0 0 9px;font:800 17px system-ui;color:#e4fbff}.al-fault-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,auto);gap:9px;align-items:end}.al-fault-row label{font-weight:700;display:block;min-width:0}.al-fault-row input{width:100%;min-width:0;min-height:46px;margin-top:4px;border:1px solid #86c6da;background:#040e17;border-radius:7px;color:#eafcff;padding:9px;font:800 20px system-ui;letter-spacing:.03em}.al-fault-row button{min-height:46px;border:0;border-radius:7px;background:#35c7ed;color:#07131d;font:800 16px system-ui;padding:9px 16px;cursor:pointer;min-width:0}.al-fault-entry input[type=radio],.al-fault-entry input[type=checkbox]{width:18px;min-width:18px;min-height:18px;height:18px;margin:0 5px 0 0;vertical-align:middle;accent-color:#35c7ed}.al-fault-origin{border:0;padding:8px 0;margin:2px 0;display:flex;flex-wrap:wrap;gap:6px 14px;min-width:0}.al-fault-origin legend{font-weight:650;font-size:13px;color:#c4d4dd}.al-fault-origin label,.al-fault-generic{font-size:14px;color:#f4f8fb}.al-fault-evidence{border-top:1px solid #31536a;padding:8px 0;margin-top:7px}.al-fault-evidence summary{cursor:pointer;font-weight:700;color:#c4d4dd}.al-fault-evidence .al-vgrid{margin-top:9px}.al-fault-evidence textarea{display:block;width:100%;min-height:44px;resize:vertical;margin-top:4px;padding:8px;border:1px solid #668093;border-radius:6px;background:#07131d;color:#fff;font:inherit}.al-fault-entry :focus-visible{outline:3px solid #fff;outline-offset:2px}#code-error{color:#ffbbb5;font-weight:700;min-height:1.2em;margin:6px 0}.al-result-editor{margin:0 0 12px;border:1px solid #31536a;border-radius:10px;background:#102331;color:#f4f8fb;padding:12px;overflow-wrap:anywhere}.al-result-editor>summary{cursor:pointer;font-weight:750;color:#aeefff}.al-result-editor .al-vehicle-context{margin:8px 0 0!important;border:0;padding:4px;max-width:100%}
+      @media(max-width:600px){.al-fault-row{grid-template-columns:minmax(0,1fr)}.al-fault-row button{width:100%}.al-fault-entry{padding:11px}.al-fault-origin{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}}
       @media(max-width:390px){.al-vlookup-row{flex-wrap:wrap}.al-vlookup-row input,.al-vlookup-row button{flex:1 1 100%}.al-vgrid{grid-template-columns:1fr 1fr}.al-vgrid label{min-width:0}}
       @media(max-width:600px){.al-vehicle-context{margin:12px;padding:13px}}
     </style>
@@ -57,11 +61,24 @@
       <label>Engine identifier (if known)<input id="al-engine-code" maxlength="24" placeholder="From vehicle or OEM records"></label>
       <label>Fuel type<select id="al-fuel"><option value="">Select if known</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Other / unsure</option></select></label>
     </div>
+    <div class="al-vactions"><button type="button" id="al-save">Save and confirm vehicle</button><span class="al-vstatus" id="al-vstatus" role="status" aria-live="polite"></span></div>
+    ${onEntry?`<form id="code-form" class="al-fault-entry" aria-labelledby="al-fault-title">
+      <h3 id="al-fault-title">Fault-code diagnosis</h3>
+      <div class="al-fault-row">
+        <label for="code">Enter fault code (including suffix)<input id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="P0299 or P0299-00" required aria-describedby="code-error"></label>
+        <button type="submit" class="trace-submit">Analyse code →</button>
+      </div>
+      <fieldset class="al-fault-origin"><legend>Code origin</legend><label><input type="radio" name="origin" value="search" checked> Reference search only</label><label><input type="radio" name="origin" value="scanner"> My scanner reported this code</label></fieldset>
+      <label class="al-fault-generic"><input type="checkbox" id="without-vehicle"> Search without a vehicle</label>
+      <p id="diagnosis-context" role="status"></p>
+      <details class="al-fault-evidence" id="al-advanced-evidence"><summary>Optional advanced evidence (module, status and symptoms)</summary><div class="al-vgrid"><label>Reporting module<input id="observation-module" maxlength="80" placeholder="e.g. Engine ECU"></label><label>Scanner status<select id="observation-status"><option value="">Not supplied</option><option>Current / active</option><option>Pending</option><option>Stored / history</option><option>Permanent</option><option>Other / unsure</option></select></label><label>Symptoms / conditions<textarea id="observation-symptoms" maxlength="400" placeholder="Fault conditions or symptoms, without personal details"></textarea></label></div><p>Evidence stays in this browser session.</p></details>
+      <p id="code-error" role="alert" aria-live="polite"></p><p>No scanner connection is made. Results are based on your reported evidence and the generic code library.</p>
+    </form>`:""}
     <div class="al-vmot" id="al-mot" hidden><strong>Current MOT information</strong><p id="al-mot-info"></p><p><a href="https://getfreecarcheck.co.uk" target="_blank" rel="noopener noreferrer">Data: GetFreeCarCheck</a><br>Contains public sector information licensed under the Open Government Licence v3.0.</p></div>
-    <div class="al-vactions"><button type="button" id="al-save">Save and confirm vehicle</button><a id="al-start-diagnosis" href="/code-reader/" hidden style="background:#35c7ed;color:#07131d;padding:11px 15px;border-radius:7px;font-weight:800;text-decoration:none">Start Diagnosis →</a><span class="al-vstatus" id="al-vstatus" role="status" aria-live="polite"></span></div>
     <p class="al-vnotice">Confirm the displayed details against the vehicle before using vehicle-specific guidance. A registration lookup does not establish exact engine code, wiring or diagnostic specifications. VIN decoding is not connected.</p>
   `;
-  root.insertBefore(panel, root.firstChild);
+  let editorSummary=null;
+  if(onResult){const editor=document.createElement("details");editor.id="al-result-vehicle-editor";editor.className="al-result-editor";editorSummary=document.createElement("summary");editor.append(editorSummary,panel);root.insertBefore(editor,root.firstChild);}else root.insertBefore(panel,root.firstChild);
   const set = (id, value) => { const el = panel.querySelector("#" + id); if (el) el.value = value || ""; };
   set("al-reg", identity.registration); set("al-vin", identity.vin); set("al-make", identity.make);
   set("al-model", identity.model); set("al-engine-code",identity.engine_code); set("al-year", identity.year); set("al-engine", identity.engine); set("al-fuel", identity.fuel_type);
@@ -72,11 +89,17 @@
   // A separate authorised provider proxy. Public configuration is disabled by default.
   const cfg = window.TraceMethodVehicleLookup || {};
   const find = panel.querySelector("#al-find");
-  const start = panel.querySelector("#al-start-diagnosis");
-  const onLookup = location.pathname === "/vehicle-lookup/" || location.pathname === "/vehicle-lookup/index.html";
-  const refreshStart = saved => { start.hidden = !onLookup || !saved?.verification?.confirmed_by_customer; };
+  const form=panel.querySelector("#code-form"),generic=panel.querySelector("#without-vehicle");
   let dirty=false;
-  panel.addEventListener("input", () => { dirty=true; start.hidden = true; });
+  function refreshContext(saved=read()){
+    const i=saved?.identity||{},known=!!saved?.verification?.confirmed_by_customer;
+    let display=known?[i.make,i.model,i.year,i.engine,i.fuel_type].filter(Boolean).join(" · "):"No confirmed vehicle";
+    let detached=false;try{detached=JSON.parse(sessionStorage.getItem(HANDOFF)||"null")?.generic===true;}catch(_){}
+    if(editorSummary)editorSummary.textContent=(detached?"Generic search (vehicle not used)":display)+" · Edit vehicle details";
+    if(form)panel.querySelector("#diagnosis-context").textContent=generic.checked?"Generic search: vehicle not used.":dirty?"Vehicle details changed. Save and confirm before analysing with this vehicle.":known?"Confirmed vehicle: "+display:"No confirmed vehicle. Save at least make and model, or analyse the generic reference.";
+  }
+  panel.addEventListener("input", e=>{if(e.target.closest(".al-vgrid,.al-vlookup")&&!e.target.closest("#code-form")){dirty=true;refreshContext();}});
+  if(generic)generic.addEventListener("change",()=>refreshContext());
   const findStatus = panel.querySelector("#al-find-status");
   const mot = panel.querySelector("#al-mot");
   let endpoint = null;
@@ -116,7 +139,7 @@
     const registration = normalizeReg(panel.querySelector("#al-reg").value);
     if (!validUkReg(registration)) {findStatus.textContent="Enter a UK registration first.";return;}
     clearResult(true);
-    dirty=true;start.hidden=true;
+    dirty=true;refreshContext();
     find.disabled = true;findStatus.textContent="Finding vehicle…";
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
     try {
@@ -169,12 +192,12 @@
     dirty=false;
     if(changed)clearHandoff();
     previousSavedRegistration=registration;
-    refreshStart(next);
+    refreshContext(next);
     panel.querySelector("#al-vstatus").textContent = confirmed ? "Vehicle record saved for this browser session. The details are now available to connected tools." : "Identifier saved for this session. Add make and model to confirm vehicle details.";
     document.dispatchEvent(new CustomEvent("autologic:vehicle-context-updated", { detail: next }));
   });
   const saved = read();
-  refreshStart(saved);
+  refreshContext(saved);
   if (saved?.verification?.confirmed_by_customer) panel.querySelector("#al-vstatus").textContent = "A confirmed vehicle record is available in this browser session.";
   window.AutoLogicVehicleContext = {
     get: () => read(),
@@ -182,6 +205,29 @@
     updateDiagnostic: patch => { const v = read() || current; v.diagnostic_session = { ...v.diagnostic_session, ...patch }; write(v); return v; },
     clear: () => { clearHandoff(); try { sessionStorage.removeItem(KEY); } catch (_) {} }
   };
+  if(form){
+    const input=panel.querySelector("#code"),error=panel.querySelector("#code-error");
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      const raw=input.value.trim(),match=raw.match(/^([PBCU][0-9A-F]{4})(?:[ :.-]*[A-Za-z0-9][A-Za-z0-9 :.-]{0,25})?$/i);
+      if(!match||raw.length>32){error.textContent="Enter a DTC such as P0300 or the full scanner code including suffix.";input.focus();return;}
+      if(!generic.checked&&dirty){error.textContent="Save and confirm the changed vehicle details first, or select Search without a vehicle.";return;}
+      const code=match[1].toUpperCase(),v=read(),useVehicle=!generic.checked&&!!v?.verification?.confirmed_by_customer;
+      const origin=form.querySelector('input[name="origin"]:checked')?.value||"search",h={code,raw,origin,vehicle_id:useVehicle?v.vehicle_id:null,session_id:useVehicle?v.diagnostic_session?.session_id:null,module:panel.querySelector("#observation-module").value.trim(),status:panel.querySelector("#observation-status").value,symptoms:panel.querySelector("#observation-symptoms").value.trim(),generic:!useVehicle};
+      if(origin==="search"){h.module="";h.status="";h.symptoms="";}
+      try{sessionStorage.setItem(HANDOFF,JSON.stringify(h));}catch(_){error.textContent="Could not retain the diagnostic session. Use the generic library instead.";return;}
+      if(useVehicle){
+        const ds=v.diagnostic_session||{};
+        if(origin==="scanner"){
+          const obs={base_code:code,raw:h.raw,module:h.module,status:h.status,symptoms:h.symptoms,origin:"customer-reported scanner",recorded_at:new Date().toISOString()};
+          window.AutoLogicVehicleContext.updateDiagnostic({scan_observations:[...(ds.scan_observations||[]),obs].slice(-100),fault_codes:[...new Set([...(ds.fault_codes||[]),code])]});
+        }else window.AutoLogicVehicleContext.updateDiagnostic({search_history:[...new Set([...(ds.search_history||[]),code])].slice(-100)});
+      }
+      window.location.assign("/app/");
+    });
+    input.addEventListener("input",()=>{error.textContent="";});
+    const preset=new URLSearchParams(window.location.search).get("code");if(preset)input.value=preset.slice(0,32);
+  }
   document.dispatchEvent(new CustomEvent("autologic:vehicle-context-updated",{detail:read()}));
 })();
 

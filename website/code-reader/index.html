@@ -39,63 +39,9 @@ main{width:min(100%,900px);margin:0 auto;padding:0}
 </head>
 <body>
 <main>
-  <p style="margin:12px;color:#d9edf4">Choose <a href="#trace-evidence-title" style="color:#35c7ed">scanner-reported code or reference search</a> below the instrument artwork; no vehicle connection is made.</p>
-  <section class="reader" aria-label="TraceMethod – Automotive Diagnostics Academy OBD-II Code Reader">
-    <div class="brand-overlay" aria-hidden="true"><strong>TraceMethod</strong><span>ACADEMY</span></div>
-    <img class="artwork" src="/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png?v=final1" alt="TraceMethod – Automotive Diagnostics Academy futuristic OBD-II Code Reader interface showing a vehicle, diagnostic warning symbols, code-entry field, Analyse Code control and free diagnostic library information" width="1199" height="1312" fetchpriority="high">
-    <form id="code-form">
-      <label class="accessible-label" for="code">Enter a diagnostic trouble code, including any scanner suffix</label>
-      <input class="code-input" id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="P0300" aria-describedby="code-error" required>
-      <button class="analyse" type="submit" aria-label="Analyse diagnostic trouble code">Analyse code</button>
-      <div class="error" id="code-error" role="alert" aria-live="polite"></div>
-    </form>
-  </section>
-  <section class="trace-evidence" aria-labelledby="trace-evidence-title"><h2 id="trace-evidence-title">How did you obtain this code?</h2><p>Choose whether you are researching a reference or recording what your scanner actually reported. The complete code and observations stay in this browser session.</p><fieldset><legend>Code origin</legend><label><input form="code-form" type="radio" name="origin" value="search" checked> Reference search only</label><label><input form="code-form" type="radio" name="origin" value="scanner"> My scanner reported this code</label></fieldset><div class="trace-fields"><label>Reporting module (optional)<input form="code-form" id="observation-module" maxlength="80" placeholder="e.g. Engine ECU"></label><label>Scanner status (optional)<select form="code-form" id="observation-status"><option value="">Not supplied</option><option>Current / active</option><option>Pending</option><option>Stored / history</option><option>Permanent</option><option>Other / unsure</option></select></label><label>Symptoms / conditions (optional)<textarea form="code-form" id="observation-symptoms" maxlength="400" placeholder="Fault conditions or symptoms, without personal details"></textarea></label></div><label><input form="code-form" type="checkbox" id="without-vehicle"> Search without a vehicle</label><p id="diagnosis-context" role="status"></p><button form="code-form" class="trace-submit" type="submit">Analyse code and view evidence</button></section>
-  <section class="reader-info" aria-labelledby="reader-title"><p class="eyebrow">Free automotive diagnostic reference</p><h1 id="reader-title">Free OBD-II fault code reader</h1><p>Enter the complete diagnostic trouble code, including any scanner suffix. For example: P0300 or P0300-00. TraceMethod will take you to the matching entry in its searchable reference library of approximately 9,533 generic code records.</p><h2>How to use the Code Reader</h2><ol><li>Read the code from your vehicle using a compatible OBD-II diagnostic scanner.</li><li>Enter the full code, including any suffix.</li><li>Select Analyse code to open the matching reference entry.</li><li>Confirm the correct test procedure for your exact vehicle. If you do not know a registration or VIN, save the known make and model manually or search without a vehicle.</li></ol><h2>What this free tool does — and does not do</h2><p>This is an online code lookup and educational reference. It does not connect to your vehicle, communicate with an ECU, retrieve fault codes, display live sensor data, clear warning lights, run active tests or programme control modules. You need a separate compatible diagnostic scanner to obtain a code from the vehicle.</p><p>A diagnostic trouble code identifies a condition or circuit detected by a control module. It does not, by itself, prove that a named component has failed. Vehicle details can affect the correct interpretation.</p><h2>Continue your diagnosis</h2><ul><li><a href="/app/">Open the searchable generic OBD-II reference library</a>.</li><li><a href="/guides/obd2-fault-code-guide/">Read: OBD-II fault codes explained</a>.</li><li><a href="/guides/how-to-use-obd2-scanner/">Read: how to use an OBD-II scanner</a>.</li><li><a href="/car-help/">Find guidance by vehicle symptom</a>.</li></ul><p class="reader-disclaimer">Safety: do not continue driving if a warning indicates an immediate risk, particularly involving brakes, steering or overheating. Follow the vehicle manufacturer’s instructions and seek qualified assistance where necessary.</p></section>
+  <noscript><p>JavaScript is required for the integrated fault-code tool. Open the <a href="/app/">generic OBD-II library</a>.</p></noscript>
+  <details style="margin:12px;border:1px solid #31536a;border-radius:9px;padding:10px;background:#102331;color:#eafcff"><summary style="cursor:pointer;font-weight:750">View original TraceMethod instrument artwork</summary><section class="reader" aria-label="Decorative TraceMethod diagnostic artwork"><div class="brand-overlay" aria-hidden="true"><strong>TraceMethod</strong><span>ACADEMY</span></div><img class="artwork" src="/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png?v=final1" alt="Original TraceMethod OBD-II artwork; use the fault-code panel above to analyse a code." width="1199" height="1312" loading="lazy"></section></details>
+  <section class="reader-info" aria-labelledby="reader-title"><p class="eyebrow">Free automotive diagnostic reference</p><h1 id="reader-title">Free OBD-II fault code reader</h1><p>Enter the complete diagnostic trouble code, including any scanner suffix. For example: P0300 or P0300-00. TraceMethod will take you to the matching entry in its searchable reference library of approximately 9,533 generic code records.</p><h2>How to use the Code Reader</h2><ol><li>Read the code from your vehicle using a compatible OBD-II diagnostic scanner.</li><li>Enter the full code in the vehicle panel above, including any suffix.</li><li>Select Analyse code to open the matching reference entry.</li><li>Confirm the correct test procedure for your exact vehicle. If you do not know a registration or VIN, save the known make and model manually or search without a vehicle.</li></ol><h2>What this free tool does — and does not do</h2><p>This is an online code lookup and educational reference. It does not connect to your vehicle, communicate with an ECU, retrieve fault codes, display live sensor data, clear warning lights, run active tests or programme control modules. You need a separate compatible diagnostic scanner to obtain a code from the vehicle.</p><p>A diagnostic trouble code identifies a condition or circuit detected by a control module. It does not, by itself, prove that a named component has failed. Vehicle details can affect the correct interpretation.</p><h2>Continue your diagnosis</h2><ul><li><a href="/app/">Open the searchable generic OBD-II reference library</a>.</li><li><a href="/guides/obd2-fault-code-guide/">Read: OBD-II fault codes explained</a>.</li><li><a href="/guides/how-to-use-obd2-scanner/">Read: how to use an OBD-II scanner</a>.</li><li><a href="/car-help/">Find guidance by vehicle symptom</a>.</li></ul><p class="reader-disclaimer">Safety: do not continue driving if a warning indicates an immediate risk, particularly involving brakes, steering or overheating. Follow the vehicle manufacturer’s instructions and seek qualified assistance where necessary.</p></section>
 </main>
-<script>
-(function(){
-  "use strict";
-  const form=document.getElementById("code-form");
-  const input=document.getElementById("code");
-  const error=document.getElementById("code-error");
-  const HANDOFF="tracemethod.diagnostic-handoff.v1";
-  const context=()=>window.AutoLogicVehicleContext?.get();
-  const generic=document.getElementById("without-vehicle");
-  const readOrigin=()=>document.querySelector('input[name="origin"]:checked')?.value||"search";
-  function refreshContext(){
-    const v=context();
-    const i=v?.identity||{};
-    document.getElementById("diagnosis-context").textContent=generic.checked?"Reference only: vehicle not used.":v?.verification?.confirmed_by_customer?("Confirmed vehicle: "+[i.make,i.model,i.year,i.engine,i.fuel_type].filter(Boolean).join(" · ")):"No confirmed vehicle. Search the generic reference or confirm the vehicle above.";
-  }
-  document.addEventListener("DOMContentLoaded",refreshContext);
-  document.addEventListener("autologic:vehicle-context-updated",refreshContext);
-  generic.addEventListener("change",refreshContext);
-  form.addEventListener("submit",function(event){
-    event.preventDefault();
-    const raw=input.value.trim();
-    const match=raw.match(/^([PBCU][0-9A-F]{4})(?:[ :.-]*[A-Za-z0-9][A-Za-z0-9 :.-]{0,25})?$/i);
-    if(!match||raw.length>32){error.textContent="Enter a DTC such as P0300 or the full scanner code including suffix.";input.focus();return;}
-    if(!generic.checked&&window.AutoLogicVehicleContext?.hasUnsavedChanges()){error.textContent="Save and confirm the changed vehicle details first, or select Search without a vehicle.";return;}
-    const code=match[1].toUpperCase(),v=context(),useVehicle=!generic.checked&&!!v?.verification?.confirmed_by_customer;
-    const origin=readOrigin(),h={code,raw,origin,vehicle_id:useVehicle?v.vehicle_id:null,session_id:useVehicle?v.diagnostic_session?.session_id:null,module:document.getElementById("observation-module").value.trim(),status:document.getElementById("observation-status").value,symptoms:document.getElementById("observation-symptoms").value.trim(),generic:!useVehicle};
-    if(origin==="search"){h.module="";h.status="";h.symptoms="";}
-    try{sessionStorage.setItem(HANDOFF,JSON.stringify(h));}catch(_){error.textContent="Could not retain the diagnostic session. Use the generic library instead.";return;}
-    if(useVehicle){
-      const ds=v.diagnostic_session||{};
-      if(origin==="scanner"){
-        const obs={base_code:code,raw:h.raw,module:h.module,status:h.status,symptoms:h.symptoms,origin:"customer-reported scanner",recorded_at:new Date().toISOString()};
-        window.AutoLogicVehicleContext.updateDiagnostic({scan_observations:[...(ds.scan_observations||[]),obs].slice(-100),fault_codes:[...new Set([...(ds.fault_codes||[]),code])]});
-      }else{
-        window.AutoLogicVehicleContext.updateDiagnostic({search_history:[...new Set([...(ds.search_history||[]),code])].slice(-100)});
-      }
-    }
-    window.location.assign("/app/");
-  });
-  input.addEventListener("input",function(){error.textContent="";});
-  const preset=new URLSearchParams(window.location.search).get("code");
-  if(preset)input.value=preset.slice(0,32);
-})();
-</script>
 </body>
 </html>

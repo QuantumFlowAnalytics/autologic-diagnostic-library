@@ -1,0 +1,13 @@
+name = "tracemethod-vehicle-data-review"
+main = "vehicle-lookup-worker.mjs"
+compatibility_date = "2026-12-28"
+[vars]
+LOOKUP_ENABLED = "false"
+ALLOWED_ORIGIN = "https://tracemethod.co.uk"
+[observability]
+enabled = false
+# Separate Cloudflare Worker verified rate-limit binding; do not deploy over the DVLA Worker.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1002"
+simple = { limit = 5, period = 60 }

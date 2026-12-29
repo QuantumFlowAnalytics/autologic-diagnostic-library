@@ -786,4 +786,7 @@ jobs:
           test -s /tmp/deploy/index.html
           test -s /tmp/deploy/app/index.html
           test -s /tmp/deploy/app/data/generic.min.json
+          grep -q 'Trace Method has not independently verified every imported record.' /tmp/deploy/app/index.html
+          grep -q 'OBDeX generic DTC dataset, CC0-1.0' /tmp/deploy/app/index.html
+          if grep -q 'AutoLogic has not independently verified' /tmp/deploy/app/index.html; then exit 1; fi
           echo "Build and release checks passed. This workflow does not publish GitHub Pages; the Academy combined-site workflow is the sole publisher."

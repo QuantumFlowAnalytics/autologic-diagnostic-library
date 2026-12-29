@@ -1,10 +1,10 @@
 # TraceMethod Diagnostic Library
 
 **Application version:** 0.4.0 (corrected build)  
-**Product:** Complete Automotive Diagnostic Toolkit  
+**Application:** Free generic OBD-II reference library  
 **Live website:** https://tracemethod.co.uk/  
 **Live application:** https://tracemethod.co.uk/app/  
-**Product page:** https://payhip.com/b/tiKwM
+**Current educational PDF shop:** https://tracemethod.co.uk/shop/
 
 TraceMethod is a browser-based reference library for generic OBD-II diagnostic trouble codes. Search a code to review its description and associated reference information.
 
@@ -14,7 +14,7 @@ The repository currently contains this application archive:
 
 `TraceMethod_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip`
 
-This is the filename present in the GitHub repository. The customer-facing Payhip download is a separate distribution item; its exact downloadable filename and contents should be checked against the live marketplace listing before any package is renamed or replaced.
+This is the filename present in the GitHub repository. The archive is retained for technical history. Current Payhip products are educational PDF workbooks and bundles, distinct from the free hosted code library; review their individual listings in the shop.
 
 The application dataset contains **9,533 records** with **9,533 unique code entries**. Exact-code lookup is designed to return the matching code rather than unrelated records that merely share a search term. General text search remains available.
 
@@ -42,7 +42,7 @@ TraceMethod is an informational reference. It does not connect to a vehicle, rea
 - [TraceMethod – Automotive Diagnostics Academy website](https://tracemethod.co.uk/)
 - [Live diagnostic application](https://tracemethod.co.uk/app/)
 - [OBD-II guides](https://tracemethod.co.uk/guides/)
-- [Payhip product page](https://payhip.com/b/tiKwM)
+- [Current diagnostic resource shop](https://tracemethod.co.uk/shop/)
 - [GitHub repository](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library)
 - [Deployment workflow](https://github.com/QuantumFlowAnalytics/autologic-diagnostic-library/actions/workflows/deploy.yml)
 

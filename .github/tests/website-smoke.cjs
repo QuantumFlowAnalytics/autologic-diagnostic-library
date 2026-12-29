@@ -73,9 +73,9 @@ const { chromium } = require('playwright');
     const links = await page.locator('a[href]').count();
     if (links < 1) failures.push(target.name + ': no links rendered');
     if (target.name === 'desktop-home' || target.name === 'mobile-home') {
-      const toolkitLink = page.locator('a[href*="payhip.com/b/tiKwM"]').first();
+      const toolkitLink = page.locator('a[href*="payhip.com/b/sOu0A"]').first();
       if (await toolkitLink.count() !== 1) {
-        failures.push(target.name + ': main £19.99 toolkit purchase link missing');
+        failures.push(target.name + ': main Complete Workshop purchase link missing');
       }
     }
     await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });

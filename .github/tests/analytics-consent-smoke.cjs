@@ -51,7 +51,7 @@ const { chromium } = require('playwright');
       await page.waitForFunction(() => !!window.__autoLogicAnalyticsStarted && !!window.gtag);
       const tagPresent = await page.locator('script[src*="googletagmanager.com/gtag/js"]').count();
       if (!tagPresent || googleTagRequests !== 1) failures.push('Accept: Google tag was not requested exactly once.');
-      const toolkit = page.locator('a[href*="payhip.com/b/tiKwM"]').first();
+      const toolkit = page.locator('a[href*="payhip.com/b/sOu0A"]').first();
       if (await toolkit.count() !== 1) failures.push('Toolkit checkout CTA not found on homepage.');
       else {
         await toolkit.evaluate(el => el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ctrlKey: true })));
